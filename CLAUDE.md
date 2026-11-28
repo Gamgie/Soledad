@@ -110,6 +110,11 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
 - Working on an act in the Editor: open `Soledad_Main`, then the act scene additively. On Play, `ShowController`
   takes over the open act scene and shows it. Keep `Soledad_Main` as the active scene.
 - Object names under `Root Scene` and public fields are Chataigne addresses: do not rename them casually.
+- **Editor frame rate**: in Play mode the Inspector repaints every frame while the selected object's values change.
+  An Oxipital group selected cost 55 ms per frame (14 fps, 2026-11-28; Force Group 2, whose manual positions follow
+  the bulbs): the master ballet dropdown searched the whole scene and built a SerializedObject per manager on every
+  repaint. Oxipital 1.7.9 caches it: 10 ms for the Inspector, 24 ms the whole editor frame, same selection. Still
+  cheaper: nothing selected, or the group's components folded, while playing.
 - `Player Settings > Run In Background` is on (as in Oxipital-Engine): the show keeps running while Chataigne or
   TouchDesigner has the focus.
 - Live show frame rate: `ShowController.targetFrameRate` (50, 0 = no cap, not exposed to OSCQuery) caps the frame
