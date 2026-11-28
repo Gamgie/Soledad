@@ -795,6 +795,15 @@ with the gamepad is replayed, edited in the Animation window and rendered like a
   in overriding only its own span.
 - Switching the camera type at the start of a take blends over the Camera Controller's `cameraTransitionDuration`
   (8 s in Act 2): be in Spaceship before recording.
+- A take that records the Spaceship takes it **out of manual control** when it starts (`TakeRecorder.TakeStarted`,
+  handled by `SpaceshipTakePlayback`): a Timeline can key a manual start position (Act 3), and Chataigne's sync data
+  reads `manualControl` then (on at the Timeline's hold at 0) and never sends it back, so the gamepad did not fly.
+  For the same reason the flight settings Chataigne does not send live in the scene: Spaceship `directionnalDrag`
+  0.756, `angularDrag` 0.776 (Gamgie's Chataigne values, 2026-11-28; they were 0, and the sync gave Chataigne 0).
+- Chataigne's sync data copies Unity's values at that moment: sync once the Timeline plays, not during its hold at 0.
+- `FilmTimeline` cuts to the camera keyed at the Timeline's start for every act (type, Spaceship manual position or
+  take), with no Cinemachine blend: the scene is often left on another camera (Spline after Act 2, kilometres away)
+  and the brain blended from it over `cameraTransitionDuration` (8 s).
 
 ## Commits
 

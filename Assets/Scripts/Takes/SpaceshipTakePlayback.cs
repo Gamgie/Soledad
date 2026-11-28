@@ -30,7 +30,22 @@ namespace Soledad
 
         void FixedUpdate() => Apply();
 
-        void OnDisable() => Release();
+        void OnEnable() => TakeRecorder.TakeStarted += OnTakeStarted;
+
+        void OnDisable()
+        {
+            TakeRecorder.TakeStarted -= OnTakeStarted;
+            Release();
+        }
+
+        // A take recording this spaceship hands it to the gamepad: out of manual control, whatever the Timeline keyed
+        // before (a start position) or Chataigne synced (it reads the values at its sync and does not send them back)
+        void OnTakeStarted(TakeRecorder recorder)
+        {
+            if (_ship == null || !recorder.Records(gameObject)) return;
+            Release();
+            _ship.manualControl = false;
+        }
 
         void Apply()
         {

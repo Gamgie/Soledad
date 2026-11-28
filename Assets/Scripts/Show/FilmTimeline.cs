@@ -11,7 +11,8 @@ namespace Soledad
     /// <see cref="startDistance"/>, so a ride by speed is in time with the keys and a Recorder render repeats exactly.
     /// The director follows the audio clock (DSP) in a preview, so the picture stays on the sound whatever the frame
     /// rate, and game time when <see cref="Film.record"/> is on (the Recorder steps it one frame at a time).
-    /// With <see cref="rideSpline"/> the first image is already at the Timeline's start, by a cut (see LateUpdate).
+    /// The first image is already at the Timeline's start, by a cut (see LateUpdate): on the camera keyed at 0 (type,
+    /// Spaceship manual position or take), or with <see cref="rideSpline"/> on the Spline camera at the ride's start.
     /// </summary>
     [OSCQuery.DoNotExpose]
     [DefaultExecutionOrder(-50)]        // before the cameras' Update, and LateUpdate before CinemachineBrain's (100)
@@ -101,7 +102,7 @@ namespace Soledad
             // The keys at 0 (the Spline camera's progress, offset, look...) applied now: the director itself only
             // evaluates after the Updates, and the camera would place itself this frame from the scene's values
             director.Evaluate();
-            _cutPending = rideSpline;
+            _cutPending = true;
             // Held at 0 until Oxipital's meshes are loaded and, in a preview, the frames are steady: the first frames
             // after the act shows are long, and the audio clock counts them. A Recorder render steps game time: it
             // only waits for the meshes.
@@ -115,10 +116,16 @@ namespace Soledad
         // brain had picked before Oxipital raised the Spline camera's priority (the Orbital one, at the origin), then an
         // 8 s blend (cameraTransitionDuration) to the path; and the Spline camera itself only reached the start a
         // frame later (it rides in its Update, before the Timeline's values of the frame are applied).
+        // Without rideSpline, the same cut onto the camera the Timeline keys at 0 (CutToKeyedCamera).
         void LateUpdate()
         {
             if (!_cutPending) return;
             _cutPending = false;
+            if (!rideSpline)
+            {
+                CutToKeyedCamera();
+                return;
+            }
             var spline = cameraController != null ? cameraController.splineCamera : null;
             if (spline == null) return;
             // The ride's state again, now that the Timeline's keys are applied: offset (otherwise smoothed from the
@@ -137,6 +144,53 @@ namespace Soledad
             // components only skip their damping on a negative deltaTime, and the first image was 6 degrees off.
             if (spline.virtualCamera != null)
                 spline.virtualCamera.InternalUpdateCameraState(brain != null ? brain.DefaultWorldUp : Vector3.up, -1f);
+            if (brain != null) brain.ResetState();                                                       // no blend
+        }
+
+        // The first image on the camera type keyed at 0 (e.g. Spaceship in manual position), by a cut. Otherwise the
+        // brain blended over cameraTransitionDuration (8 s) from the camera the scene was left on (the Spline camera
+        // after working on Act 2, kilometres away), and the switch handed that far pose to the incoming camera.
+        void CutToKeyedCamera()
+        {
+            var controller = cameraController;
+            if (controller == null) return;
+            Oxipital.CameraMovement camera = null;
+            switch (controller.cameraType)
+            {
+                case Oxipital.CameraController.CameraMovementType.Orbital: camera = controller.orbitalCamera; break;
+                case Oxipital.CameraController.CameraMovementType.Spaceship: camera = controller.spaceshipCamera; break;
+                case Oxipital.CameraController.CameraMovementType.Sensor: camera = controller.sensorCamera; break;
+                case Oxipital.CameraController.CameraMovementType.Spline: camera = controller.splineCamera; break;
+            }
+            if (camera == null) return;
+            // The controller switches in its Update: already done this frame when Play came from this Update
+            if (!camera.IsActive) controller.SendMessage("Update", SendMessageOptions.DontRequireReceiver);
+
+            // Spaceship: its pose now, not at the next physics step (the switch left it on the previous camera's pose)
+            if (camera is Oxipital.SpaceshipMovement ship)
+            {
+                var body = ship.GetComponent<Rigidbody>();
+                var playback = ship.GetComponent<SpaceshipTakePlayback>();
+                var t = ship.transform;
+                bool place = true;
+                if (playback != null && playback.followTransform) { }      // a take keys the Transform itself
+                else if (ship.manualControl)
+                {
+                    t.position = ship.cameraPosition;
+                    t.localEulerAngles = ship.cameraRotation;
+                }
+                else place = false;                                       // free flight: from where it is
+                if (place && body != null)
+                {
+                    body.isKinematic = true;
+                    body.position = t.position;                           // a teleport: no interpolation from the old pose
+                    body.rotation = t.rotation;
+                }
+            }
+
+            var brain = controller.cinemachineBrain;
+            if (camera.virtualCamera != null)
+                camera.virtualCamera.InternalUpdateCameraState(brain != null ? brain.DefaultWorldUp : Vector3.up, -1f);
             if (brain != null) brain.ResetState();                                                       // no blend
         }
     }

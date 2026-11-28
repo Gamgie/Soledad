@@ -104,7 +104,19 @@ namespace Soledad
         /// <summary>Set by the editor: writes the take (clips, Timeline tracks, bindings).</summary>
         public static Action<TakeData> Writer;
 
+        /// <summary>Raised when a take starts (live control: constants set, tracks on the recorded objects muted), so a
+        /// recorded object can hand the control back to the live input (e.g. the spaceship leaves manual control).</summary>
+        public static event Action<TakeRecorder> TakeStarted;
+
         public bool IsRecording => _recording;
+
+        /// <summary>True if this recorder's targets include a component on that GameObject.</summary>
+        public bool Records(GameObject go)
+        {
+            foreach (var target in targets)
+                if (target.component != null && target.component.gameObject == go) return true;
+            return false;
+        }
         /// <summary>Time of the take so far (s), for the inspector.</summary>
         public double RecordedLength => _recording && _times.Count > 0 ? _times[_times.Count - 1] - _times[0] : 0;
 
@@ -242,6 +254,7 @@ namespace Soledad
             foreach (var sampler in _samplers) sampler.Reserve(reservedSamples);
             _recording = true;
             record = true;
+            TakeStarted?.Invoke(this);
             Debug.Log($"Take recorder: recording ({_samplers.Count} members).", this);
 #endif
         }
