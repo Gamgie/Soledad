@@ -500,6 +500,20 @@ sky, no bloom, fog off.
     cost 4 ms more for the same image), bloom 0.45. Measured GPU cost (laptop, dome 2048): volumetric fog ~7 ms,
     volumetric lights ~6.5 ms, the ring's point light shadows ~3 ms, the dome itself ~11 ms.
   `1m Ref` (scale cube at the centre) is turned off: it sat in the middle of the ring.
+  - `Particles` (film setup, 2026-11-28): the act's own `Orb Group` (Core's `Orb Group` prefab, intensity 0.5, life
+    10 s, otherwise prefab defaults) and `Force Group 1` / `Force Group 2` (Core's `Force Group` prefab, all forces at
+    0), at the act origin. They start the same at every Play without Chataigne (act forces, above); tune them in Play
+    and use Keep Play Values. The Ballet's own orb groups are at intensity 0 at Play, so only this orb shows. For the
+    performance these settings will have to reach the Ballet's groups driven by Chataigne (to be designed: either the
+    act copies them onto the Ballet when shown, or they are exported as a Chataigne preset).
+    **Animated values** (`AbyssParticles`, on `Particles`, 2026-11-28): `[Animate]` mirrors of Oxipital fields, so
+    Oxipital itself carries no `[Animate]`: `spawn` = the Orb Group's `dancerIntensity` (its emitter intensity),
+    `turbulence` / `turbulenceFrequency` = Force Group 1's `curlIntensity` / `curlFrequency`, `perlin` /
+    `perlinFrequency` = its `perlinIntensity` / `perlinFrequency`. Keyed on `Show/Act3Controller`
+    (`AbyssParticles_*`, Timeline, Chataigne, Take Recorder), written every frame in Play mode onto the groups
+    (execution order -50: after the controller, before the groups). While `driveOrb` / `driveForce` is on, those
+    fields belong to the script: tune them on the controller, not on the group (overwritten). Another Oxipital value
+    to animate: add a field there the same way.
 
 - **Act 4, See Through** (`Assets/Acts/Act4_SeeThrough/`): a lone tree on top of a green hill; what looks alone is
   connected (roots, organisms around it). Camera: an insect flying around and through the tree, also under the

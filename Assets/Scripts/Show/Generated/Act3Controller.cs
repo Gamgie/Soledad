@@ -22,6 +22,18 @@ namespace Soledad
         [Tooltip("How much the sun lights the fog: the strength of the shafts against the lit rocks.")]
         [Range(0f, 16f)] public float AbyssLighting_shaftStrength = 6f;
 
+        [Header("AbyssParticles")]
+        [Tooltip("Particles spawned: the Orb Group's dancer intensity (its emitter intensity). 0 = none.")]
+        [Range(0f, 1f)] public float AbyssParticles_spawn = 0.589f;
+        [Tooltip("Turbulence (curl noise) strength: curlIntensity.")]
+        [Range(0f, 1f)] public float AbyssParticles_turbulence = 0.379f;
+        [Tooltip("Turbulence frequency: curlFrequency.")]
+        [Range(0f, 5f)] public float AbyssParticles_turbulenceFrequency = 0.2287f;
+        [Tooltip("Perlin noise strength: perlinIntensity.")]
+        [Range(0f, 1f)] public float AbyssParticles_perlin = 0.0073f;
+        [Tooltip("Perlin frequency: perlinFrequency.")]
+        [Range(0f, 5f)] public float AbyssParticles_perlinFrequency = 0.42f;
+
         [Header("BulbSpawner")]
         [Tooltip("Bulbs launched per second.")]
         [Range(0f, 20f)] public float BulbSpawner_spawnRate = 0.5f;
@@ -36,13 +48,19 @@ namespace Soledad
         public float BulbSpawner_driftMax = 3f;
 
         global::Soledad.AbyssLighting _target0;
-        global::Soledad.BulbSpawner _target1;
+        global::Soledad.AbyssParticles _target1;
+        global::Soledad.BulbSpawner _target2;
 
         float _last_AbyssLighting_sunElevation;
         float _last_AbyssLighting_sunAzimuth;
         float _last_AbyssLighting_sunIntensity;
         Color _last_AbyssLighting_sunColor;
         float _last_AbyssLighting_shaftStrength;
+        float _last_AbyssParticles_spawn;
+        float _last_AbyssParticles_turbulence;
+        float _last_AbyssParticles_turbulenceFrequency;
+        float _last_AbyssParticles_perlin;
+        float _last_AbyssParticles_perlinFrequency;
         float _last_BulbSpawner_spawnRate;
         float _last_BulbSpawner_lifeMin;
         float _last_BulbSpawner_lifeMax;
@@ -56,13 +74,15 @@ namespace Soledad
         protected override void Bind(Transform root)
         {
             _target0 = Find<global::Soledad.AbyssLighting>(root);
-            _target1 = Find<global::Soledad.BulbSpawner>(root);
+            _target1 = Find<global::Soledad.AbyssParticles>(root);
+            _target2 = Find<global::Soledad.BulbSpawner>(root);
         }
 
         protected override void Unbind()
         {
             _target0 = null;
             _target1 = null;
+            _target2 = null;
         }
 
         protected override void Push()
@@ -77,13 +97,21 @@ namespace Soledad
             }
             if (_target1 != null)
             {
-                _target1.spawnRate = BulbSpawner_spawnRate;
-                _target1.lifeMin = BulbSpawner_lifeMin;
-                _target1.lifeMax = BulbSpawner_lifeMax;
-                _target1.riseSpeedMin = BulbSpawner_riseSpeedMin;
-                _target1.riseSpeedMax = BulbSpawner_riseSpeedMax;
-                _target1.driftMin = BulbSpawner_driftMin;
-                _target1.driftMax = BulbSpawner_driftMax;
+                _target1.spawn = AbyssParticles_spawn;
+                _target1.turbulence = AbyssParticles_turbulence;
+                _target1.turbulenceFrequency = AbyssParticles_turbulenceFrequency;
+                _target1.perlin = AbyssParticles_perlin;
+                _target1.perlinFrequency = AbyssParticles_perlinFrequency;
+            }
+            if (_target2 != null)
+            {
+                _target2.spawnRate = BulbSpawner_spawnRate;
+                _target2.lifeMin = BulbSpawner_lifeMin;
+                _target2.lifeMax = BulbSpawner_lifeMax;
+                _target2.riseSpeedMin = BulbSpawner_riseSpeedMin;
+                _target2.riseSpeedMax = BulbSpawner_riseSpeedMax;
+                _target2.driftMin = BulbSpawner_driftMin;
+                _target2.driftMax = BulbSpawner_driftMax;
             }
         }
 
@@ -94,6 +122,11 @@ namespace Soledad
             _last_AbyssLighting_sunIntensity = AbyssLighting_sunIntensity;
             _last_AbyssLighting_sunColor = AbyssLighting_sunColor;
             _last_AbyssLighting_shaftStrength = AbyssLighting_shaftStrength;
+            _last_AbyssParticles_spawn = AbyssParticles_spawn;
+            _last_AbyssParticles_turbulence = AbyssParticles_turbulence;
+            _last_AbyssParticles_turbulenceFrequency = AbyssParticles_turbulenceFrequency;
+            _last_AbyssParticles_perlin = AbyssParticles_perlin;
+            _last_AbyssParticles_perlinFrequency = AbyssParticles_perlinFrequency;
             _last_BulbSpawner_spawnRate = BulbSpawner_spawnRate;
             _last_BulbSpawner_lifeMin = BulbSpawner_lifeMin;
             _last_BulbSpawner_lifeMax = BulbSpawner_lifeMax;
@@ -136,46 +169,76 @@ namespace Soledad
                 if (_target0 != null) _target0.shaftStrength = AbyssLighting_shaftStrength;
                 changed = true;
             }
+            if (AbyssParticles_spawn != _last_AbyssParticles_spawn)
+            {
+                _last_AbyssParticles_spawn = AbyssParticles_spawn;
+                if (_target1 != null) _target1.spawn = AbyssParticles_spawn;
+                changed = true;
+            }
+            if (AbyssParticles_turbulence != _last_AbyssParticles_turbulence)
+            {
+                _last_AbyssParticles_turbulence = AbyssParticles_turbulence;
+                if (_target1 != null) _target1.turbulence = AbyssParticles_turbulence;
+                changed = true;
+            }
+            if (AbyssParticles_turbulenceFrequency != _last_AbyssParticles_turbulenceFrequency)
+            {
+                _last_AbyssParticles_turbulenceFrequency = AbyssParticles_turbulenceFrequency;
+                if (_target1 != null) _target1.turbulenceFrequency = AbyssParticles_turbulenceFrequency;
+                changed = true;
+            }
+            if (AbyssParticles_perlin != _last_AbyssParticles_perlin)
+            {
+                _last_AbyssParticles_perlin = AbyssParticles_perlin;
+                if (_target1 != null) _target1.perlin = AbyssParticles_perlin;
+                changed = true;
+            }
+            if (AbyssParticles_perlinFrequency != _last_AbyssParticles_perlinFrequency)
+            {
+                _last_AbyssParticles_perlinFrequency = AbyssParticles_perlinFrequency;
+                if (_target1 != null) _target1.perlinFrequency = AbyssParticles_perlinFrequency;
+                changed = true;
+            }
             if (BulbSpawner_spawnRate != _last_BulbSpawner_spawnRate)
             {
                 _last_BulbSpawner_spawnRate = BulbSpawner_spawnRate;
-                if (_target1 != null) _target1.spawnRate = BulbSpawner_spawnRate;
+                if (_target2 != null) _target2.spawnRate = BulbSpawner_spawnRate;
                 changed = true;
             }
             if (BulbSpawner_lifeMin != _last_BulbSpawner_lifeMin)
             {
                 _last_BulbSpawner_lifeMin = BulbSpawner_lifeMin;
-                if (_target1 != null) _target1.lifeMin = BulbSpawner_lifeMin;
+                if (_target2 != null) _target2.lifeMin = BulbSpawner_lifeMin;
                 changed = true;
             }
             if (BulbSpawner_lifeMax != _last_BulbSpawner_lifeMax)
             {
                 _last_BulbSpawner_lifeMax = BulbSpawner_lifeMax;
-                if (_target1 != null) _target1.lifeMax = BulbSpawner_lifeMax;
+                if (_target2 != null) _target2.lifeMax = BulbSpawner_lifeMax;
                 changed = true;
             }
             if (BulbSpawner_riseSpeedMin != _last_BulbSpawner_riseSpeedMin)
             {
                 _last_BulbSpawner_riseSpeedMin = BulbSpawner_riseSpeedMin;
-                if (_target1 != null) _target1.riseSpeedMin = BulbSpawner_riseSpeedMin;
+                if (_target2 != null) _target2.riseSpeedMin = BulbSpawner_riseSpeedMin;
                 changed = true;
             }
             if (BulbSpawner_riseSpeedMax != _last_BulbSpawner_riseSpeedMax)
             {
                 _last_BulbSpawner_riseSpeedMax = BulbSpawner_riseSpeedMax;
-                if (_target1 != null) _target1.riseSpeedMax = BulbSpawner_riseSpeedMax;
+                if (_target2 != null) _target2.riseSpeedMax = BulbSpawner_riseSpeedMax;
                 changed = true;
             }
             if (BulbSpawner_driftMin != _last_BulbSpawner_driftMin)
             {
                 _last_BulbSpawner_driftMin = BulbSpawner_driftMin;
-                if (_target1 != null) _target1.driftMin = BulbSpawner_driftMin;
+                if (_target2 != null) _target2.driftMin = BulbSpawner_driftMin;
                 changed = true;
             }
             if (BulbSpawner_driftMax != _last_BulbSpawner_driftMax)
             {
                 _last_BulbSpawner_driftMax = BulbSpawner_driftMax;
-                if (_target1 != null) _target1.driftMax = BulbSpawner_driftMax;
+                if (_target2 != null) _target2.driftMax = BulbSpawner_driftMax;
                 changed = true;
             }
             return changed;
