@@ -15,7 +15,9 @@ namespace Soledad
     /// each format while the act's own tracks (group "Show") are shared.
     ///
     /// <see cref="record"/> unmutes the Recorder track of each camera group: Play then renders the shown act's
-    /// Timeline to image sequences. Off, Play is a preview and nothing is written.
+    /// Timeline to image sequences. Off, Play is a preview and nothing is written. It is an armed record button: when
+    /// a Play session that had it on stops, it turns itself off (FilmRecordDisarm, editor), so the next Play cannot
+    /// overwrite the frames just rendered; scenes are always saved with it off.
     ///
     /// A <see cref="TakeRecorder"/> whose group is a camera group follows <see cref="format"/>: its takes go into the
     /// camera group of the format in use.
@@ -35,7 +37,7 @@ namespace Soledad
         public Format format = Format.Flat;
         [Tooltip("Play mode plays the Timeline of the shown act (open the act scene next to Soledad_Main). Off for the live show.")]
         public bool playTimelines = true;
-        [Tooltip("Unmute the Recorder tracks: Play renders the shown act's Timeline to Recordings/. Off: preview only.")]
+        [Tooltip("Armed record: unmutes the Recorder tracks, Play renders the shown act's Timeline. Turns itself off when Play stops. Off: preview only.")]
         public bool record;
 
         public Oxipital.CameraController cameraController;

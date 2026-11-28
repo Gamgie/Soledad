@@ -728,7 +728,13 @@ fixed so re-renders match. Inputs that are not recorded (Leap, Spout, optical fl
 live show included: it sets `CameraController.isFullDome` (read once when the controller is enabled: set it before
 Play), the `Dome Creator` and the main camera, and mutes the other format's camera group in all five Timelines (the
 assets change: commit them in the format you work in). `record` unmutes the Recorder tracks (off: Play is a
-preview, nothing written). In a preview `FilmTimeline` plays the director on the audio clock (DSPClock), so the
+preview, nothing written). It is an **armed record** (`FilmRecordDisarm`, `Assets/Scripts/Show/Editor`; Arm Record
+button of the `Film` inspector, red while armed): when a Play session that had it on stops, it turns itself off and
+mutes the Recorder tracks again, so the next Play cannot overwrite the frames just rendered. Scenes are always saved
+with it off (put back on right after a save while armed), so Unity never reopens armed and disarming needs no save.
+Unity can restore the scene from its Play backup (armed) a few updates after Play stops, so the disarm is repeated
+over the two seconds after Stop (a `delayCall` registered on EnteredEditMode never ran; arming within those two
+seconds is undone). In a preview `FilmTimeline` plays the director on the audio clock (DSPClock), so the
 picture stays on the sound (the Act 1 Timeline holds the temporary soundtrack) even when frames are slow; with `record`
 on, game time, stepped one frame at a time by the Recorder. `playTimelines` (off for the live show): in Play mode the Timeline of the shown act
 plays from its start (`ShowController.ShownAct`, so open the act scene next to Soledad_Main, then Play);
