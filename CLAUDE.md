@@ -83,7 +83,18 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
   to fade their own content.
 - Forces: the Ballet feeds its force groups only to the Orb Groups of its own `Orb Groups` manager, so `Act` forwards
   the same buffers (by name, `Force Group N`) to every Orb Group under the act in Play mode (`linkForces`, on): act
-  particles answer the Chataigne force groups, each scaled by its own `forceWeight`.
+  particles answer the Chataigne force groups, each scaled by its own `forceWeight`. An act can also hold its **own
+  Force Groups** (`actForces`, on): Core's `Force Group` prefab instances anywhere under the act, named after the VFX
+  slot they fill (`Force Group 1` to `4`, the OrbVFX has four), saved in the act scene so they are the same at every
+  Play and out of Chataigne's reach (acts are hidden from OSCQuery). They feed the act's Orb Groups only and take the
+  slot of their name: the Ballet's force group of that name is then not forwarded (checked in Play: the Ballet's
+  Force Group 1 pushing hard left Act 3's orb untouched, its Force Group 3 reached it).
+- **Keep Play Values** (`Assets/Scripts/Show/Editor/ActPlayValues.cs`, button of the `Act` inspector in Play mode):
+  Oxipital groups only run in Play mode, so the act's own Orb, Force and Light Groups are tuned there, and Unity drops
+  Play mode changes. A marked act has those groups read when Play stops (each group's Oxipital components, dance
+  patterns included, and its local Transform) and written back into the act scene (undoable; save the scene). Only
+  the fields shown in the Inspector are written: runtime state (`HideInInspector`, e.g. `infiniteCount`) keeps the
+  scene's value. If the act scene was not open next to Soledad_Main, it is opened additively for that.
 - The Sun of Soledad_Main is lit by the acts through `SunControl` (`Assets/Scripts/Show`): an act script implements
   `ISunDriver` (`DrivesSun` = its `overrideSun`, `DriveSun(sun, data)` sets what it wants), calls `Register` /
   `Unregister` in OnEnable / OnDisable and `Drive(this)` every frame. Act scripts never keep the Sun's own values:

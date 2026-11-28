@@ -11,6 +11,10 @@ namespace Soledad
     // Forces: the Ballet only feeds its force groups to the Orb Groups of its own Orb Groups manager, so the act
     // forwards them (the same buffers, by name: "Force Group 1", ...) to every Orb Group under the act. Each group's
     // forceWeight still says how much the forces move it (0 = not at all).
+    // An act can also hold its own Force Groups (Force Group prefab instances anywhere under the act, named after the
+    // VFX slot they fill: "Force Group 1" to "Force Group 4"), saved in the act scene so they are the same at every
+    // Play and out of Chataigne's reach (the act is hidden from OSCQuery). They feed the act's Orb Groups only, and
+    // take the slot of their name: the Ballet's force group of the same name is then not forwarded.
     [DisallowMultipleComponent]
     public class Act : MonoBehaviour
     {
@@ -18,8 +22,11 @@ namespace Soledad
         [Range(0f, 1f)]
         public float weight = 1f;
 
-        [Tooltip("Feed the Ballet's force groups (Chataigne) to the Orb Groups under this act.")]
+        [Tooltip("Feed the Ballet's force groups (Chataigne) to the Orb Groups under this act, except the slots taken by the act's own Force Groups.")]
         public bool linkForces = true;
+
+        [Tooltip("Feed the act's own Force Groups (under the act, named \"Force Group 1\" to \"Force Group 4\") to the Orb Groups under this act.")]
+        public bool actForces = true;
 
         Volume[] _volumes;
         float[] _baseWeights;
@@ -28,8 +35,17 @@ namespace Soledad
         VisualEffect[] _orbVfx;
         Transform _forceRoot;
         StandardForceGroup[] _forces = new StandardForceGroup[0];
+        bool[] _forceTaken = new bool[0]; // the act has its own force group of that name
         int[] _forceIds = new int[0], _forceIdsB = new int[0];
         int _forceChildCount = -1;
+        bool _takenForActForces;
+
+        StandardForceGroup[] _localForces;
+        string[] _localForceNames;
+        int[] _localForceIds, _localForceIdsB;
+
+        /// <summary>The act's own Force Groups (under the act), found on Awake.</summary>
+        public StandardForceGroup[] LocalForces => _localForces;
 
         void Awake()
         {
@@ -42,13 +58,28 @@ namespace Soledad
             _orbVfx = new VisualEffect[groups.Length];
             for (int i = 0; i < groups.Length; i++)
                 _orbVfx[i] = groups[i].GetComponent<VisualEffect>();
+
+            _localForces = GetComponentsInChildren<StandardForceGroup>(true);
+            _localForceNames = new string[_localForces.Length];
+            _localForceIds = new int[_localForces.Length];
+            _localForceIdsB = new int[_localForces.Length];
+            for (int i = 0; i < _localForces.Length; i++)
+            {
+                _localForceNames[i] = _localForces[i].gameObject.name;
+                _localForceIds[i] = Shader.PropertyToID(_localForceNames[i]);
+                _localForceIdsB[i] = Shader.PropertyToID(_localForceNames[i] + "B");
+            }
         }
 
         void OnEnable() => _appliedWeight = -1f;
 
         void Update()
         {
-            if (linkForces && Application.isPlaying && _orbVfx.Length > 0) LinkForces();
+            if (Application.isPlaying && _orbVfx.Length > 0)
+            {
+                if (linkForces) LinkBalletForces();
+                if (actForces) LinkActForces();
+            }
 
             if (weight == _appliedWeight) return;
             _appliedWeight = weight;
@@ -57,7 +88,17 @@ namespace Soledad
                     _volumes[i].weight = _baseWeights[i] * weight;
         }
 
-        void LinkForces()
+        void LinkActForces()
+        {
+            for (int f = 0; f < _localForces.Length; f++)
+            {
+                var force = _localForces[f];
+                if (force == null || !force.isActiveAndEnabled) continue;
+                SetForce(force.buffer, _localForceIds[f], _localForceIdsB[f]);
+            }
+        }
+
+        void LinkBalletForces()
         {
             if (_forceRoot == null)
             {
@@ -67,34 +108,45 @@ namespace Soledad
                 _forceChildCount = -1;
             }
             // The force groups change only when Chataigne changes their count (allocation then only)
-            if (_forceRoot.childCount != _forceChildCount) CollectForces();
+            if (_forceRoot.childCount != _forceChildCount || actForces != _takenForActForces) CollectForces();
 
             for (int f = 0; f < _forces.Length; f++)
             {
                 var force = _forces[f];
                 if (force == null) { _forceChildCount = -1; continue; }
-                var buffer = force.buffer;
-                if (buffer == null || !buffer.IsValid()) continue;
-                for (int v = 0; v < _orbVfx.Length; v++)
-                {
-                    var vfx = _orbVfx[v];
-                    if (vfx == null) continue;
-                    if (vfx.HasGraphicsBuffer(_forceIds[f])) vfx.SetGraphicsBuffer(_forceIds[f], buffer);
-                    if (vfx.HasGraphicsBuffer(_forceIdsB[f])) vfx.SetGraphicsBuffer(_forceIdsB[f], buffer);
-                }
+                if (_forceTaken[f]) continue;
+                SetForce(force.buffer, _forceIds[f], _forceIdsB[f]);
+            }
+        }
+
+        void SetForce(GraphicsBuffer buffer, int id, int idB)
+        {
+            if (buffer == null || !buffer.IsValid()) return;
+            for (int v = 0; v < _orbVfx.Length; v++)
+            {
+                var vfx = _orbVfx[v];
+                if (vfx == null) continue;
+                if (vfx.HasGraphicsBuffer(id)) vfx.SetGraphicsBuffer(id, buffer);
+                if (vfx.HasGraphicsBuffer(idB)) vfx.SetGraphicsBuffer(idB, buffer);
             }
         }
 
         void CollectForces()
         {
             _forceChildCount = _forceRoot.childCount;
+            _takenForActForces = actForces;
             _forces = _forceRoot.GetComponentsInChildren<StandardForceGroup>();
+            _forceTaken = new bool[_forces.Length];
             _forceIds = new int[_forces.Length];
             _forceIdsB = new int[_forces.Length];
             for (int i = 0; i < _forces.Length; i++)
             {
-                _forceIds[i] = Shader.PropertyToID(_forces[i].gameObject.name);
-                _forceIdsB[i] = Shader.PropertyToID(_forces[i].gameObject.name + "B");
+                string name = _forces[i].gameObject.name;
+                _forceIds[i] = Shader.PropertyToID(name);
+                _forceIdsB[i] = Shader.PropertyToID(name + "B");
+                if (actForces)
+                    for (int l = 0; l < _localForceNames.Length; l++)
+                        if (_localForceNames[l] == name && _localForces[l] != null) _forceTaken[i] = true;
             }
         }
     }
