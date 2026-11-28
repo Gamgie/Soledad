@@ -8,10 +8,16 @@ namespace Soledad
     /// each from one of the spawn points (the children of this object, placed by hand on the cave floor: move, add or
     /// remove them freely) offset by up to <see cref="spawnRadius"/>, with its own life, rise speed and drift drawn
     /// between the min and max values. The bulbs are pooled (created when the act starts, up to <see cref="maxBulbs"/>,
-    /// reused, never destroyed during the show). Random draws come from a seeded generator and time from Time.deltaTime,
-    /// so a Recorder render repeats. Play mode only.
+    /// reused, never destroyed during the show). Play mode only.
+    /// Deterministic: the same at every Play, whatever the frame rate. Time is the film clock
+    /// (<see cref="FilmTimeline.TryGetClock"/>: the act Timeline's time, 0 until it starts) or, with no Timeline (live
+    /// show), game time. Each launch happens at its exact time within the frame (the spawn rate integrated between
+    /// frames, taken as linear from one frame's value to the next), each bulb is placed from its age on that clock
+    /// (nothing accumulated per frame), a full pool delays a launch to the exact end of the first bulb to finish, and
+    /// the bulb used is the free one with the lowest index. Random draws come from a seeded generator, in launch order.
+    /// Jumping back in time (Timeline scrubbed back) starts over from there, with nothing in flight.
     /// </summary>
-    [DefaultExecutionOrder(-10)]   // before the bulbs, so a look change shows on the same frame
+    [DefaultExecutionOrder(-10)]   // before the bulbs
     public class BulbSpawner : MonoBehaviour
     {
         [Tooltip("The bulb to launch (Prefabs/Rising Bulb).")]
@@ -22,7 +28,7 @@ namespace Soledad
         [Range(0f, 20f)] public float spawnRate = 0.5f;
         [Tooltip("Random offset around the spawn point (m, horizontal).")]
         public float spawnRadius = 1.5f;
-        [Tooltip("Most bulbs alive at once, live. When reached, launches wait. Lowered: bulbs in flight end their life.")]
+        [Tooltip("Most bulbs alive at once, live. When reached, a launch waits for the first bulb to finish. Lowered: bulbs in flight end their life.")]
         [Min(0)] public int maxBulbs = 48;
         public int seed = 0;
 
@@ -52,23 +58,37 @@ namespace Soledad
         [Tooltip("Costly: each shadowed point light redraws the scene 6 times.")]
         public bool shadows = false;
 
+        /// <summary>Every pooled bulb, in pool order (a bulb keeps its index for the whole Play session); active = in flight.</summary>
+        public IReadOnlyList<RisingBulb> Bulbs => _all;
+
+        /// <summary>Launch time of pooled bulb <paramref name="index"/> on the spawner's clock (s).</summary>
+        public double LaunchTimeOf(int index) => _launchTime[index];
+
+        /// <summary>Bulbs launched since the start (or the last jump back).</summary>
+        public int Launched => _launched;
+
         readonly List<RisingBulb> _all = new List<RisingBulb>();
-        readonly List<RisingBulb> _free = new List<RisingBulb>();
         readonly List<Transform> _points = new List<Transform>();
-        System.Action<RisingBulb> _onFinished;
+        // Per pooled bulb (same index as _all): its launch and end times on the spawner's clock (s)
+        readonly List<double> _launchTime = new List<double>();
+        readonly List<double> _endTime = new List<double>();
+        // Launch requests (times) waiting for a free bulb, in order
+        readonly List<double> _requests = new List<double>();
+        static readonly System.Action<RisingBulb> NoFinish = b => { };
         Transform _pool;
         Unity.Mathematics.Random _random;
         float _pending;
+        float _lastRate;
         int _launched;
+        double _clock;
+        double _gameClock;
+        bool _clockStarted;
         bool _ready;
 
         void OnEnable()
         {
-            _random = new Unity.Mathematics.Random((uint)(seed * 7919 + 1));
-            _pending = 0f;
-            _launched = 0;
-            _onFinished = Return;
             if (!_ready) Prewarm();
+            Restart(0);
             // The spawn points' markers (Prefabs/Spawn Point: an emissive sphere) only show in edit mode
             for (int i = 0; i < transform.childCount; i++)
                 if (transform.GetChild(i) != _pool) HideMarkers(transform.GetChild(i));
@@ -94,38 +114,143 @@ namespace Soledad
             _ready = true;
         }
 
-        void CreateBulb()
+        int CreateBulb()
         {
             RisingBulb bulb = Instantiate(bulbPrefab, _pool);
             bulb.name = "Bulb " + (_all.Count + 1);
             bulb.loop = false;
-            bulb.finished = _onFinished;
+            bulb.externalClock = true;      // placed by its age on the spawner's clock (SetAge)
+            bulb.finished = NoFinish;       // never launches itself when enabled
             bulb.gameObject.SetActive(false);
             _all.Add(bulb);
-            _free.Add(bulb);
+            _launchTime.Add(0);
+            _endTime.Add(double.NegativeInfinity);
+            return _all.Count - 1;
+        }
+
+        // Back to the start: nothing in flight, generator reseeded, clock read again on the next frame
+        void Restart(double time)
+        {
+            _random = new Unity.Mathematics.Random((uint)(seed * 7919 + 1));
+            _pending = 0f;
+            _launched = 0;
+            _requests.Clear();
+            for (int i = 0; i < _all.Count; i++) Return(i);
+            _clock = time;
+            _lastRate = spawnRate;
+            _clockStarted = false;
+        }
+
+        // The spawner's time: the film clock when a Timeline plays (or will), else game time. scheduleTime is the
+        // director's own time (the one the controllers' values belong to), the return value the smoothed one
+        double ReadClock(out double scheduleTime)
+        {
+            if (FilmTimeline.TryGetClock(out double t, out scheduleTime)) return t;
+            _gameClock += Time.deltaTime;
+            scheduleTime = _gameClock;
+            return _gameClock;
         }
 
         void Update()
         {
             if (!_ready) return;
-            // The look is the spawner's: pushed to every bulb in flight, before they update
-            for (int i = 0; i < _all.Count; i++)
-                if (_all[i].gameObject.activeSelf) ApplyLook(_all[i]);
-            if (spawnRate <= 0f) return;
-            _pending += spawnRate * Time.deltaTime;
-            while (_pending >= 1f)
+            // Two times. The director's own time schedules the launches: in Update it is still the time the director
+            // evaluated at the end of the previous frame, the time the spawnRate pushed by the act controller (at the
+            // start of this frame) belongs to. Measured: scheduling on the smoothed clock shifted the launches by 13 to
+            // 17 ms between 45 and 12 fps, and pairing the rate with the time read a frame earlier by 50 ms between
+            // steps of 1/30 and 1/12 s. The smoothed film clock places the bulbs (the director's time moves by audio
+            // buffers in a preview: stepped motion).
+            double place = ReadClock(out double now);
+            if (!_clockStarted)
             {
-                _pending -= 1f;
-                if (!Launch()) { _pending = 0f; break; }
+                _clock = now;
+                _lastRate = spawnRate;
+                _clockStarted = true;
+            }
+            if (now < _clock - 0.05)                // scrubbed back: start over from there
+            {
+                Restart(now);
+                _clock = now;
+                _clockStarted = true;
+            }
+
+            // Launch requests at their exact times: the count grows by the rate integrated over the frame's interval
+            // (the rate linear from the last frame's value to this one's), a launch where it reaches a whole number
+            double from = _clock, dt = now - _clock;
+            if (dt > 0)
+            {
+                float added = 0.5f * (_lastRate + spawnRate) * (float)dt;
+                while (added > 0f && _pending + added >= 1f)
+                {
+                    float need = 1f - _pending;
+                    double at = from + dt * (need / added);
+                    _requests.Add(at);
+                    added -= need;
+                    dt = now - at;
+                    from = at;
+                    _pending = 0f;
+                }
+                if (added > 0f) _pending += added;
+            }
+            _lastRate = spawnRate;
+
+            ServeRequests(now);
+            _clock = now;
+
+            // Every bulb in flight placed from its age on the smoothed clock, with the spawner's look (its end is on the
+            // schedule's time, like its launch)
+            for (int i = 0; i < _all.Count; i++)
+            {
+                RisingBulb bulb = _all[i];
+                if (!bulb.gameObject.activeSelf) continue;
+                if (now >= _endTime[i]) { Return(i); continue; }
+                ApplyLook(bulb);
+                bulb.SetAge((float)(place - _launchTime[i]));
             }
         }
 
-        bool Launch()
+        // Launches the waiting requests, in order: each at its own time or, the pool full then, at the end of the first
+        // bulb to finish after it (if that is before now; otherwise the request waits for a later frame)
+        void ServeRequests(double now)
         {
-            // maxBulbs caps the bulbs in flight, live: lowered, launches wait until enough have finished (the ones in
-            // flight end their life); raised above the pool, the pool grows (allocates once, only then)
-            if (_all.Count - _free.Count >= maxBulbs) return false;
-            if (_free.Count == 0) CreateBulb();
+            int served = 0;
+            while (served < _requests.Count)
+            {
+                double at = _requests[served];
+                for (int i = 0; i < _all.Count; i++)
+                    if (_all[i].gameObject.activeSelf && _endTime[i] <= at) Return(i);   // over by then: free again
+                if (Alive() >= maxBulbs)
+                {
+                    double firstEnd = double.PositiveInfinity;
+                    for (int i = 0; i < _all.Count; i++)
+                        if (_all[i].gameObject.activeSelf && _endTime[i] < firstEnd) firstEnd = _endTime[i];
+                    if (maxBulbs <= 0 || firstEnd > now) break;
+                    _requests[served] = firstEnd;   // launched when that bulb ends (freed on the next pass)
+                    continue;
+                }
+                Launch(at);
+                served++;
+            }
+            if (served > 0) _requests.RemoveRange(0, served);
+        }
+
+        int Alive()
+        {
+            int n = 0;
+            for (int i = 0; i < _all.Count; i++)
+                if (_all[i].gameObject.activeSelf) n++;
+            return n;
+        }
+
+        void Launch(double at)
+        {
+            // The free bulb with the lowest index, so the same bulb flies the same path at every Play; raised above
+            // the pool, the pool grows (allocates once, only then)
+            int index = -1;
+            for (int i = 0; i < _all.Count && index < 0; i++)
+                if (!_all[i].gameObject.activeSelf) index = i;
+            if (index < 0) index = CreateBulb();
+
             // The spawn points are the other active children (read live: move, add or remove them while playing)
             _points.Clear();
             for (int i = 0; i < transform.childCount; i++)
@@ -138,16 +263,15 @@ namespace Soledad
             Vector2 offset = _random.NextFloat2Direction() * (spawnRadius * Mathf.Sqrt(_random.NextFloat()));
             start += new Vector3(offset.x, 0f, offset.y);
 
-            RisingBulb bulb = _free[_free.Count - 1];
-            _free.RemoveAt(_free.Count - 1);
+            RisingBulb bulb = _all[index];
             bulb.life = _random.NextFloat(Mathf.Min(lifeMin, lifeMax), Mathf.Max(lifeMin, lifeMax));
             bulb.riseSpeed = _random.NextFloat(Mathf.Min(riseSpeedMin, riseSpeedMax), Mathf.Max(riseSpeedMin, riseSpeedMax));
             bulb.drift = _random.NextFloat(Mathf.Min(driftMin, driftMax), Mathf.Max(driftMin, driftMax));
-            bulb.finished = _onFinished;
+            _launchTime[index] = at;
+            _endTime[index] = at + bulb.life;
             ApplyLook(bulb);
             bulb.gameObject.SetActive(true);
             bulb.Launch(start, seed * 1000 + _launched++);
-            return true;
         }
 
         void ApplyLook(RisingBulb bulb)
@@ -162,10 +286,11 @@ namespace Soledad
             bulb.shadows = shadows;
         }
 
-        void Return(RisingBulb bulb)
+        void Return(int index)
         {
-            bulb.gameObject.SetActive(false);
-            _free.Add(bulb);
+            RisingBulb bulb = _all[index];
+            if (bulb.gameObject.activeSelf) bulb.gameObject.SetActive(false);
+            _endTime[index] = double.NegativeInfinity;
         }
 
         // The spawn points in the Scene view: their spread and the start of the rise

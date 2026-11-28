@@ -459,8 +459,19 @@ sky, no bloom, fog off.
     it shows whatever the exposure) to place them in edit mode; the spawner deactivates every child of its spawn
     points in Play mode (also for points added while playing), so they never show in the show or the film. Each bulb draws its
     `life` (25 to 45 s), `riseSpeed` (1.5 to 3.5 m/s) and `drift` (0.5 to 3 m) between the min and max fields, from a
-    seeded generator (`seed`), so renders repeat. `maxBulbs` caps the bulbs in flight, live: when reached, launches
-    wait; lowered, the bulbs in flight end their life. Pool created in Play mode under `Bulbs (generated)` (never
+    seeded generator (`seed`), in launch order. `maxBulbs` caps the bulbs in flight, live: when reached, a launch
+    waits for the exact end of the first bulb to finish; lowered, the bulbs in flight end their life.
+    **Deterministic, the same at every Play whatever the frame rate** (2026-11-28): the spawner runs on the film clock
+    (`FilmTimeline.TryGetClock`: the act Timeline's time, 0 until it starts; game time with no Timeline, live show),
+    not on `Time.deltaTime`. Launches are scheduled on the director's own time (in `Update` it is still the time the
+    director evaluated at the end of the previous frame, the time the `spawnRate` pushed by `Act3Controller` belongs
+    to), each at its exact time within the frame (the rate integrated between frames, taken as linear); each bulb is
+    placed from its age (`RisingBulb.SetAge`, `externalClock`: nothing accumulated per frame) on the smoothed film clock;
+    the bulb used is the free one with the lowest index; scrubbing back starts over. Checked with the Timeline on game
+    time at steps of 1/30 and 1/12 s: the same 8 launches by 40 s within 0.2 ms, same draws, same positions. Before,
+    game time drifted from the Timeline's audio clock in a preview, launches fell on whole frames, the act's loading
+    counted and a full pool waited for whichever frame a bulb ended on. Measured on the way: scheduling on the smoothed
+    clock shifted launches by 13 to 17 ms (45 vs 12 fps), pairing the rate with the time read a frame earlier by 50 ms. Pool created in Play mode under `Bulbs (generated)` (never
     saved), `maxBulbs` bulbs at the start, grown (one allocation each) if `maxBulbs` is raised beyond it. The look of all bulbs is set on the
     spawner (Look: `color`, `intensity`, `range`, `size`, `meshEmission`, `volumetric`, `volumetricIntensity`,
     `shadows`), pushed every frame to the bulbs in flight (the spawner runs before them, execution order -10), so the
@@ -743,6 +754,10 @@ seconds is undone). In a preview `FilmTimeline` plays the director on the audio 
 picture stays on the sound (the Act 1 Timeline holds the temporary soundtrack) even when frames are slow; with `record`
 on, game time, stepped one frame at a time by the Recorder. `playTimelines` (off for the live show): in Play mode the Timeline of the shown act
 plays from its start (`ShowController.ShownAct`, so open the act scene next to Soledad_Main, then Play);
+`FilmTimeline.TryGetClock` is the **film clock** for act scripts that must repeat exactly (Act 3 bulbs): the playing
+Timeline's time (0 while it is held at its start or not started yet; false with no Timeline, run on game time then),
+smoothed on the frame time in a preview (the audio clock moves by ~20 ms buffers), exact during a Recorder render; its
+second overload also gives the director's own time, to schedule against the values the controllers receive.
 `rideSpline` first waits for the act's path and restarts the Spline camera ride; the first image is then a cut
 onto the Timeline's start (keys at 0 evaluated at once, the ride reset again and made to ride in that frame from
 just below its start, the Spline camera updated once with a negative deltaTime, Cinemachine's brain reset): before,

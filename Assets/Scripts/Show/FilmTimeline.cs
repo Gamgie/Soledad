@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -41,9 +42,71 @@ namespace Soledad
         int _steady;
         double _lastRealTime, _waitStart;
 
+        // ---- Film clock, for act scripts that must repeat exactly (see TryGetClock) ----
+        static FilmTimeline s_current;      // the Timeline started last (one plays at a time)
+        static bool s_expected;             // Film.playTimelines: a Timeline will play, even if not started yet
+        static int s_clockFrame = -1;
+        static double s_clock, s_offset;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetClock()
+        {
+            s_current = null;
+            s_expected = false;
+            s_clockFrame = -1;
+            s_clock = s_offset = 0;
+        }
+
+        /// <summary>
+        /// The film clock: the time of the playing act Timeline, so content driven by it is the same at every Play,
+        /// whatever the frame rate. False when no Timeline plays (live show, <see cref="Film.playTimelines"/> off):
+        /// run on game time then. When a Timeline will play but has not started (act loading, held at 0 while the
+        /// meshes load), the clock is 0. A Recorder render reads the director's game time (stepped one frame at a
+        /// time: exact); a preview reads the audio-clock time smoothed on the frame time (the director's time moves by
+        /// audio buffers of about 20 ms: stepped motion), snapping back if it drifts by more than 0.25 s (a jump).
+        /// </summary>
+        public static bool TryGetClock(out double time) => TryGetClock(out time, out _);
+
+        /// <summary>The film clock (smoothed, see above) and the director's own time this frame (what the act
+        /// controllers receive from the Timeline: schedule against it, place against the smoothed one).</summary>
+        public static bool TryGetClock(out double time, out double directorTime)
+        {
+            var c = s_current;
+            if (c == null || c.director == null)
+            {
+                time = directorTime = 0;
+                return s_expected;
+            }
+            directorTime = c.director.time;
+            if (s_clockFrame != Time.frameCount)
+            {
+                s_clockFrame = Time.frameCount;
+                double frame = Time.unscaledTimeAsDouble;
+                if (c._waiting || c._record || c.director.state != PlayState.Playing)
+                {
+                    s_clock = c.director.time;
+                    s_offset = s_clock - frame;
+                }
+                else
+                {
+                    double error = c.director.time - (frame + s_offset);
+                    s_offset += Math.Abs(error) > 0.25 ? error : error * 0.05;
+                    s_clock = frame + s_offset;
+                }
+            }
+            time = s_clock;
+            return true;
+        }
+
         void Start()
         {
             _film = GetComponentInParent<Film>();
+            if (_film != null && _film.playTimelines && Application.isPlaying) s_expected = true;
+        }
+
+        void OnDisable()
+        {
+            if (s_current == this) s_current = null;
         }
 
         void Update()
@@ -86,6 +149,8 @@ namespace Soledad
         {
             if (director == null) return;
             _started = true;
+            s_current = this;
+            s_clockFrame = -1;
             if (rideSpline && cameraController != null && cameraController.splineCamera != null)
             {
                 var spline = cameraController.splineCamera;

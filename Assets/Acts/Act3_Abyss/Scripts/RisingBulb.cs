@@ -91,8 +91,20 @@ namespace Soledad
             Apply(0f);
         }
 
+        /// <summary>Set by a spawner that gives the bulb its age itself (<see cref="SetAge"/>): its own Update then waits.</summary>
+        [System.NonSerialized] public bool externalClock;
+
+        /// <summary>Places the bulb at that age (s) since its launch: position, fade, light. Nothing else is accumulated,
+        /// so the same age always gives the same bulb.</summary>
+        public void SetAge(float age)
+        {
+            _age = age;
+            Apply(Mathf.Clamp(age, 0f, life));
+        }
+
         void Update()
         {
+            if (externalClock) return;
             _age += Time.deltaTime;
             if (_age >= life)
             {
