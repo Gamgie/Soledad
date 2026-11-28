@@ -479,6 +479,14 @@ sky, no bloom, fog off.
     (`Show/Act3Controller`, `BulbSpawner_*`: in Play mode edit them there, not on the spawner); the look is set on
     the spawner itself (not animated). Each live bulb is a volumetric point light, capped by `maxBulbs` (8 in the
     scene); without shadows, 8 bulbs measured no visible GPU cost (`shadows` costs 6 shadow faces per bulb).
+    **Bulbs push the particles** (`BulbForceLink`, on `Bulb Spawner`, 2026-11-28): each bulb carries one dancer of
+    `Particles/Force Group 2` through its `ManualDancePattern` (bulb N of the pool = dancer N = posN for the whole
+    session, so a dancer never jumps to another bulb; the pool hands out its last bulb first), so the force group's
+    forces (radial, in/out) follow the lights. A slot whose bulb is not in flight waits at `parkedPosition`
+    (100, 100, 100). The positions are written in pattern units (group local / patternSize, with patternSizeSpread),
+    in LateUpdate (the force follows one frame later). `matchCount` keeps the group's count = `maxBulbs` (16 dancers
+    at most). Expects the manual pattern at weight 1 and the group's other patterns at weight 0. Keep Play Values on
+    Act 3 also writes the manual pattern's last positions into the scene (harmless: rewritten every frame in Play).
   - `Light Shafts`: a second Light Group of 4 narrow spots (8 degrees, 2500 lm, volumetric 3.5, shadows) on a 7 m
     circle at y = 85, the opening: beams through the fog, cut by the rocks. Aimed down by the group (turned 90 degrees
     on X, `dancerRotation` 8 degrees), wavering with a `NoiseDancePattern` (0.6 m) and flickering with the Noise wave.
