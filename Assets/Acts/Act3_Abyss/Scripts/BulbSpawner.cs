@@ -13,8 +13,9 @@ namespace Soledad
     /// (<see cref="FilmTimeline.TryGetClock"/>: the act Timeline's time, 0 until it starts) or, with no Timeline (live
     /// show), game time. Each launch happens at its exact time within the frame (the spawn rate integrated between
     /// frames, taken as linear from one frame's value to the next), each bulb is placed from its age on that clock
-    /// (nothing accumulated per frame), a full pool delays a launch to the exact end of the first bulb to finish, and
-    /// the bulb used is the free one with the lowest index. Random draws come from a seeded generator, in launch order.
+    /// (nothing accumulated per frame), a launch due while <see cref="maxBulbs"/> are in flight is dropped (bulbs over by
+    /// its exact time are freed first), and the bulb used is the free one with the lowest index. Launches are never
+    /// queued: a queue of the launches due while the pool was full kept launching bulbs long after spawnRate went to 0. Random draws come from a seeded generator, in launch order.
     /// Jumping back in time (Timeline scrubbed back) starts over from there, with nothing in flight.
     /// </summary>
     [DefaultExecutionOrder(-10)]   // before the bulbs
@@ -28,7 +29,7 @@ namespace Soledad
         [Range(0f, 20f)] public float spawnRate = 0.5f;
         [Tooltip("Random offset around the spawn point (m, horizontal).")]
         public float spawnRadius = 1.5f;
-        [Tooltip("Most bulbs alive at once, live. When reached, a launch waits for the first bulb to finish. Lowered: bulbs in flight end their life.")]
+        [Tooltip("Most bulbs alive at once, live. When reached, launches due then are skipped. Lowered: bulbs in flight end their life.")]
         [Min(0)] public int maxBulbs = 48;
         public int seed = 0;
 
@@ -72,8 +73,6 @@ namespace Soledad
         // Per pooled bulb (same index as _all): its launch and end times on the spawner's clock (s)
         readonly List<double> _launchTime = new List<double>();
         readonly List<double> _endTime = new List<double>();
-        // Launch requests (times) waiting for a free bulb, in order
-        readonly List<double> _requests = new List<double>();
         static readonly System.Action<RisingBulb> NoFinish = b => { };
         Transform _pool;
         Unity.Mathematics.Random _random;
@@ -134,7 +133,6 @@ namespace Soledad
             _random = new Unity.Mathematics.Random((uint)(seed * 7919 + 1));
             _pending = 0f;
             _launched = 0;
-            _requests.Clear();
             for (int i = 0; i < _all.Count; i++) Return(i);
             _clock = time;
             _lastRate = spawnRate;
@@ -184,7 +182,7 @@ namespace Soledad
                 {
                     float need = 1f - _pending;
                     double at = from + dt * (need / added);
-                    _requests.Add(at);
+                    TryLaunch(at);
                     added -= need;
                     dt = now - at;
                     from = at;
@@ -193,8 +191,6 @@ namespace Soledad
                 if (added > 0f) _pending += added;
             }
             _lastRate = spawnRate;
-
-            ServeRequests(now);
             _clock = now;
 
             // Every bulb in flight placed from its age on the smoothed clock, with the spawner's look (its end is on the
@@ -209,29 +205,13 @@ namespace Soledad
             }
         }
 
-        // Launches the waiting requests, in order: each at its own time or, the pool full then, at the end of the first
-        // bulb to finish after it (if that is before now; otherwise the request waits for a later frame)
-        void ServeRequests(double now)
+        // A launch due at that exact time: the bulbs over by then are freed first; with maxBulbs in flight it is skipped
+        void TryLaunch(double at)
         {
-            int served = 0;
-            while (served < _requests.Count)
-            {
-                double at = _requests[served];
-                for (int i = 0; i < _all.Count; i++)
-                    if (_all[i].gameObject.activeSelf && _endTime[i] <= at) Return(i);   // over by then: free again
-                if (Alive() >= maxBulbs)
-                {
-                    double firstEnd = double.PositiveInfinity;
-                    for (int i = 0; i < _all.Count; i++)
-                        if (_all[i].gameObject.activeSelf && _endTime[i] < firstEnd) firstEnd = _endTime[i];
-                    if (maxBulbs <= 0 || firstEnd > now) break;
-                    _requests[served] = firstEnd;   // launched when that bulb ends (freed on the next pass)
-                    continue;
-                }
-                Launch(at);
-                served++;
-            }
-            if (served > 0) _requests.RemoveRange(0, served);
+            for (int i = 0; i < _all.Count; i++)
+                if (_all[i].gameObject.activeSelf && _endTime[i] <= at) Return(i);
+            if (Alive() >= maxBulbs) return;
+            Launch(at);
         }
 
         int Alive()
