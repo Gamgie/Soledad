@@ -720,11 +720,27 @@ sky, no bloom, fog off.
   - Earth at the origin: the Oxipital cameras and the Ballet's particles are centred on it, so a camera closer than
     16 m to the origin is inside the Earth.
 
-## Shared assets: the Earth
+## Shared assets: the Earth, the Spaceship per act
 
 `Assets/Shared/` holds assets used across acts. The ActControllerGenerator adds the `[Animate]` members of its scripts
 to the controller of every act whose scene uses them (directly or through a prefab, from the scene's dependencies):
 for example `Show/Act5Controller.EarthGlobe_month`.
+
+- **Spaceship flight settings per act** (`Assets/Shared/Camera/ActSpaceship.cs`, 2026-11-29): put an `ActSpaceship`
+  anywhere under an act root. While the act is shown (Play mode only), the Spaceship of Soledad_Main
+  (`Cameras/Spaceship Camera target`, `SpaceshipMovement`) takes its `thrust`, `lateralThrust`, `verticalThrust`,
+  `yawTorque`, `pitchTorque`, `rollTorque` and, with `overrideDrag`, `directionnalDrag` / `angularDrag` (the `*1D`
+  gamepad inputs are untouched). All are given when the act takes the Spaceship, then only those that change on the
+  act: a value Chataigne or the Inspector sets on the Spaceship itself stays until the act's own value changes (if
+  Chataigne sent them continuously it would win). One act holds it at a time (highest `weight`, last enabled on a
+  tie, as `SunControl`); when it changes or no act holds it, the Spaceship's own values (taken when the first act
+  took it) come back first. Values are `[Animate]`: after adding the component to an act scene and saving it, run
+  `Soledad > Generate Act Controllers` (adding a component triggers no compile) with the act scene open, so
+  `Show/ActNController.ActSpaceship_*` exist and take the act's values; in Play mode edit them there. Ranges as the
+  package (thrust 0-200, torque 0-100, drag 0-5): beyond, change `SpaceshipMovement` in Oxipital-Engine.
+  Used by: Act 3 and Act 4 (on the act roots `Act3_Abyss` / `Act4_SeeThrough`, values on `Show/Act3Controller` /
+  `Act4Controller`; checked in Play: a controller change reaches the Spaceship, a value set on the Spaceship itself
+  stays).
 
 - **Earth** (`Assets/Shared/Earth/Earth.prefab`): drop it in an act and scale it (radius 1 m at scale 1). Its object
   stays unrotated; `EarthGlobe` builds the globe on the child `Globe` (a UV sphere, `segments` 256 around, generated,

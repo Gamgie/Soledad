@@ -47,9 +47,20 @@ namespace Soledad
         public float BulbSpawner_driftMin = 0.5f;
         public float BulbSpawner_driftMax = 3f;
 
+        [Header("ActSpaceship")]
+        [Range(0f, 200f)] public float ActSpaceship_thrust = 200f;
+        [Range(0f, 200f)] public float ActSpaceship_lateralThrust = 200f;
+        [Range(0f, 200f)] public float ActSpaceship_verticalThrust = 200f;
+        [Range(0f, 100f)] public float ActSpaceship_yawTorque = 30f;
+        [Range(0f, 100f)] public float ActSpaceship_pitchTorque = 30f;
+        [Range(0f, 100f)] public float ActSpaceship_rollTorque = 30f;
+        [Range(0f, 5f)] public float ActSpaceship_directionnalDrag = 0.756f;
+        [Range(0f, 5f)] public float ActSpaceship_angularDrag = 0.776f;
+
         global::Soledad.AbyssLighting _target0;
         global::Soledad.AbyssParticles _target1;
         global::Soledad.BulbSpawner _target2;
+        global::Soledad.ActSpaceship _target3;
 
         float _last_AbyssLighting_sunElevation;
         float _last_AbyssLighting_sunAzimuth;
@@ -68,6 +79,14 @@ namespace Soledad
         float _last_BulbSpawner_riseSpeedMax;
         float _last_BulbSpawner_driftMin;
         float _last_BulbSpawner_driftMax;
+        float _last_ActSpaceship_thrust;
+        float _last_ActSpaceship_lateralThrust;
+        float _last_ActSpaceship_verticalThrust;
+        float _last_ActSpaceship_yawTorque;
+        float _last_ActSpaceship_pitchTorque;
+        float _last_ActSpaceship_rollTorque;
+        float _last_ActSpaceship_directionnalDrag;
+        float _last_ActSpaceship_angularDrag;
 
         protected override string ActName => "Act3_Abyss";
 
@@ -76,6 +95,7 @@ namespace Soledad
             _target0 = Find<global::Soledad.AbyssLighting>(root);
             _target1 = Find<global::Soledad.AbyssParticles>(root);
             _target2 = Find<global::Soledad.BulbSpawner>(root);
+            _target3 = Find<global::Soledad.ActSpaceship>(root);
         }
 
         protected override void Unbind()
@@ -83,6 +103,7 @@ namespace Soledad
             _target0 = null;
             _target1 = null;
             _target2 = null;
+            _target3 = null;
         }
 
         protected override void Push()
@@ -113,6 +134,17 @@ namespace Soledad
                 _target2.driftMin = BulbSpawner_driftMin;
                 _target2.driftMax = BulbSpawner_driftMax;
             }
+            if (_target3 != null)
+            {
+                _target3.thrust = ActSpaceship_thrust;
+                _target3.lateralThrust = ActSpaceship_lateralThrust;
+                _target3.verticalThrust = ActSpaceship_verticalThrust;
+                _target3.yawTorque = ActSpaceship_yawTorque;
+                _target3.pitchTorque = ActSpaceship_pitchTorque;
+                _target3.rollTorque = ActSpaceship_rollTorque;
+                _target3.directionnalDrag = ActSpaceship_directionnalDrag;
+                _target3.angularDrag = ActSpaceship_angularDrag;
+            }
         }
 
         protected override void Remember()
@@ -134,6 +166,14 @@ namespace Soledad
             _last_BulbSpawner_riseSpeedMax = BulbSpawner_riseSpeedMax;
             _last_BulbSpawner_driftMin = BulbSpawner_driftMin;
             _last_BulbSpawner_driftMax = BulbSpawner_driftMax;
+            _last_ActSpaceship_thrust = ActSpaceship_thrust;
+            _last_ActSpaceship_lateralThrust = ActSpaceship_lateralThrust;
+            _last_ActSpaceship_verticalThrust = ActSpaceship_verticalThrust;
+            _last_ActSpaceship_yawTorque = ActSpaceship_yawTorque;
+            _last_ActSpaceship_pitchTorque = ActSpaceship_pitchTorque;
+            _last_ActSpaceship_rollTorque = ActSpaceship_rollTorque;
+            _last_ActSpaceship_directionnalDrag = ActSpaceship_directionnalDrag;
+            _last_ActSpaceship_angularDrag = ActSpaceship_angularDrag;
         }
 
         protected override bool PushChanged()
@@ -239,6 +279,54 @@ namespace Soledad
             {
                 _last_BulbSpawner_driftMax = BulbSpawner_driftMax;
                 if (_target2 != null) _target2.driftMax = BulbSpawner_driftMax;
+                changed = true;
+            }
+            if (ActSpaceship_thrust != _last_ActSpaceship_thrust)
+            {
+                _last_ActSpaceship_thrust = ActSpaceship_thrust;
+                if (_target3 != null) _target3.thrust = ActSpaceship_thrust;
+                changed = true;
+            }
+            if (ActSpaceship_lateralThrust != _last_ActSpaceship_lateralThrust)
+            {
+                _last_ActSpaceship_lateralThrust = ActSpaceship_lateralThrust;
+                if (_target3 != null) _target3.lateralThrust = ActSpaceship_lateralThrust;
+                changed = true;
+            }
+            if (ActSpaceship_verticalThrust != _last_ActSpaceship_verticalThrust)
+            {
+                _last_ActSpaceship_verticalThrust = ActSpaceship_verticalThrust;
+                if (_target3 != null) _target3.verticalThrust = ActSpaceship_verticalThrust;
+                changed = true;
+            }
+            if (ActSpaceship_yawTorque != _last_ActSpaceship_yawTorque)
+            {
+                _last_ActSpaceship_yawTorque = ActSpaceship_yawTorque;
+                if (_target3 != null) _target3.yawTorque = ActSpaceship_yawTorque;
+                changed = true;
+            }
+            if (ActSpaceship_pitchTorque != _last_ActSpaceship_pitchTorque)
+            {
+                _last_ActSpaceship_pitchTorque = ActSpaceship_pitchTorque;
+                if (_target3 != null) _target3.pitchTorque = ActSpaceship_pitchTorque;
+                changed = true;
+            }
+            if (ActSpaceship_rollTorque != _last_ActSpaceship_rollTorque)
+            {
+                _last_ActSpaceship_rollTorque = ActSpaceship_rollTorque;
+                if (_target3 != null) _target3.rollTorque = ActSpaceship_rollTorque;
+                changed = true;
+            }
+            if (ActSpaceship_directionnalDrag != _last_ActSpaceship_directionnalDrag)
+            {
+                _last_ActSpaceship_directionnalDrag = ActSpaceship_directionnalDrag;
+                if (_target3 != null) _target3.directionnalDrag = ActSpaceship_directionnalDrag;
+                changed = true;
+            }
+            if (ActSpaceship_angularDrag != _last_ActSpaceship_angularDrag)
+            {
+                _last_ActSpaceship_angularDrag = ActSpaceship_angularDrag;
+                if (_target3 != null) _target3.angularDrag = ActSpaceship_angularDrag;
                 changed = true;
             }
             return changed;

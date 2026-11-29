@@ -268,7 +268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114884370178579900, guid: 8dfd17a03533a0241b37daf2264ebdfd, type: 3}
       propertyPath: WindSpeed
-      value: 20
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 114884370178579900, guid: 8dfd17a03533a0241b37daf2264ebdfd, type: 3}
       propertyPath: Turbulence
@@ -638,9 +638,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.HillLighting
   overrideSun: 1
-  sunElevation: 32
+  sunElevation: 27.116184
   sunAzimuth: 120
-  sunIntensity: 100000
+  sunIntensity: 100625
   sunColor: {r: 1, g: 0.96, b: 0.9, a: 1}
 --- !u!1 &1541825249
 GameObject:
@@ -652,6 +652,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1541825251}
   - component: {fileID: 1541825250}
+  - component: {fileID: 1541825252}
   m_Layer: 0
   m_Name: Act4_SeeThrough
   m_TagString: Untagged
@@ -673,6 +674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.Act
   weight: 1
   linkForces: 1
+  actForces: 1
 --- !u!4 &1541825251
 Transform:
   m_ObjectHideFlags: 0
@@ -699,6 +701,28 @@ Transform:
   - {fileID: 929306515}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1541825252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541825249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb8d50248c03c54b83b66a7231fb73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Soledad.ActSpaceship
+  overrideSpaceship: 1
+  thrust: 100
+  lateralThrust: 100
+  verticalThrust: 100
+  yawTorque: 15
+  pitchTorque: 15
+  rollTorque: 15
+  overrideDrag: 0
+  directionnalDrag: 0.756
+  angularDrag: 0.776
 --- !u!1001 &1673669901
 PrefabInstance:
   m_ObjectHideFlags: 0

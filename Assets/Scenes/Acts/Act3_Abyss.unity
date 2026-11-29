@@ -5315,6 +5315,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1541825251}
   - component: {fileID: 1541825250}
+  - component: {fileID: 1541825252}
   m_Layer: 0
   m_Name: Act3_Abyss
   m_TagString: Untagged
@@ -5358,6 +5359,28 @@ Transform:
   - {fileID: 1263588697}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1541825252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541825249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb8d50248c03c54b83b66a7231fb73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Soledad.ActSpaceship
+  overrideSpaceship: 1
+  thrust: 200
+  lateralThrust: 200
+  verticalThrust: 200
+  yawTorque: 30
+  pitchTorque: 30
+  rollTorque: 30
+  overrideDrag: 0
+  directionnalDrag: 0.756
+  angularDrag: 0.776
 --- !u!1001 &1573725864
 PrefabInstance:
   m_ObjectHideFlags: 0

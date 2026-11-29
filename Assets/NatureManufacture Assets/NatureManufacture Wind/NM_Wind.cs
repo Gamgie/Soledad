@@ -60,7 +60,19 @@ public class NM_Wind : MonoBehaviour
 
     void OnValidate()
     {
-        ApplySettings();
+        if (isActiveAndEnabled)
+            ApplySettings();
+    }
+
+    // Soledad: shader globals outlive the component, and NM_Foliage has no wind switch (the materials'
+    // _EnableWind is a stale property): disabled, the wind kept blowing with its last values. Calm it.
+    void OnDisable()
+    {
+        Shader.SetGlobalVector("WIND_SETTINGS_WorldDirectionAndSpeed", new Vector4(transform.forward.x, transform.forward.y, transform.forward.z, 0));
+        Shader.SetGlobalFloat("WIND_SETTINGS_Turbulence", 0);
+        Shader.SetGlobalFloat("WIND_SETTINGS_GustSpeed", 0);
+        Shader.SetGlobalFloat("WIND_SETTINGS_GustScale", 0);
+        Shader.SetGlobalMatrix("WIND_SETTINGS_Points", Matrix4x4.zero);
     }
 
     void ApplySettings()
