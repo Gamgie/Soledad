@@ -1291,7 +1291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 679c8e3bf3e24e64e89bc49a02ee5e1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.Act4Controller
-  HillLighting_sunElevation: 32
+  HillLighting_sunElevation: -10
   HillLighting_sunAzimuth: 120
   HillLighting_sunIntensity: 100000
   HillLighting_sunColor: {r: 1, g: 0.96, b: 0.9, a: 1}
