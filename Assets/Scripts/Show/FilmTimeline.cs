@@ -203,6 +203,8 @@ namespace Soledad
             // From just below the start, the first ride reads a move forwards.
             if (spline.useProgress) spline.distance = -1f;
             spline.RideNow();                                                                          // ride now
+            var look = spline.GetComponent<SplineCameraLook>();                                       // its keyed look too
+            if (look != null) look.Apply();
             var brain = cameraController.cinemachineBrain;
             // No damping: one update with a negative deltaTime puts the camera on the target, so the damped follow
             // and rotation (Rotation Damping 3.9) start from there. PreviousStateIsValid = false was not enough: the

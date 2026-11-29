@@ -839,6 +839,32 @@ with the gamepad is replayed, edited in the Animation window and rendered like a
   in overriding only its own span.
 - Switching the camera type at the start of a take blends over the Camera Controller's `cameraTransitionDuration`
   (8 s in Act 2): be in Spaceship before recording.
+- **Take to spline** (`Soledad > Takes > Convert Camera Take To Spline Path`, `Assets/Scripts/Takes/Editor/
+  TakeToCameraPath.cs`): turns the last Spaceship camera take of an act Timeline (selected director, or the act of the
+  open `ActCameraPath`) into an editable Spline camera ride: the act's `ActCameraPath` spline with the fewest knots at
+  recorded positions (auto tangents) within `PositionTolerance` (0.5 m), `progress` keys within `ProgressTolerance`
+  (1 m along the path; distances measured along each curve, a Bezier's parameter does not follow distance) and
+  `SplineCameraLook` angles within `AngleTolerance` (3 degrees); a "Spline Camera target" track per camera group
+  (`<Timeline>_CameraPath.anim`), the Camera Controller keyed to Spline (`followZOffset` 0, the take's fov and noise),
+  the take muted, the FilmTimeline set to `rideSpline`. Re-running overwrites the path and its keys. Keys: seeded
+  through the samples where the curve is worst, then each removed if the rest still fits once values and slopes are
+  solved by least squares over every sample (free tangents, few keys; adding keys to a least-squares fit instead
+  stalled, piling keys next to each other). Yaw and roll are fitted as their sum and difference on shared keys: near
+  pitch +-90 only one of those shows, and yaw and roll fitted apart missed by different amounts, a wobble in Act 3's
+  turn (angular acceleration 114 degrees/s2 instead of 28). `LookRetimeSource` / `LookRetimeTarget` (with
+  `LookRetimeEaseStart` / `End`) move the look in time against the path (static fields, set from a script before
+  `Run`; Act 3: 68.65 -> 64.3, ease 55 to 60.5). Measure angular speed with the quaternions' vector part
+  (`2 asin |v|`): `Quaternion.Angle` returns 0 below about 0.1 degree, so per-frame speeds under ~6 degrees/s read 0.
+  `ActCameraPath` (act side) hands its spline to the Spline camera in Play mode and previews the Timeline's progress in
+  the Game view outside Play (solo Cinemachine camera, like Act 2's preview). `SplineCameraLook` (on `Spline Camera
+  target`, execution order 50) overrides the Spline camera's rotation by `weight` with world Euler angles, in
+  LateUpdate after `SplineMovement` and before Cinemachine's brain (100), and in FilmTimeline's start cut (after
+  `RideNow()`). **A ride by progress is in LateUpdate since Oxipital 1.7.10**: in Update it read the progress before
+  the Timeline's Animator wrote the frame's value, so the camera was one frame late; with uneven frames (12 to 35 ms in
+  Act 3 looking at the lights, 63 to 67.5 s) it moved the previous frame's distance, short on a long frame and long on
+  the next (2.4 then 12 m/s at a steady 4 m/s): a judder of the image while the look was on time. Checked in Play
+  with 1.7.10: the camera 0 mm from the frame's progress, steps in proportion to the frame times (Act 2 too, which
+  rides by progress).
 - A take that records the Spaceship takes it **out of manual control** when it starts (`TakeRecorder.TakeStarted`,
   handled by `SpaceshipTakePlayback`): a Timeline can key a manual start position (Act 3), and Chataigne's sync data
   reads `manualControl` then (on at the Timeline's hold at 0) and never sends it back, so the gamepad did not fly.
