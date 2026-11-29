@@ -89,6 +89,12 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
   Play and out of Chataigne's reach (acts are hidden from OSCQuery). They feed the act's Orb Groups only and take the
   slot of their name: the Ballet's force group of that name is then not forwarded (checked in Play: the Ballet's
   Force Group 1 pushing hard left Act 3's orb untouched, its Force Group 3 reached it).
+  **Which slots reach which Orb Group** (`ActForceMask`, `Assets/Scripts/Show`, 2026-11-29): on an Orb Group under an
+  act, four switches `forceGroup1` to `4`; a slot that is off gets an empty force buffer from `Act` instead (64 floats
+  at 0: dancer count 0, every intensity 0), so that force (act or Ballet) does not touch those particles. Without the
+  component the group gets every slot; `forceWeight` still scales the slots it gets. Read live in Play mode. A
+  stopgap: it relies on the force buffer's layout; the clean version is a weight per force slot on Oxipital's
+  `OrbGroup` (multiplied into each slot's `globalMultiplier` in OrbVFX), to add in Oxipital-Engine.
 - **Keep Play Values** (`Assets/Scripts/Show/Editor/ActPlayValues.cs`, button of the `Act` inspector in Play mode):
   Oxipital groups only run in Play mode, so the act's own Orb, Force and Light Groups are tuned there, and Unity drops
   Play mode changes. A marked act has those groups read when Play stops (each group's Oxipital components, dance
@@ -578,6 +584,25 @@ sky, no bloom, fog off.
     forwards them to the act's Orb Groups): tested with one force group, linear down (dancer rotation X 90, force factor
     outside 1) at 0.01: the root lines stay readable and each drips a curtain of particles (0.3 rains them all down at
     once, the roots vanish); Perlin can pull the curtains into strings. `Tree` has force weight 0.
+  - **Act forces** (`Act4_SeeThrough/Forces`, `SeeThroughForces`, 2026-11-29): two Core `Force Group` prefab instances,
+    so they take slots 1 and 2 of the act's Orb Groups (the Ballet's Force Groups 1 and 2 no longer reach the Roots;
+    3 and 4 still do). Masks (`ActForceMask`, 2026-11-29): Force Group 1 reaches `Roots` only, Force Group 2 `Tree`
+    only (Roots has slot 2 off, Tree slot 1 off; `Tree` force weight 1); slots 3 and 4 reach both. Checked in Play,
+    ground faded: `rootFall` 0.3 rained the roots down and left the trunk, a linear force on Force Group 2 felt
+    everywhere pushed the trunk away and left the roots. `Force Group 1`, the roots' fall: at the tree (0, 1.63, 0), one dancer, pattern size 0, dancer
+    rotation X 90 (axis down), force factor inside and outside 1 (felt everywhere). `Force Group 2`, on the camera:
+    one dancer, pattern size 0, dancer rotation 0, its object moved and turned every frame in Play like the camera
+    named "Main Camera" (`followCamera`, `cameraOffset` in the camera's space, (0, 0, 1) = 1 m ahead; one frame late,
+    the camera moves in LateUpdate), so the dancer's forward is the view direction: the orthoaxial force swirls around
+    it, and the axial force pulls towards it (axis multiplier (0, 0, 1): Oxipital's axial uses the dancer's right / up
+    / forward picked by that multiplier, the prefab's (0, 1, 0) would be the camera's up). Felt within its dancer size
+    (force factor outside 0). `[Animate]` (`Show/Act4Controller`, `SeeThroughForces_*`), written every frame in Play
+    onto the groups while `driveRoots` / `driveCamera` are on: `rootFall` (linear, PowerRange), `rootPerlin`,
+    `rootPerlinFrequency`; `cameraAxial` (axial intensity), `cameraOrthoaxial` and `cameraOrthoaxialClockwise`
+    (orthoaxial intensity and direction, -1 to 1), `cameraTurbulence` / `cameraTurbulenceFrequency` (curl intensity
+    and frequency), `cameraRadius` (dancer size). Intensities at 0 in the scene: nothing moves until keyed. Other
+    forces: tune them on the groups in Play, then Keep Play Values (or add a mirror field to `SeeThroughForces`).
+    Checked in Play: values reach the groups, Force Group 2's dancer sits on the camera with its rotation.
   - **Soil around the roots** (`Hill Grass.mat`, Soil Patch section of `Soledad/HillGrass`): an irregular disc
     (`Radius` 2.3 m, `Edge Width` 0.9, `Edge Irregularity` 0.6, two noise octaves) of Meadow's dry meadow soil mixed
     with its forest leaf litter by patches (`Materials/Soil`, extracted from the Meadow package in the Asset Store

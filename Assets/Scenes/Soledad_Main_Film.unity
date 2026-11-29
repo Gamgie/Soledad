@@ -1279,12 +1279,12 @@ MonoBehaviour:
   BulbSpawner_riseSpeedMax: 3.5
   BulbSpawner_driftMin: 0.5
   BulbSpawner_driftMax: 6
-  ActSpaceship_thrust: 200
-  ActSpaceship_lateralThrust: 200
-  ActSpaceship_verticalThrust: 200
-  ActSpaceship_yawTorque: 30
-  ActSpaceship_pitchTorque: 30
-  ActSpaceship_rollTorque: 30
+  ActSpaceship_thrust: 100
+  ActSpaceship_lateralThrust: 100
+  ActSpaceship_verticalThrust: 100
+  ActSpaceship_yawTorque: 15
+  ActSpaceship_pitchTorque: 15
+  ActSpaceship_rollTorque: 15
   ActSpaceship_directionnalDrag: 0.756
   ActSpaceship_angularDrag: 0.776
 --- !u!114 &517179246
@@ -1303,15 +1303,24 @@ MonoBehaviour:
   HillLighting_sunAzimuth: 120
   HillLighting_sunIntensity: 100000
   HillLighting_sunColor: {r: 1, g: 0.96, b: 0.9, a: 1}
+  SeeThroughForces_rootFall: 0
+  SeeThroughForces_rootPerlin: 0
+  SeeThroughForces_rootPerlinFrequency: 1
+  SeeThroughForces_cameraAxial: 0
+  SeeThroughForces_cameraOrthoaxial: 0
+  SeeThroughForces_cameraOrthoaxialClockwise: 1
+  SeeThroughForces_cameraTurbulence: 0
+  SeeThroughForces_cameraTurbulenceFrequency: 1
+  SeeThroughForces_cameraRadius: 1
   TreeEmitter_density: 1
   UndergroundTransition_blackSky: 0
   UndergroundTransition_groundFade: 0
-  ActSpaceship_thrust: 200
-  ActSpaceship_lateralThrust: 200
-  ActSpaceship_verticalThrust: 200
-  ActSpaceship_yawTorque: 30
-  ActSpaceship_pitchTorque: 30
-  ActSpaceship_rollTorque: 30
+  ActSpaceship_thrust: 50
+  ActSpaceship_lateralThrust: 50
+  ActSpaceship_verticalThrust: 50
+  ActSpaceship_yawTorque: 50
+  ActSpaceship_pitchTorque: 50
+  ActSpaceship_rollTorque: 50
   ActSpaceship_directionnalDrag: 0.756
   ActSpaceship_angularDrag: 0.776
 --- !u!114 &517179247
@@ -1424,6 +1433,18 @@ PlayableDirector:
     value: {fileID: 826275312}
   - key: {fileID: -1410300070789223937, guid: 1c1e19113615be24ebafd690a3a90c0d, type: 2}
     value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &728210326
