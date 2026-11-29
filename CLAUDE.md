@@ -502,6 +502,22 @@ sky, no bloom, fog off.
     cost 4 ms more for the same image), bloom 0.45. Measured GPU cost (laptop, dome 2048): volumetric fog ~7 ms,
     volumetric lights ~6.5 ms, the ring's point light shadows ~3 ms, the dome itself ~11 ms.
   `1m Ref` (scale cube at the centre) is turned off: it sat in the middle of the ring.
+  - **Film camera: a Spline camera ride** (2026-11-29), converted from Gamgie's gamepad take 2 (kept, muted) so it can
+    be edited: `Act3_Abyss/Camera Path` (SplineContainer + `ActCameraPath`, 20 knots, auto tangents: move knots, not
+    tangents) for the path, `progress` keys (12) on `Spline Camera target` for the timing, `SplineCameraLook` world
+    angles (pitch / yaw / roll, 7 / 16 / 16 keys, free tangents: the motion lives in the tangents) for the rotation, all
+    in `Timeline/Act3_Timeline_CameraPath.anim` (track "Spline Camera target" in both camera groups). Gamgie asked for
+    as few keys as possible and a very fluid motion rather than the take's exact path: position 33 cm mean / 1 m max
+    from the take. **The turn is earlier than in the take**: the camera turns round (looking down to looking up) as it
+    passes between the two lights, peaking at frame 3876 (64.6 s, 33 degrees/s) instead of 4119: the look was retimed by
+    4.35 s (eased in over 55 to 60.5 s, where the take barely turns), within 1 degree mean / 2.8 max of that retimed
+    take; position and speed keep the take's timing. The rotation is absolute, not relative to the path: the take
+    looks down while diving 163 m into the pit (77 degrees on average from its direction of travel), where a look along
+    a vertical path is undefined; editing the path moves the camera, not its aim. Looking up after the turn (pitch near
+    -80), yaw and roll swing 120 degrees against each other (only their sum shows): edit them together. Act 3's
+    FilmTimeline rides the spline (`rideSpline`), the Camera Controller is keyed to Spline with `followZOffset` 0 (the
+    Spline camera's Cinemachine Follow puts the view that far behind its target; the Spaceship camera's hard lock does
+    not) and `rotationDamping` 0 is keyed on the target (Cinemachine rotation damping 0.5 otherwise).
   - `Particles` (film setup, 2026-11-28): the act's own `Orb Group` (Core's `Orb Group` prefab, intensity 0.5, life
     10 s, otherwise prefab defaults) and `Force Group 1` / `Force Group 2` (Core's `Force Group` prefab, all forces at
     0), at the act origin. They start the same at every Play without Chataigne (act forces, above); tune them in Play

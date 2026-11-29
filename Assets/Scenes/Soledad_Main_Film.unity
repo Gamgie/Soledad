@@ -1267,10 +1267,10 @@ MonoBehaviour:
   AbyssLighting_sunIntensity: 1381.5168
   AbyssLighting_sunColor: {r: 0.55, g: 0.82, b: 1, a: 1}
   AbyssLighting_shaftStrength: 1
-  AbyssParticles_spawn: 0.589
-  AbyssParticles_turbulence: 0.379
+  AbyssParticles_spawn: 0.524
+  AbyssParticles_turbulence: 0.355
   AbyssParticles_turbulenceFrequency: 0.22873777
-  AbyssParticles_perlin: 0.007258501
+  AbyssParticles_perlin: 0.0050999997
   AbyssParticles_perlinFrequency: 0.42
   BulbSpawner_spawnRate: 0.5
   BulbSpawner_lifeMin: 25
@@ -1438,31 +1438,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -55.117493
+      value: 0.28333473
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 206.27496
+      value: 1.0227814
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6202.588
+      value: -21.665205
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99980116
+      value: 0.6931021
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0040044426
+      value: -0.68869746
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.019526385
+      value: 0.08654173
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00053404993
+      value: 0.19446298
       objectReference: {fileID: 0}
     - target: {fileID: 1230106276677008758, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1574,31 +1574,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -55.117496
+      value: 0.28332815
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 206.27496
+      value: 1.0227875
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6202.588
+      value: -21.665201
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9997996
+      value: 0.6931021
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0039747492
+      value: -0.68869746
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.019614533
+      value: 0.086541735
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.0005186583
+      value: 0.19446298
       objectReference: {fileID: 0}
     - target: {fileID: 3392075463544253759, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: bank
@@ -1902,6 +1902,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 350574687525189202, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1162242059}
+    - targetCorrespondingSourceObject: {fileID: 350574687525189202, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1162242062}
   m_SourcePrefab: {fileID: 100100000, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
 --- !u!4 &826275308 stripped
 Transform:
@@ -2116,6 +2119,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1162242062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162242056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24319a4f9939e144fb5d8cbc942df5c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Soledad.SplineCameraLook
+  weight: 0
+  pitch: 0
+  yaw: 0
+  roll: 0
 --- !u!1 &1264136421
 GameObject:
   m_ObjectHideFlags: 0
@@ -2579,6 +2598,26 @@ PlayableDirector:
     value: {fileID: 826275312}
   - key: {fileID: 5612820990851776147, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
     value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
+  - key: {fileID: 0}
+    value: {fileID: 1541412103}
+  - key: {fileID: 0}
+    value: {fileID: 826275312}
+  - key: {fileID: -3333453943804496886, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
+    value: {fileID: 1541412103}
+  - key: {fileID: -2107120800770228703, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
+    value: {fileID: 826275312}
+  - key: {fileID: 3697621597348962283, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
+    value: {fileID: 1162242059}
+  - key: {fileID: 6589845108619437066, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
+    value: {fileID: 1162242059}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1845347618
@@ -2597,7 +2636,7 @@ MonoBehaviour:
   show: {fileID: 517179241}
   act: 3
   cameraController: {fileID: 567022511}
-  rideSpline: 0
+  rideSpline: 1
   startDistance: 0
   steadyFrames: 10
   steadyFrameTime: 0.1
