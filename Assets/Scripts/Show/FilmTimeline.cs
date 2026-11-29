@@ -179,8 +179,8 @@ namespace Soledad
         // The frame the Timeline starts, once the cameras have updated and before Cinemachine places the main camera:
         // the Spline camera at the Timeline's start, shown by a cut. Otherwise the first image came from the camera the
         // brain had picked before Oxipital raised the Spline camera's priority (the Orbital one, at the origin), then an
-        // 8 s blend (cameraTransitionDuration) to the path; and the Spline camera itself only reached the start a
-        // frame later (it rides in its Update, before the Timeline's values of the frame are applied).
+        // 8 s blend (cameraTransitionDuration) to the path; and the Spline camera rode this frame from the distance
+        // the act left at load (see below), so it rides again here (RideNow; its own LateUpdate then skips).
         // Without rideSpline, the same cut onto the camera the Timeline keys at 0 (CutToKeyedCamera).
         void LateUpdate()
         {
@@ -202,7 +202,7 @@ namespace Soledad
             // rose, a turn the bank took for 900 degrees/s: the camera rolled 60 degrees and took 3 s to level.
             // From just below the start, the first ride reads a move forwards.
             if (spline.useProgress) spline.distance = -1f;
-            if (spline.IsActive) spline.SendMessage("Update", SendMessageOptions.DontRequireReceiver);   // ride now
+            spline.RideNow();                                                                          // ride now
             var brain = cameraController.cinemachineBrain;
             // No damping: one update with a negative deltaTime puts the camera on the target, so the damped follow
             // and rotation (Rotation Damping 3.9) start from there. PreviousStateIsValid = false was not enough: the
