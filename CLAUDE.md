@@ -584,6 +584,11 @@ sky, no bloom, fog off.
     forwards them to the act's Orb Groups): tested with one force group, linear down (dancer rotation X 90, force factor
     outside 1) at 0.01: the root lines stay readable and each drips a curtain of particles (0.3 rains them all down at
     once, the roots vanish); Perlin can pull the curtains into strings. `Tree` has force weight 0.
+    **Animated roots alpha** (`RootsParticles`, on `Tree/Orb Roots`, 2026-12-01; the groups are now `Tree/Orb Tree`
+    and `Tree/Orb Roots`): `alpha` (`[Animate]`, `Show/Act4Controller.RootsParticles_alpha`, 0.339 in the scene) is
+    written every frame in Play mode onto the Orb Group's `alpha` while `driveOrb` is on (execution order -50, like
+    `AbyssParticles`): set it on the controller, not on the group. Another roots value to animate: add a field there.
+    Checked in Play: the controller's alpha reached Orb Roots alone.
   - **Act forces** (`Act4_SeeThrough/Forces`, `SeeThroughForces`, 2026-11-29): two Core `Force Group` prefab instances,
     so they take slots 1 and 2 of the act's Orb Groups (the Ballet's Force Groups 1 and 2 no longer reach the Roots;
     3 and 4 still do). Masks (`ActForceMask`, 2026-11-29): Force Group 1 reaches `Roots` only, Force Group 2 `Tree`

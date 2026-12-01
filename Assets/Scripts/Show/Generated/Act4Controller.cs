@@ -20,6 +20,10 @@ namespace Soledad
         [Range(0f, 130000f)] public float HillLighting_sunIntensity = 100000f;
         public Color HillLighting_sunColor = new Color(1f, 0.96f, 0.9f, 1f);
 
+        [Header("RootsParticles")]
+        [Tooltip("Particle alpha: the Orb Group's alpha. 0 = invisible.")]
+        [Range(0f, 1f)] public float RootsParticles_alpha = 0.5f;
+
         [Header("SeeThroughForces")]
         [Tooltip("Pull down (linear force along the group's axis, turned down). 0.01 = each root drips a curtain, 0.3 = all rain down at once.")]
         [PowerRange(0f, 1f, 3f)] public float SeeThroughForces_rootFall = 0f;
@@ -61,15 +65,17 @@ namespace Soledad
         [Range(0f, 5f)] public float ActSpaceship_angularDrag = 0.776f;
 
         global::Soledad.HillLighting _target0;
-        global::Soledad.SeeThroughForces _target1;
-        global::Soledad.TreeEmitter _target2;
-        global::Soledad.UndergroundTransition _target3;
-        global::Soledad.ActSpaceship _target4;
+        global::Soledad.RootsParticles _target1;
+        global::Soledad.SeeThroughForces _target2;
+        global::Soledad.TreeEmitter _target3;
+        global::Soledad.UndergroundTransition _target4;
+        global::Soledad.ActSpaceship _target5;
 
         float _last_HillLighting_sunElevation;
         float _last_HillLighting_sunAzimuth;
         float _last_HillLighting_sunIntensity;
         Color _last_HillLighting_sunColor;
+        float _last_RootsParticles_alpha;
         float _last_SeeThroughForces_rootFall;
         float _last_SeeThroughForces_rootPerlin;
         float _last_SeeThroughForces_rootPerlinFrequency;
@@ -96,10 +102,11 @@ namespace Soledad
         protected override void Bind(Transform root)
         {
             _target0 = Find<global::Soledad.HillLighting>(root);
-            _target1 = Find<global::Soledad.SeeThroughForces>(root);
-            _target2 = Find<global::Soledad.TreeEmitter>(root);
-            _target3 = Find<global::Soledad.UndergroundTransition>(root);
-            _target4 = Find<global::Soledad.ActSpaceship>(root);
+            _target1 = Find<global::Soledad.RootsParticles>(root);
+            _target2 = Find<global::Soledad.SeeThroughForces>(root);
+            _target3 = Find<global::Soledad.TreeEmitter>(root);
+            _target4 = Find<global::Soledad.UndergroundTransition>(root);
+            _target5 = Find<global::Soledad.ActSpaceship>(root);
         }
 
         protected override void Unbind()
@@ -109,6 +116,7 @@ namespace Soledad
             _target2 = null;
             _target3 = null;
             _target4 = null;
+            _target5 = null;
         }
 
         protected override void Push()
@@ -122,35 +130,39 @@ namespace Soledad
             }
             if (_target1 != null)
             {
-                _target1.rootFall = SeeThroughForces_rootFall;
-                _target1.rootPerlin = SeeThroughForces_rootPerlin;
-                _target1.rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
-                _target1.cameraAxial = SeeThroughForces_cameraAxial;
-                _target1.cameraOrthoaxial = SeeThroughForces_cameraOrthoaxial;
-                _target1.cameraOrthoaxialClockwise = SeeThroughForces_cameraOrthoaxialClockwise;
-                _target1.cameraTurbulence = SeeThroughForces_cameraTurbulence;
-                _target1.cameraTurbulenceFrequency = SeeThroughForces_cameraTurbulenceFrequency;
-                _target1.cameraRadius = SeeThroughForces_cameraRadius;
+                _target1.alpha = RootsParticles_alpha;
             }
             if (_target2 != null)
             {
-                _target2.density = TreeEmitter_density;
+                _target2.rootFall = SeeThroughForces_rootFall;
+                _target2.rootPerlin = SeeThroughForces_rootPerlin;
+                _target2.rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
+                _target2.cameraAxial = SeeThroughForces_cameraAxial;
+                _target2.cameraOrthoaxial = SeeThroughForces_cameraOrthoaxial;
+                _target2.cameraOrthoaxialClockwise = SeeThroughForces_cameraOrthoaxialClockwise;
+                _target2.cameraTurbulence = SeeThroughForces_cameraTurbulence;
+                _target2.cameraTurbulenceFrequency = SeeThroughForces_cameraTurbulenceFrequency;
+                _target2.cameraRadius = SeeThroughForces_cameraRadius;
             }
             if (_target3 != null)
             {
-                _target3.blackSky = UndergroundTransition_blackSky;
-                _target3.groundFade = UndergroundTransition_groundFade;
+                _target3.density = TreeEmitter_density;
             }
             if (_target4 != null)
             {
-                _target4.thrust = ActSpaceship_thrust;
-                _target4.lateralThrust = ActSpaceship_lateralThrust;
-                _target4.verticalThrust = ActSpaceship_verticalThrust;
-                _target4.yawTorque = ActSpaceship_yawTorque;
-                _target4.pitchTorque = ActSpaceship_pitchTorque;
-                _target4.rollTorque = ActSpaceship_rollTorque;
-                _target4.directionnalDrag = ActSpaceship_directionnalDrag;
-                _target4.angularDrag = ActSpaceship_angularDrag;
+                _target4.blackSky = UndergroundTransition_blackSky;
+                _target4.groundFade = UndergroundTransition_groundFade;
+            }
+            if (_target5 != null)
+            {
+                _target5.thrust = ActSpaceship_thrust;
+                _target5.lateralThrust = ActSpaceship_lateralThrust;
+                _target5.verticalThrust = ActSpaceship_verticalThrust;
+                _target5.yawTorque = ActSpaceship_yawTorque;
+                _target5.pitchTorque = ActSpaceship_pitchTorque;
+                _target5.rollTorque = ActSpaceship_rollTorque;
+                _target5.directionnalDrag = ActSpaceship_directionnalDrag;
+                _target5.angularDrag = ActSpaceship_angularDrag;
             }
         }
 
@@ -160,6 +172,7 @@ namespace Soledad
             _last_HillLighting_sunAzimuth = HillLighting_sunAzimuth;
             _last_HillLighting_sunIntensity = HillLighting_sunIntensity;
             _last_HillLighting_sunColor = HillLighting_sunColor;
+            _last_RootsParticles_alpha = RootsParticles_alpha;
             _last_SeeThroughForces_rootFall = SeeThroughForces_rootFall;
             _last_SeeThroughForces_rootPerlin = SeeThroughForces_rootPerlin;
             _last_SeeThroughForces_rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
@@ -209,124 +222,130 @@ namespace Soledad
                 if (_target0 != null) _target0.sunColor = HillLighting_sunColor;
                 changed = true;
             }
+            if (RootsParticles_alpha != _last_RootsParticles_alpha)
+            {
+                _last_RootsParticles_alpha = RootsParticles_alpha;
+                if (_target1 != null) _target1.alpha = RootsParticles_alpha;
+                changed = true;
+            }
             if (SeeThroughForces_rootFall != _last_SeeThroughForces_rootFall)
             {
                 _last_SeeThroughForces_rootFall = SeeThroughForces_rootFall;
-                if (_target1 != null) _target1.rootFall = SeeThroughForces_rootFall;
+                if (_target2 != null) _target2.rootFall = SeeThroughForces_rootFall;
                 changed = true;
             }
             if (SeeThroughForces_rootPerlin != _last_SeeThroughForces_rootPerlin)
             {
                 _last_SeeThroughForces_rootPerlin = SeeThroughForces_rootPerlin;
-                if (_target1 != null) _target1.rootPerlin = SeeThroughForces_rootPerlin;
+                if (_target2 != null) _target2.rootPerlin = SeeThroughForces_rootPerlin;
                 changed = true;
             }
             if (SeeThroughForces_rootPerlinFrequency != _last_SeeThroughForces_rootPerlinFrequency)
             {
                 _last_SeeThroughForces_rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
-                if (_target1 != null) _target1.rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
+                if (_target2 != null) _target2.rootPerlinFrequency = SeeThroughForces_rootPerlinFrequency;
                 changed = true;
             }
             if (SeeThroughForces_cameraAxial != _last_SeeThroughForces_cameraAxial)
             {
                 _last_SeeThroughForces_cameraAxial = SeeThroughForces_cameraAxial;
-                if (_target1 != null) _target1.cameraAxial = SeeThroughForces_cameraAxial;
+                if (_target2 != null) _target2.cameraAxial = SeeThroughForces_cameraAxial;
                 changed = true;
             }
             if (SeeThroughForces_cameraOrthoaxial != _last_SeeThroughForces_cameraOrthoaxial)
             {
                 _last_SeeThroughForces_cameraOrthoaxial = SeeThroughForces_cameraOrthoaxial;
-                if (_target1 != null) _target1.cameraOrthoaxial = SeeThroughForces_cameraOrthoaxial;
+                if (_target2 != null) _target2.cameraOrthoaxial = SeeThroughForces_cameraOrthoaxial;
                 changed = true;
             }
             if (SeeThroughForces_cameraOrthoaxialClockwise != _last_SeeThroughForces_cameraOrthoaxialClockwise)
             {
                 _last_SeeThroughForces_cameraOrthoaxialClockwise = SeeThroughForces_cameraOrthoaxialClockwise;
-                if (_target1 != null) _target1.cameraOrthoaxialClockwise = SeeThroughForces_cameraOrthoaxialClockwise;
+                if (_target2 != null) _target2.cameraOrthoaxialClockwise = SeeThroughForces_cameraOrthoaxialClockwise;
                 changed = true;
             }
             if (SeeThroughForces_cameraTurbulence != _last_SeeThroughForces_cameraTurbulence)
             {
                 _last_SeeThroughForces_cameraTurbulence = SeeThroughForces_cameraTurbulence;
-                if (_target1 != null) _target1.cameraTurbulence = SeeThroughForces_cameraTurbulence;
+                if (_target2 != null) _target2.cameraTurbulence = SeeThroughForces_cameraTurbulence;
                 changed = true;
             }
             if (SeeThroughForces_cameraTurbulenceFrequency != _last_SeeThroughForces_cameraTurbulenceFrequency)
             {
                 _last_SeeThroughForces_cameraTurbulenceFrequency = SeeThroughForces_cameraTurbulenceFrequency;
-                if (_target1 != null) _target1.cameraTurbulenceFrequency = SeeThroughForces_cameraTurbulenceFrequency;
+                if (_target2 != null) _target2.cameraTurbulenceFrequency = SeeThroughForces_cameraTurbulenceFrequency;
                 changed = true;
             }
             if (SeeThroughForces_cameraRadius != _last_SeeThroughForces_cameraRadius)
             {
                 _last_SeeThroughForces_cameraRadius = SeeThroughForces_cameraRadius;
-                if (_target1 != null) _target1.cameraRadius = SeeThroughForces_cameraRadius;
+                if (_target2 != null) _target2.cameraRadius = SeeThroughForces_cameraRadius;
                 changed = true;
             }
             if (TreeEmitter_density != _last_TreeEmitter_density)
             {
                 _last_TreeEmitter_density = TreeEmitter_density;
-                if (_target2 != null) _target2.density = TreeEmitter_density;
+                if (_target3 != null) _target3.density = TreeEmitter_density;
                 changed = true;
             }
             if (UndergroundTransition_blackSky != _last_UndergroundTransition_blackSky)
             {
                 _last_UndergroundTransition_blackSky = UndergroundTransition_blackSky;
-                if (_target3 != null) _target3.blackSky = UndergroundTransition_blackSky;
+                if (_target4 != null) _target4.blackSky = UndergroundTransition_blackSky;
                 changed = true;
             }
             if (UndergroundTransition_groundFade != _last_UndergroundTransition_groundFade)
             {
                 _last_UndergroundTransition_groundFade = UndergroundTransition_groundFade;
-                if (_target3 != null) _target3.groundFade = UndergroundTransition_groundFade;
+                if (_target4 != null) _target4.groundFade = UndergroundTransition_groundFade;
                 changed = true;
             }
             if (ActSpaceship_thrust != _last_ActSpaceship_thrust)
             {
                 _last_ActSpaceship_thrust = ActSpaceship_thrust;
-                if (_target4 != null) _target4.thrust = ActSpaceship_thrust;
+                if (_target5 != null) _target5.thrust = ActSpaceship_thrust;
                 changed = true;
             }
             if (ActSpaceship_lateralThrust != _last_ActSpaceship_lateralThrust)
             {
                 _last_ActSpaceship_lateralThrust = ActSpaceship_lateralThrust;
-                if (_target4 != null) _target4.lateralThrust = ActSpaceship_lateralThrust;
+                if (_target5 != null) _target5.lateralThrust = ActSpaceship_lateralThrust;
                 changed = true;
             }
             if (ActSpaceship_verticalThrust != _last_ActSpaceship_verticalThrust)
             {
                 _last_ActSpaceship_verticalThrust = ActSpaceship_verticalThrust;
-                if (_target4 != null) _target4.verticalThrust = ActSpaceship_verticalThrust;
+                if (_target5 != null) _target5.verticalThrust = ActSpaceship_verticalThrust;
                 changed = true;
             }
             if (ActSpaceship_yawTorque != _last_ActSpaceship_yawTorque)
             {
                 _last_ActSpaceship_yawTorque = ActSpaceship_yawTorque;
-                if (_target4 != null) _target4.yawTorque = ActSpaceship_yawTorque;
+                if (_target5 != null) _target5.yawTorque = ActSpaceship_yawTorque;
                 changed = true;
             }
             if (ActSpaceship_pitchTorque != _last_ActSpaceship_pitchTorque)
             {
                 _last_ActSpaceship_pitchTorque = ActSpaceship_pitchTorque;
-                if (_target4 != null) _target4.pitchTorque = ActSpaceship_pitchTorque;
+                if (_target5 != null) _target5.pitchTorque = ActSpaceship_pitchTorque;
                 changed = true;
             }
             if (ActSpaceship_rollTorque != _last_ActSpaceship_rollTorque)
             {
                 _last_ActSpaceship_rollTorque = ActSpaceship_rollTorque;
-                if (_target4 != null) _target4.rollTorque = ActSpaceship_rollTorque;
+                if (_target5 != null) _target5.rollTorque = ActSpaceship_rollTorque;
                 changed = true;
             }
             if (ActSpaceship_directionnalDrag != _last_ActSpaceship_directionnalDrag)
             {
                 _last_ActSpaceship_directionnalDrag = ActSpaceship_directionnalDrag;
-                if (_target4 != null) _target4.directionnalDrag = ActSpaceship_directionnalDrag;
+                if (_target5 != null) _target5.directionnalDrag = ActSpaceship_directionnalDrag;
                 changed = true;
             }
             if (ActSpaceship_angularDrag != _last_ActSpaceship_angularDrag)
             {
                 _last_ActSpaceship_angularDrag = ActSpaceship_angularDrag;
-                if (_target4 != null) _target4.angularDrag = ActSpaceship_angularDrag;
+                if (_target5 != null) _target5.angularDrag = ActSpaceship_angularDrag;
                 changed = true;
             }
             return changed;

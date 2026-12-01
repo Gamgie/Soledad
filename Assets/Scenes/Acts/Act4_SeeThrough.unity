@@ -1488,7 +1488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.HillLighting
   overrideSun: 1
-  sunElevation: 32
+  sunElevation: -3.63
   sunAzimuth: 120
   sunIntensity: 100625
   sunColor: {r: 1, g: 0.96, b: 0.9, a: 1}
@@ -2534,6 +2534,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5956691939429203287, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2072587806}
+    - targetCorrespondingSourceObject: {fileID: 5956691939429203287, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2072587815}
   m_SourcePrefab: {fileID: 100100000, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
 --- !u!4 &2072587797 stripped
 Transform:
@@ -2556,6 +2559,32 @@ MonoBehaviour:
   forceGroup2: 0
   forceGroup3: 1
   forceGroup4: 1
+--- !u!114 &2072587814 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+  m_PrefabInstance: {fileID: 2072587796}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812864933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 545c644e2adc5ea49a96c55e76600dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2072587815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812864933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1309b73a1ec97ab46aa823025fe5e5a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Soledad.RootsParticles
+  orbGroup: {fileID: 2072587814}
+  driveOrb: 1
+  alpha: 0.339
 --- !u!1 &2073424400
 GameObject:
   m_ObjectHideFlags: 0
