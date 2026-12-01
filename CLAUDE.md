@@ -712,6 +712,27 @@ sky, no bloom, fog off.
     dark ground there read as a grey band instead of sky), volumetric clouds (Sparse preset: a few white cumulus), aerial haze (fog mean free path 3.5 km, height
     150 m to 1.2 km, out to 20 km: the mountains fade into the sky), shadows out to 2.5 km (4 cascades), indirect
     diffuse x 1.8 (lighter shaded slopes), fixed exposure EV 13.1.
+  - **Film camera: a roller coaster ride drawn by hand** (2026-11-30, around and through the tree):
+    `Act4_SeeThrough/Camera Path` (SplineContainer + `ActCameraPath`, ~120 m, coiled within ~3 m of the trunk),
+    `progress` keyed on `Spline Camera target` (track of `Camera 16:9`) with the ride's own settings keyed there too,
+    because the scene's values are Act 2's (aimAhead 40 m aimed several coils ahead: the view sat 57 degrees off the
+    path on average and whipped up to 2300 degrees/s; bank 21 rolled it to 60 degrees on 23 % of the ride). **The
+    camera takes the knots' orientation** (Gamgie, for rolls and corkscrews): `aimAhead` 0 (looks along the tangent),
+    `splineUp` 1 (its up = the knots' up), `followPitch` 1, `followRoll` 1, `bank` 0, `rotationDamping` 0. Roll the
+    view by turning a knot about its own Z (the tangent; turning about X or Y also bends the path), or with a
+    `CinemachineSplineRoll` on `Camera Path` (roll in degrees at points along the path, over 360 for a corkscrew,
+    without touching the knots), which `SplineMovement` adds on top. The knots' up is interpolated between knots, so a
+    turn over 180 degrees between two knots needs the roll component or more knots. Reversing a knot reverses the
+    direction of travel, and the camera with it. The editor preview (`ActCameraPath`) shows the knots' up and the
+    roll component (not `aimAhead`).
+    **Rides by distance since 2026-12-01** (Gamgie: knots added at the end of the path moved the whole ride by
+    progress): `useProgress` 0, `useDistance` 1 (Oxipital 1.7.11) and `distance` in metres keyed on the track, so
+    adding knots after a point leaves the camera where it was up to there. Keying distance with `useProgress` off and
+    no `useDistance` (Oxipital before 1.7.11) rode by speed: the scene's 60 m/s ran the camera to the end of the path
+    whenever the Timeline paused. The orientation is keyed on `SplineCameraLook` (`weight` 1 keyed, world angles):
+    those angles do not follow the path, so after moving knots the look must be checked again (a look keyed against
+    knots added in Play mode, which Unity then dropped, was ~40 degrees off the tree during the first coil).
+    Knots added in Play mode are lost at Stop like any Play change: edit the path outside Play (scrubbing previews it).
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
