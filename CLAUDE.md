@@ -589,6 +589,14 @@ sky, no bloom, fog off.
     written every frame in Play mode onto the Orb Group's `alpha` while `driveOrb` is on (execution order -50, like
     `AbyssParticles`): set it on the controller, not on the group. Another roots value to animate: add a field there.
     Checked in Play: the controller's alpha reached Orb Roots alone.
+    **Painting the roots** (`Blender/Act4_Tree/paint_roots.bat` / `.py`, 2026-12-02): `RootMap_Paint.png` (same
+    folder, a copy of `RootMap.png`) is compared with `RootMap.png` and the differences are applied to
+    `RootCloud_Base.glb` (the generated roots, copied by `make_root_map.py`), written to `RootCloud.glb`: painted black =
+    removed, painted white = added (round roots as wide as the stroke, at most 12 cm thick, at the depth of the nearest
+    generated roots, same particle density per metre), grey = fewer particles, unchanged = untouched. Never edit
+    `RootMap.png` itself. Seen from above in Unity the image's right is -X and its top -Z (glTFast flips X; checked).
+    `make_root_map.py` writes `RootCloud.glb` without the painting: run `paint_roots.bat` after it (and start the paint
+    again from the new `RootMap.png` if the roots changed). Checked: nothing painted = the same file, byte for byte.
   - **Act forces** (`Act4_SeeThrough/Forces`, `SeeThroughForces`, 2026-11-29): two Core `Force Group` prefab instances,
     so they take slots 1 and 2 of the act's Orb Groups (the Ballet's Force Groups 1 and 2 no longer reach the Roots;
     3 and 4 still do). Masks (`ActForceMask`, 2026-11-29): Force Group 1 reaches `Roots` only, Force Group 2 `Tree`
@@ -702,6 +710,10 @@ sky, no bloom, fog off.
   - `Hill Lighting` (`HillLighting`): while the act is shown, a clear day Sun (32 degrees high, azimuth 120,
     100000 lux, warm white: low and from the side, so the mounds model each other), all `[Animate]`
     (`Show/Act4Controller`), restored when disabled and around saves.
+  - Sky **rendering space Camera** (Act 4 Volume, Visual Environment, 2026-12-03): in World, while the Sun rises (film 0 to
+    9.8 s) the fog strip under the clouds flipped between pale and brown from frame to frame (clouds + fog + dynamic
+    ambient together; cause inside HDRP not found; the StaticLightingSky and sky Realtime update are not it). In Camera:
+    no flip in 60 captures (23 to 26 before), the sky slightly warmer.
   - **Underground** (`Underground Transition`, `UndergroundTransition`): the act's second step, the camera going under
     the hill to fly through the roots. Two `[Animate]` values (`Show/Act4Controller`, `UndergroundTransition_*`; the
     sequence itself is Gamgie's, from Chataigne or a Timeline): `blackSky` (0 to 1) is the weight of

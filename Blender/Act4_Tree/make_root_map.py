@@ -316,3 +316,5 @@ bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.quads_convert_to_tris(); bpy.
 bpy.ops.export_scene.gltf(filepath=CLOUD, export_format='GLB', use_selection=True, export_materials='NONE')
 print("RESULT cloud: centre quads %d, tube quads %d, tris %d, deepest %.2f m under the hill top, %.1f MB" % (
     centre_quads, len(tfaces), len(cm.polygons), -(min(zn) + TREE_LIFT), os.path.getsize(CLOUD) / 1e6))
+# paint_roots.py starts from this copy (run it again after this script to put the painting back)
+shutil.copyfile(CLOUD, os.path.join(HERE, "RootCloud_Base.glb"))
