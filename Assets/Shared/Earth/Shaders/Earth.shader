@@ -1,6 +1,7 @@
 // Earth (Assets/Shared/Earth): an HDRP Lit standard surface (sun, shadows, glint, GI) on HDRP's own Lit passes, with
 // a hand-written surface (EarthData.hlsl): day map, clouds, ocean / land / cloud smoothness, city lights on the night
-// side and an atmosphere rim. The globe and the sun direction come from EarthGlobe.cs. Opaque only, no SSR, no decals.
+// side and an atmosphere rim, plus a dissolve (alpha tested in every pass, like Soledad/BogotaReveal) that eats the globe
+// from a point outwards. The globe, the sun direction and the dissolve come from EarthGlobe.cs. No SSR, no decals.
 Shader "Soledad/Earth"
 {
     Properties
@@ -37,7 +38,7 @@ Shader "Soledad/Earth"
         _CloudOffset("Cloud Drift (turns)", Float) = 0
         _EarthSunDirection("Sun Direction (world)", Vector) = (0, 0, 1, 0)
 
-        // HDRP state, as the Lit material inspector would set it for an opaque standard surface without SSR
+        // HDRP state, as the Lit material inspector would set it for an opaque alpha tested surface without SSR
         [HideInInspector] _CullMode("__cullmode", Float) = 2.0
         [HideInInspector] _StencilRef("_StencilRef", Int) = 0
         [HideInInspector] _StencilWriteMask("_StencilWriteMask", Int) = 6
@@ -48,7 +49,7 @@ Shader "Soledad/Earth"
         [HideInInspector] _StencilRefMV("_StencilRefMV", Int) = 32
         [HideInInspector] _StencilWriteMaskMV("_StencilWriteMaskMV", Int) = 40
         [HideInInspector] _ZTestGBuffer("_ZTestGBuffer", Int) = 4
-        [HideInInspector] _ZTestDepthEqualForOpaque("_ZTestDepthEqualForOpaque", Int) = 3
+        [HideInInspector] _ZTestDepthEqualForOpaque("_ZTestDepthEqualForOpaque", Int) = 4
         [HideInInspector] _ZClip("_ZClip", Float) = 1.0
     }
 
@@ -59,6 +60,7 @@ Shader "Soledad/Earth"
     // Opaque, deferred capable
     #define _DEFERRED_CAPABLE_MATERIAL
     #define _DISABLE_SSR
+    #define _ALPHATEST_ON
     #define PREFER_HALF 0
 
     #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
@@ -71,7 +73,7 @@ Shader "Soledad/Earth"
 
     SubShader
     {
-        Tags { "RenderPipeline" = "HDRenderPipeline" "RenderType" = "HDLitShader" "Queue" = "Geometry" }
+        Tags { "RenderPipeline" = "HDRenderPipeline" "RenderType" = "HDLitShader" "Queue" = "AlphaTest" }
 
         Pass
         {

@@ -32,3 +32,11 @@ float  _AtmospherePower;
 
 // Direction towards the sun, world space (set every frame by EarthGlobe)
 float4 _EarthSunDirection;
+
+// Dissolve (set every frame by EarthGlobe through the renderer's property block). w of _EarthDissolveEdge = on; at 0
+// (the default) the whole globe shows and the noise is skipped
+float4 _EarthDissolveCentre;    // xyz = where the hole opens, unit direction in the globe's object space
+float4 _EarthDissolveFront;     // x = angle (radians) the front has reached from the centre, y = width of the torn band (radians),
+                                // z = 1 / noise size (per unit of the unit sphere), w = tearing (0 = a clean circle)
+float4 _EarthDissolveEdge;      // x = glow width (band units), y = how dark the burnt edge gets, w = on
+float4 _EarthDissolveGlow;      // rgb = rim colour (HDR, the same whatever the exposure)

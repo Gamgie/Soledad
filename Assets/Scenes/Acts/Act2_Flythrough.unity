@@ -2238,49 +2238,49 @@ MonoBehaviour:
       TangentOut:
         x: 0
         y: 0
-        z: 420.22977
+        z: 457.67258
       Rotation:
         value:
           x: -0.47092372
           y: -0.45773593
-          z: 0.523407
-          w: 0.5429123
+          z: 0.5234069
+          w: 0.54291224
     - Position:
-        x: -12996
-        y: 26366
-        z: 8560
+        x: -12866.732
+        y: 26366.043
+        z: 8667.348
       TangentIn:
         x: 0
         y: 0
-        z: -164.79999
+        z: -383.0934
       TangentOut:
         x: 0
         y: 0
-        z: 164.79999
+        z: 178.21967
       Rotation:
         value:
-          x: -0.2265468
-          y: -0.5430246
-          z: 0.7072731
-          w: 0.3918743
+          x: -0.20024437
+          y: -0.36001486
+          z: 0.7702935
+          w: 0.48676428
     - Position:
-        x: -13198
-        y: 26135
-        z: 9022
+        x: -13032.951
+        y: 26265.707
+        z: 9039.973
       TangentIn:
         x: 0
         y: 0
-        z: -36.87958
+        z: -132.27478
       TangentOut:
         x: 0
         y: 0
-        z: 36.87958
+        z: 132.27478
       Rotation:
         value:
-          x: 0.11300745
-          y: -0.097516
-          z: 0.84837073
-          w: 0.5079243
+          x: -0.025412062
+          y: -0.08109923
+          z: 0.84681445
+          w: 0.5250546
     m_MetaData:
     - Mode: 2
       Tension: 0.5
@@ -2432,7 +2432,7 @@ MonoBehaviour:
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
-    - Mode: 2
+    - Mode: 3
       Tension: 0.5
     - Mode: 2
       Tension: 0.5
@@ -4042,7 +4042,7 @@ MonoBehaviour:
   curlFrame: 1
   curlAxis: 0
   curlHeadingSmoothing: 1.5
-  curlLateral: 0.2090377
+  curlLateral: 0.43
   curlRadius: 2500
   curlForward: 0
   bendRadius: 4000
@@ -4050,9 +4050,9 @@ MonoBehaviour:
   curlClearsClouds: 1
   curlClearRamp: 0.25
   overrideSun: 1
-  sunElevation: 5
-  sunAzimuth: -81
-  sunTemperature: 3500
+  sunElevation: 10
+  sunAzimuth: -35
+  sunTemperature: 6000
   sunShadowResolution: 4096
   sunMaxPenumbra: 40
   shape:
@@ -4124,9 +4124,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.BogotaSequence
   showBogota: 0
-  showLandscape: 1
-  bogotaSky: 0
-  bogotaReveal: -0.0405714
+  showLandscape: 0
+  bogotaSky: 1
+  bogotaReveal: 1
   terrain: {fileID: 1038405471}
   bogota: {fileID: 346558671}
   landscape:
@@ -5324,7 +5324,7 @@ Transform:
   m_GameObject: {fileID: 1724996242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19428.63, y: 0, z: -21643.73}
+  m_LocalPosition: {x: -19043, y: 0, z: -21764}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5847,6 +5847,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.Act
   weight: 1
   linkForces: 1
+  actForces: 1
 --- !u!4 &1982944511
 Transform:
   m_ObjectHideFlags: 0
