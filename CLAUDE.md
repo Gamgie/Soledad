@@ -758,11 +758,16 @@ sky, no bloom, fog off.
     knots added in Play mode, which Unity then dropped, was ~40 degrees off the tree during the first coil).
     Knots added in Play mode are lost at Stop like any Play change: edit the path outside Play (scrubbing previews it).
     **Opening cut twice on 2026-12-22**: the start of `Act4_Timeline` was removed (1054 frames, then 632 after Gamgie's own
-    retiming), so the ride starts at 28.84 m (about 14 m from the trunk), already moving (1.1 m/s), and the act lasts
+    retiming), so the ride starts at 28.84 m (about 14 m from the trunk), already moving (1.1 m/s), and the act lasted
     81.9 s. The camera keys moved earlier together, 16:9 and Dome the same; roots, turbulence and underground keys follow
     the camera; the sunrise (0 to 9.8 s) stays at the start. Never start closer by raising the first `distance` key alone:
     the next key's slope makes the distance run backwards, and `SplineMovement` turns the view round when it moves
     backwards. Shift all the keys together instead, the Show keys too.
+    **Slow, low opening** (2026-12-22, Gamgie: 5 s slow, eyes level with the hilltop, the hill in the lower third): 0.25 m/s
+    for 5 s, back on the former curve at 7.5 s (31.7 m), everything after it 4.8 s later, act 86.7 s. The path's knots are
+    untouched: `offset.y` is keyed on the Spline camera (-3.53 m at 0 s, -3.58 at 5 s, 0 at 14.27 s, where the path has come
+    down), which puts the camera at y = 0, the hilltop's height, so the hill's edge is on the horizon; the view 14.35 degrees
+    up then puts that edge at a third of the image (fov 75). Pitch in degrees = (stick - 0.1) / 0.9 x `maxLookPitch` (80).
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
