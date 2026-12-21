@@ -757,11 +757,12 @@ sky, no bloom, fog off.
     those angles do not follow the path, so after moving knots the look must be checked again (a look keyed against
     knots added in Play mode, which Unity then dropped, was ~40 degrees off the tree during the first coil).
     Knots added in Play mode are lost at Stop like any Play change: edit the path outside Play (scrubbing previews it).
-    **Opening cut on 2026-12-21**: the first 1054 frames (17.57 s) of `Act4_Timeline` were removed, so the ride starts at
-    24 m, already moving (1.3 m/s), and the act lasts 92.43 s. Camera, roots, turbulence and underground keys moved
-    earlier together; the sunrise (0 to 9.8 s) and the `rotationDamping` ramp stayed at the start. Never start closer by
-    raising the first `distance` key alone: the next key's slope makes the distance run backwards, and `SplineMovement`
-    turns the view round when it moves backwards. Shift all the keys together instead.
+    **Opening cut twice on 2026-12-22**: the start of `Act4_Timeline` was removed (1054 frames, then 632 after Gamgie's own
+    retiming), so the ride starts at 28.84 m (about 14 m from the trunk), already moving (1.1 m/s), and the act lasts
+    81.9 s. The camera keys moved earlier together, 16:9 and Dome the same; roots, turbulence and underground keys follow
+    the camera; the sunrise (0 to 9.8 s) stays at the start. Never start closer by raising the first `distance` key alone:
+    the next key's slope makes the distance run backwards, and `SplineMovement` turns the view round when it moves
+    backwards. Shift all the keys together instead, the Show keys too.
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
