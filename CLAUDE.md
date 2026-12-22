@@ -778,10 +778,11 @@ sky, no bloom, fog off.
     70 degrees/s over the coil's top (knots 6 and 7), so the view braked hard. `pitch1D` now leaves -1 at frame 1318, passes
     -0.581 at 1358, reaches 0 at 1495; `roll1D` goes 0 to -1 from 1383 to 1463. The path is untouched (retuning the tangents
     of knots 6 and 7 gained nothing). (Frames of that date: the timing has changed since, below.)
-    **Hold on the tree, ride to 1:30** (2026-12-22, Gamgie, 16:9 and Dome): the camera holds on the whole tree until 9 s (the
-    sunrise runs 0 to 9.8 s) at 29.6 m, creeps to 30.09 m at 14.65 s, then the ride goes on as before, spread to end at 90 s
-    (101 m): 8 % slower, every camera, roots, turbulence and underground key stretched together. In 16:9 the hold drifts
-    10 cm forward (Gamgie); the key at 9 s needs a small forward slope, a flat one there made the distance run backwards.
+    **Hold on the tree, ride to 1:30** (2026-12-22, Gamgie, 16:9 and Dome): the camera holds on the whole tree (sunrise 0 to 9.8 s)
+    at 29.6 m, then the ride goes on as before, spread to end at 90 s (101 m). 16:9 (Gamgie's own keys): 29.7 m at 4.37 s,
+    30.09 m at 8.6 s, 31.7 m at 11.5 s, so the ride is felt from about 9 s; underground cut at 63.6 s. Dome: still until 9 s,
+    30.09 m at 14.65 s, 31.7 m at 17.36 s (not moved to the 16:9 timing yet: the cues on Show follow the 16:9 one). Never
+    let the distance run backwards: a key after a rise needs a small forward slope.
     The Timeline and the Recorder clips run to 100 s, the camera still, for the transition.
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
