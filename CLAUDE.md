@@ -777,11 +777,12 @@ sky, no bloom, fog off.
     **View smoothed at frame 1432** (23.9 s, 2026-12-22, 16:9 and Dome): the look came back from -1 while the path turned at
     70 degrees/s over the coil's top (knots 6 and 7), so the view braked hard. `pitch1D` now leaves -1 at frame 1318, passes
     -0.581 at 1358, reaches 0 at 1495; `roll1D` goes 0 to -1 from 1383 to 1463. The path is untouched (retuning the tangents
-    of knots 6 and 7 gained nothing). (Frames of that date: now 927 later, below.)
-    **Hold on the tree, ride to 1:30** (2026-12-22, Gamgie, 16:9 and Dome): the camera stands still at 29.6 m until 14.8 s (the
-    sunrise, 0 to 9.8 s, then 5 s of day), the whole tree in the image, creeps 0.5 m by 20.45 s, then the ride goes on as
-    before: every camera, roots, turbulence and underground key from the former 5 s on is 15.45 s later. The ride ends at
-    90 s (101 m); the Timeline and the Recorder clips run to 100 s, the camera still, for the transition. Checked in Play.
+    of knots 6 and 7 gained nothing). (Frames of that date: the timing has changed since, below.)
+    **Hold on the tree, ride to 1:30** (2026-12-22, Gamgie, 16:9 and Dome): the camera holds on the whole tree until 9 s (the
+    sunrise runs 0 to 9.8 s) at 29.6 m, creeps to 30.09 m at 14.65 s, then the ride goes on as before, spread to end at 90 s
+    (101 m): 8 % slower, every camera, roots, turbulence and underground key stretched together. In 16:9 the hold drifts
+    10 cm forward (Gamgie); the key at 9 s needs a small forward slope, a flat one there made the distance run backwards.
+    The Timeline and the Recorder clips run to 100 s, the camera still, for the transition.
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
