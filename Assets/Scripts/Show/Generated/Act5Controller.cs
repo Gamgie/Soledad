@@ -11,6 +11,22 @@ namespace Soledad
     [DefaultExecutionOrder(-100)]
     public class Act5Controller : ActController
     {
+        [Header("EarthParticles")]
+        [Tooltip("Particles spawned: the Orb Group's dancer intensity (its emitter intensity). 0 = none.")]
+        [Range(0f, 1f)] public float EarthParticles_spawn = 0f;
+        [Tooltip("Particle alpha: the Orb Group's alpha. 0 = invisible.")]
+        [Range(0f, 1f)] public float EarthParticles_alpha = 1f;
+        [Tooltip("Radial force (towards / away from the dancer): radialIntensity.")]
+        [Range(0f, 1f)] public float EarthParticles_radial = 0f;
+        [Tooltip("Axial force (towards the dancer's axis): axialIntensity.")]
+        [Range(0f, 1f)] public float EarthParticles_axial = 0f;
+        [Tooltip("Orthoradial force (swirl around the dancer): orthoIntensity.")]
+        [Range(0f, 1f)] public float EarthParticles_orthoradial = 0f;
+        [Tooltip("Turbulence (curl noise) intensity: curlIntensity.")]
+        [Range(0f, 1f)] public float EarthParticles_turbulence = 0f;
+        [Tooltip("Perlin noise intensity: perlinIntensity.")]
+        [Range(0f, 1f)] public float EarthParticles_perlin = 0f;
+
         [Header("SpaceLighting")]
         [Tooltip("Sun height above the Earth's equator plane (degrees).")]
         [Range(-90f, 90f)] public float SpaceLighting_sunElevation = 0f;
@@ -21,6 +37,12 @@ namespace Soledad
         [Tooltip("Sun colour temperature (K).")]
         [Range(1500f, 20000f)] public float SpaceLighting_sunTemperature = 6570f;
         public bool SpaceLighting_showSunDisc = true;
+        [Tooltip("Exposure of the HDRI sky (EV): higher = brighter Milky Way. The act's camera exposure is fixed (EV 15).")]
+        [Range(0f, 25f)] public float SpaceLighting_skyExposure = 13.11f;
+
+        [Header("ActAntialiasing")]
+        [Tooltip("Off: no anti-aliasing on the cameras while the act is shown. On: their own mode.")]
+        public bool ActAntialiasing_antialiasing = false;
 
         [Header("EarthGlobe")]
         [Tooltip("Time of year: 1 = 1 January, 7 = 1 July, 12.7 = winter solstice (21 December), up to 13.")]
@@ -31,121 +53,277 @@ namespace Soledad
         [Range(0f, 24f)] public float EarthGlobe_hour = 12f;
         [Tooltip("Cloud drift over the ground, degrees per day (eastward > 0).")]
         public float EarthGlobe_cloudDrift = 6f;
+        [Tooltip("The Earth dissolving: 0 = whole, 1 = gone. The hole opens at the point facing dissolveFrom and spreads over the globe, its front torn by noise, with a glowing rim and the surface burnt just behind it.")]
+        [Range(0f, 1f)] public float EarthGlobe_dissolve = 0f;
+        [Tooltip("Where the hole opens: Camera = the point of the globe facing the camera named \"Main Camera\" (followed as it moves); Direction = dissolveDirection.")]
+        public global::Soledad.EarthGlobe.DissolveOrigin EarthGlobe_dissolveFrom = global::Soledad.EarthGlobe.DissolveOrigin.Camera;
+        [Tooltip("With dissolveFrom Direction: world direction, from the Earth's centre, of the point where the hole opens.")]
+        public Vector3 EarthGlobe_dissolveDirection = new Vector3(0f, 0.62f, 0.78f);
+        [Tooltip("Colour of the glowing rim (HDR, the same whatever the exposure).")]
+        public Color EarthGlobe_dissolveGlowColor = new Color(6f, 2.6f, 0.6f, 1f);
 
-        global::Soledad.SpaceLighting _target0;
-        global::Soledad.EarthGlobe _target1;
+        [Header("OrbRenderBlend")]
+        [Tooltip("Share of the spawn given to B: 0 = A's look, 1 = B's look. Alive particles keep theirs.")]
+        [Range(0f, 1f)] public float OrbRenderBlend_blend = 0f;
 
+        global::Soledad.EarthParticles _target0;
+        global::Soledad.SpaceLighting _target1;
+        global::Soledad.ActAntialiasing _target2;
+        global::Soledad.EarthGlobe _target3;
+        global::Soledad.OrbRenderBlend _target4;
+
+        float _last_EarthParticles_spawn;
+        float _last_EarthParticles_alpha;
+        float _last_EarthParticles_radial;
+        float _last_EarthParticles_axial;
+        float _last_EarthParticles_orthoradial;
+        float _last_EarthParticles_turbulence;
+        float _last_EarthParticles_perlin;
         float _last_SpaceLighting_sunElevation;
         float _last_SpaceLighting_sunAzimuth;
         float _last_SpaceLighting_sunIntensity;
         float _last_SpaceLighting_sunTemperature;
         bool _last_SpaceLighting_showSunDisc;
+        float _last_SpaceLighting_skyExposure;
+        bool _last_ActAntialiasing_antialiasing;
         float _last_EarthGlobe_month;
         float _last_EarthGlobe_dayDuration;
         float _last_EarthGlobe_hour;
         float _last_EarthGlobe_cloudDrift;
+        float _last_EarthGlobe_dissolve;
+        global::Soledad.EarthGlobe.DissolveOrigin _last_EarthGlobe_dissolveFrom;
+        Vector3 _last_EarthGlobe_dissolveDirection;
+        Color _last_EarthGlobe_dissolveGlowColor;
+        float _last_OrbRenderBlend_blend;
 
         protected override string ActName => "Act5_MementoMori";
 
         protected override void Bind(Transform root)
         {
-            _target0 = Find<global::Soledad.SpaceLighting>(root);
-            _target1 = Find<global::Soledad.EarthGlobe>(root);
+            _target0 = Find<global::Soledad.EarthParticles>(root);
+            _target1 = Find<global::Soledad.SpaceLighting>(root);
+            _target2 = Find<global::Soledad.ActAntialiasing>(root);
+            _target3 = Find<global::Soledad.EarthGlobe>(root);
+            _target4 = Find<global::Soledad.OrbRenderBlend>(root);
         }
 
         protected override void Unbind()
         {
             _target0 = null;
             _target1 = null;
+            _target2 = null;
+            _target3 = null;
+            _target4 = null;
         }
 
         protected override void Push()
         {
             if (_target0 != null)
             {
-                _target0.sunElevation = SpaceLighting_sunElevation;
-                _target0.sunAzimuth = SpaceLighting_sunAzimuth;
-                _target0.sunIntensity = SpaceLighting_sunIntensity;
-                _target0.sunTemperature = SpaceLighting_sunTemperature;
-                _target0.showSunDisc = SpaceLighting_showSunDisc;
+                _target0.spawn = EarthParticles_spawn;
+                _target0.alpha = EarthParticles_alpha;
+                _target0.radial = EarthParticles_radial;
+                _target0.axial = EarthParticles_axial;
+                _target0.orthoradial = EarthParticles_orthoradial;
+                _target0.turbulence = EarthParticles_turbulence;
+                _target0.perlin = EarthParticles_perlin;
             }
             if (_target1 != null)
             {
-                _target1.month = EarthGlobe_month;
-                _target1.dayDuration = EarthGlobe_dayDuration;
-                _target1.hour = EarthGlobe_hour;
-                _target1.cloudDrift = EarthGlobe_cloudDrift;
+                _target1.sunElevation = SpaceLighting_sunElevation;
+                _target1.sunAzimuth = SpaceLighting_sunAzimuth;
+                _target1.sunIntensity = SpaceLighting_sunIntensity;
+                _target1.sunTemperature = SpaceLighting_sunTemperature;
+                _target1.showSunDisc = SpaceLighting_showSunDisc;
+                _target1.skyExposure = SpaceLighting_skyExposure;
+            }
+            if (_target2 != null)
+            {
+                _target2.antialiasing = ActAntialiasing_antialiasing;
+            }
+            if (_target3 != null)
+            {
+                _target3.month = EarthGlobe_month;
+                _target3.dayDuration = EarthGlobe_dayDuration;
+                _target3.hour = EarthGlobe_hour;
+                _target3.cloudDrift = EarthGlobe_cloudDrift;
+                _target3.dissolve = EarthGlobe_dissolve;
+                _target3.dissolveFrom = EarthGlobe_dissolveFrom;
+                _target3.dissolveDirection = EarthGlobe_dissolveDirection;
+                _target3.dissolveGlowColor = EarthGlobe_dissolveGlowColor;
+            }
+            if (_target4 != null)
+            {
+                _target4.blend = OrbRenderBlend_blend;
             }
         }
 
         protected override void Remember()
         {
+            _last_EarthParticles_spawn = EarthParticles_spawn;
+            _last_EarthParticles_alpha = EarthParticles_alpha;
+            _last_EarthParticles_radial = EarthParticles_radial;
+            _last_EarthParticles_axial = EarthParticles_axial;
+            _last_EarthParticles_orthoradial = EarthParticles_orthoradial;
+            _last_EarthParticles_turbulence = EarthParticles_turbulence;
+            _last_EarthParticles_perlin = EarthParticles_perlin;
             _last_SpaceLighting_sunElevation = SpaceLighting_sunElevation;
             _last_SpaceLighting_sunAzimuth = SpaceLighting_sunAzimuth;
             _last_SpaceLighting_sunIntensity = SpaceLighting_sunIntensity;
             _last_SpaceLighting_sunTemperature = SpaceLighting_sunTemperature;
             _last_SpaceLighting_showSunDisc = SpaceLighting_showSunDisc;
+            _last_SpaceLighting_skyExposure = SpaceLighting_skyExposure;
+            _last_ActAntialiasing_antialiasing = ActAntialiasing_antialiasing;
             _last_EarthGlobe_month = EarthGlobe_month;
             _last_EarthGlobe_dayDuration = EarthGlobe_dayDuration;
             _last_EarthGlobe_hour = EarthGlobe_hour;
             _last_EarthGlobe_cloudDrift = EarthGlobe_cloudDrift;
+            _last_EarthGlobe_dissolve = EarthGlobe_dissolve;
+            _last_EarthGlobe_dissolveFrom = EarthGlobe_dissolveFrom;
+            _last_EarthGlobe_dissolveDirection = EarthGlobe_dissolveDirection;
+            _last_EarthGlobe_dissolveGlowColor = EarthGlobe_dissolveGlowColor;
+            _last_OrbRenderBlend_blend = OrbRenderBlend_blend;
         }
 
         protected override bool PushChanged()
         {
             bool changed = false;
+            if (EarthParticles_spawn != _last_EarthParticles_spawn)
+            {
+                _last_EarthParticles_spawn = EarthParticles_spawn;
+                if (_target0 != null) _target0.spawn = EarthParticles_spawn;
+                changed = true;
+            }
+            if (EarthParticles_alpha != _last_EarthParticles_alpha)
+            {
+                _last_EarthParticles_alpha = EarthParticles_alpha;
+                if (_target0 != null) _target0.alpha = EarthParticles_alpha;
+                changed = true;
+            }
+            if (EarthParticles_radial != _last_EarthParticles_radial)
+            {
+                _last_EarthParticles_radial = EarthParticles_radial;
+                if (_target0 != null) _target0.radial = EarthParticles_radial;
+                changed = true;
+            }
+            if (EarthParticles_axial != _last_EarthParticles_axial)
+            {
+                _last_EarthParticles_axial = EarthParticles_axial;
+                if (_target0 != null) _target0.axial = EarthParticles_axial;
+                changed = true;
+            }
+            if (EarthParticles_orthoradial != _last_EarthParticles_orthoradial)
+            {
+                _last_EarthParticles_orthoradial = EarthParticles_orthoradial;
+                if (_target0 != null) _target0.orthoradial = EarthParticles_orthoradial;
+                changed = true;
+            }
+            if (EarthParticles_turbulence != _last_EarthParticles_turbulence)
+            {
+                _last_EarthParticles_turbulence = EarthParticles_turbulence;
+                if (_target0 != null) _target0.turbulence = EarthParticles_turbulence;
+                changed = true;
+            }
+            if (EarthParticles_perlin != _last_EarthParticles_perlin)
+            {
+                _last_EarthParticles_perlin = EarthParticles_perlin;
+                if (_target0 != null) _target0.perlin = EarthParticles_perlin;
+                changed = true;
+            }
             if (SpaceLighting_sunElevation != _last_SpaceLighting_sunElevation)
             {
                 _last_SpaceLighting_sunElevation = SpaceLighting_sunElevation;
-                if (_target0 != null) _target0.sunElevation = SpaceLighting_sunElevation;
+                if (_target1 != null) _target1.sunElevation = SpaceLighting_sunElevation;
                 changed = true;
             }
             if (SpaceLighting_sunAzimuth != _last_SpaceLighting_sunAzimuth)
             {
                 _last_SpaceLighting_sunAzimuth = SpaceLighting_sunAzimuth;
-                if (_target0 != null) _target0.sunAzimuth = SpaceLighting_sunAzimuth;
+                if (_target1 != null) _target1.sunAzimuth = SpaceLighting_sunAzimuth;
                 changed = true;
             }
             if (SpaceLighting_sunIntensity != _last_SpaceLighting_sunIntensity)
             {
                 _last_SpaceLighting_sunIntensity = SpaceLighting_sunIntensity;
-                if (_target0 != null) _target0.sunIntensity = SpaceLighting_sunIntensity;
+                if (_target1 != null) _target1.sunIntensity = SpaceLighting_sunIntensity;
                 changed = true;
             }
             if (SpaceLighting_sunTemperature != _last_SpaceLighting_sunTemperature)
             {
                 _last_SpaceLighting_sunTemperature = SpaceLighting_sunTemperature;
-                if (_target0 != null) _target0.sunTemperature = SpaceLighting_sunTemperature;
+                if (_target1 != null) _target1.sunTemperature = SpaceLighting_sunTemperature;
                 changed = true;
             }
             if (SpaceLighting_showSunDisc != _last_SpaceLighting_showSunDisc)
             {
                 _last_SpaceLighting_showSunDisc = SpaceLighting_showSunDisc;
-                if (_target0 != null) _target0.showSunDisc = SpaceLighting_showSunDisc;
+                if (_target1 != null) _target1.showSunDisc = SpaceLighting_showSunDisc;
+                changed = true;
+            }
+            if (SpaceLighting_skyExposure != _last_SpaceLighting_skyExposure)
+            {
+                _last_SpaceLighting_skyExposure = SpaceLighting_skyExposure;
+                if (_target1 != null) _target1.skyExposure = SpaceLighting_skyExposure;
+                changed = true;
+            }
+            if (ActAntialiasing_antialiasing != _last_ActAntialiasing_antialiasing)
+            {
+                _last_ActAntialiasing_antialiasing = ActAntialiasing_antialiasing;
+                if (_target2 != null) _target2.antialiasing = ActAntialiasing_antialiasing;
                 changed = true;
             }
             if (EarthGlobe_month != _last_EarthGlobe_month)
             {
                 _last_EarthGlobe_month = EarthGlobe_month;
-                if (_target1 != null) _target1.month = EarthGlobe_month;
+                if (_target3 != null) _target3.month = EarthGlobe_month;
                 changed = true;
             }
             if (EarthGlobe_dayDuration != _last_EarthGlobe_dayDuration)
             {
                 _last_EarthGlobe_dayDuration = EarthGlobe_dayDuration;
-                if (_target1 != null) _target1.dayDuration = EarthGlobe_dayDuration;
+                if (_target3 != null) _target3.dayDuration = EarthGlobe_dayDuration;
                 changed = true;
             }
             if (EarthGlobe_hour != _last_EarthGlobe_hour)
             {
                 _last_EarthGlobe_hour = EarthGlobe_hour;
-                if (_target1 != null) _target1.hour = EarthGlobe_hour;
+                if (_target3 != null) _target3.hour = EarthGlobe_hour;
                 changed = true;
             }
             if (EarthGlobe_cloudDrift != _last_EarthGlobe_cloudDrift)
             {
                 _last_EarthGlobe_cloudDrift = EarthGlobe_cloudDrift;
-                if (_target1 != null) _target1.cloudDrift = EarthGlobe_cloudDrift;
+                if (_target3 != null) _target3.cloudDrift = EarthGlobe_cloudDrift;
+                changed = true;
+            }
+            if (EarthGlobe_dissolve != _last_EarthGlobe_dissolve)
+            {
+                _last_EarthGlobe_dissolve = EarthGlobe_dissolve;
+                if (_target3 != null) _target3.dissolve = EarthGlobe_dissolve;
+                changed = true;
+            }
+            if (EarthGlobe_dissolveFrom != _last_EarthGlobe_dissolveFrom)
+            {
+                _last_EarthGlobe_dissolveFrom = EarthGlobe_dissolveFrom;
+                if (_target3 != null) _target3.dissolveFrom = EarthGlobe_dissolveFrom;
+                changed = true;
+            }
+            if (EarthGlobe_dissolveDirection != _last_EarthGlobe_dissolveDirection)
+            {
+                _last_EarthGlobe_dissolveDirection = EarthGlobe_dissolveDirection;
+                if (_target3 != null) _target3.dissolveDirection = EarthGlobe_dissolveDirection;
+                changed = true;
+            }
+            if (EarthGlobe_dissolveGlowColor != _last_EarthGlobe_dissolveGlowColor)
+            {
+                _last_EarthGlobe_dissolveGlowColor = EarthGlobe_dissolveGlowColor;
+                if (_target3 != null) _target3.dissolveGlowColor = EarthGlobe_dissolveGlowColor;
+                changed = true;
+            }
+            if (OrbRenderBlend_blend != _last_OrbRenderBlend_blend)
+            {
+                _last_OrbRenderBlend_blend = OrbRenderBlend_blend;
+                if (_target4 != null) _target4.blend = OrbRenderBlend_blend;
                 changed = true;
             }
             return changed;
@@ -153,7 +331,7 @@ namespace Soledad
 
         public void EarthGlobe_ResetDay()
         {
-            if (_target1 != null) _target1.ResetDay();
+            if (_target3 != null) _target3.ResetDay();
         }
     }
 }

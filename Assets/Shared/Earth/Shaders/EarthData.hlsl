@@ -5,9 +5,65 @@
 //   - Clouds: cloud map over the ground (colour, smoothness), drifting by _CloudOffset turns.
 //   - Night: city lights where the sun is below the horizon (from _EarthSunDirection), dimmed under the clouds.
 //   - Atmosphere: a thin coloured rim on the day side, towards the limb.
+//   - Dissolve: the globe is eaten from a point outwards (_EarthDissolve*, EarthGlobe.dissolve), the front torn by a
+//     noise stuck to the map, a glowing rim along it and the surface burnt just behind it, like Bogota's reveal in Act 2.
+//     Computed in every pass, so the part that is gone casts no shadow.
 
 #include "Packages/com.unity.render-pipelines.high-definition/Runtime/Material/BuiltinUtilities.hlsl"
 #include "Packages/com.unity.render-pipelines.high-definition/Runtime/Material/MaterialUtilities.hlsl"
+
+float EA_Hash(float3 p)
+{
+    p = frac(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return frac((p.x + p.y) * p.z);
+}
+
+float EA_ValueNoise(float3 p)
+{
+    float3 i = floor(p);
+    float3 f = frac(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = lerp(EA_Hash(i), EA_Hash(i + float3(1, 0, 0)), f.x);
+    float b = lerp(EA_Hash(i + float3(0, 1, 0)), EA_Hash(i + float3(1, 1, 0)), f.x);
+    float c = lerp(EA_Hash(i + float3(0, 0, 1)), EA_Hash(i + float3(1, 0, 1)), f.x);
+    float d = lerp(EA_Hash(i + float3(0, 1, 1)), EA_Hash(i + float3(1, 1, 1)), f.x);
+    return lerp(lerp(a, b, f.y), lerp(c, d, f.y), f.z);
+}
+
+// Four octaves, each turned so the cells never line up: blotches with ragged edges, in [0, 1]
+float EA_Fbm(float3 p)
+{
+    const float3x3 turn = float3x3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+    float sum = 0.0, amplitude = 0.5;
+    for (int i = 0; i < 4; i++)
+    {
+        sum += amplitude * EA_ValueNoise(p);
+        p = mul(turn, p) * 2.03 + 17.1;
+        amplitude *= 0.5;
+    }
+    return sum / 0.9375;
+}
+
+// > 0 where the globe is still there. glow: 1 right on the front, 0 a little behind it; burn: the same, wider.
+// Distances are angles on the sphere (radians), from the direction of the pixel in the globe's object space
+float EA_Dissolve(float3 positionRWS, out float glow, out float burn)
+{
+    glow = 0.0;
+    burn = 0.0;
+    if (_EarthDissolveEdge.w < 0.5)
+        return 1.0;
+
+    float3 dirOS = normalize(TransformWorldToObject(positionRWS));
+    float angle = acos(clamp(dot(dirOS, _EarthDissolveCentre.xyz), -1.0, 1.0));
+    float noise = EA_Fbm(dirOS * _EarthDissolveFront.z);
+    float keep = (angle - _EarthDissolveFront.x) / max(_EarthDissolveFront.y, 1e-3) + (noise - 0.5) * _EarthDissolveFront.w;
+
+    float width = max(_EarthDissolveEdge.x, 1e-3);
+    glow = 1.0 - saturate(keep / width);
+    burn = 1.0 - saturate(keep / (width * 4.0));
+    return keep;
+}
 
 void EA_Surface(FragInputs input, float3 V, out float3 baseColor, out float smoothness, out float3 emission, out float3 normalWS)
 {
@@ -48,6 +104,9 @@ void EA_Surface(FragInputs input, float3 V, out float3 baseColor, out float smoo
 
 void GetSurfaceAndBuiltinData(FragInputs input, float3 V, inout PositionInputs posInput, out SurfaceData surfaceData, out BuiltinData builtinData RAY_TRACING_OPTIONAL_PARAMETERS)
 {
+    float glow, burn;
+    clip(EA_Dissolve(input.positionRWS, glow, burn));
+
     ZERO_INITIALIZE(SurfaceData, surfaceData);
     surfaceData.materialFeatures = MATERIALFEATUREFLAGS_LIT_STANDARD;
     surfaceData.specularOcclusion = 1.0;
@@ -61,8 +120,11 @@ void GetSurfaceAndBuiltinData(FragInputs input, float3 V, inout PositionInputs p
     float3 baseColor, normalWS;
     float smoothness;
     EA_Surface(input, V, baseColor, smoothness, emission, normalWS);
-    surfaceData.baseColor = baseColor;
-    surfaceData.perceptualSmoothness = smoothness;
+    float burnt = 1.0 - _EarthDissolveEdge.y * burn * burn;
+    surfaceData.baseColor = baseColor * burnt;
+    surfaceData.perceptualSmoothness = smoothness * burnt;
+    // The rim glows the same whatever the exposure; city lights and atmosphere burn with the surface
+    emission = emission * burnt + _EarthDissolveGlow.rgb * (glow * glow) * GetInverseCurrentExposureMultiplier();
     surfaceData.normalWS = normalWS;
     surfaceData.geomNormalWS = normalWS;
     surfaceData.tangentWS = Orthonormalize(input.tangentToWorld[0], normalWS);

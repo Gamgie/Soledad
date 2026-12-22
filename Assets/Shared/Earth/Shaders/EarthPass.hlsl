@@ -13,7 +13,9 @@
 #define EARTH_FULL_SURFACE
 #define VARYINGS_NEED_POSITION_WS
 #define VARYINGS_NEED_TANGENT_TO_WORLD
-#elif SHADERPASS == SHADERPASS_MOTION_VECTORS
+#else
+// Every other pass (depth, shadows, motion vectors, selection) needs the position too: the dissolve clips there as well,
+// so the part that is gone neither hides what is behind it nor casts a shadow
 #define VARYINGS_NEED_POSITION_WS
 #endif
 

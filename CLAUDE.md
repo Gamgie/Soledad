@@ -439,6 +439,13 @@ sky, no bloom, fog off.
   their designed distances (the hand-made end had shortened the path, so with unchanged progress values the turn
   came ~7 s late), the flight over Bogota from the top to the first dive key (109.1 s) 0.765 times as long, so 24 %
   slower at the same times, and the dive keys on the same ground as before.
+  Dive redone on 2026-12-21 (knots 74 to 76, still 77 knots, path 40.88 km; it replaces the lake dive described above):
+  knot 75 had a 44 degree roll and short tangents (64 degrees/s of turn, the view rolling), and the path stopped 5 m above
+  the water (the lake's surface is y = 0 in Bogota space). Now a gentle turn, then a steady push over in one vertical
+  plane: about 72 degrees down at the water (121.6 s in 16:9), 70 m under at the end, at most 15 degrees/s. Progress keys
+  rescaled to the new length (same distances and times up to 113.7 s), steady ~129 m/s after it, 16:9 clip lengthened
+  from 120 to 122.2 s (its last key). In Play the target's `rotationDamping` (4.77) makes the view lag, about 61 degrees at
+  the water. The Dome keeps `offset.y` 300 to the end: it still stops just above the water.
   Kept for later (agreed with Clement): mountain erosion and more varied ridges; per-pixel dune relief to remove the
   stepped slip-face edges; vegetation and rocks scattered on the terrain; better light for the final render (SSGI,
   contact shadows, higher shadow/fog quality, path tracing: the terrain shader would need ray tracing passes and
@@ -750,6 +757,22 @@ sky, no bloom, fog off.
     those angles do not follow the path, so after moving knots the look must be checked again (a look keyed against
     knots added in Play mode, which Unity then dropped, was ~40 degrees off the tree during the first coil).
     Knots added in Play mode are lost at Stop like any Play change: edit the path outside Play (scrubbing previews it).
+    **Opening cut twice on 2026-12-22**: the start of `Act4_Timeline` was removed (1054 frames, then 632 after Gamgie's own
+    retiming), so the ride starts at 28.84 m (about 14 m from the trunk), already moving (1.1 m/s), and the act lasted
+    81.9 s. The camera keys moved earlier together, 16:9 and Dome the same; roots, turbulence and underground keys follow
+    the camera; the sunrise (0 to 9.8 s) stays at the start. Never start closer by raising the first `distance` key alone:
+    the next key's slope makes the distance run backwards, and `SplineMovement` turns the view round when it moves
+    backwards. Shift all the keys together instead, the Show keys too.
+    **Slow, low opening** (2026-12-22, Gamgie: 5 s slow, eyes level with the hilltop, the hill in the lower third): 0.25 m/s
+    for 5 s, back on the former curve at 7.5 s (31.7 m), everything after it 4.8 s later, act 86.7 s. The path's knots are
+    untouched: `offset.y` is keyed on the Spline camera (-3.53 m at 0 s, -3.58 at 5 s, 0 at 14.27 s, where the path has come
+    down), which puts the camera at y = 0, the hilltop's height, so the hill's edge is on the horizon; the view 14.35 degrees
+    up then puts that edge at a third of the image (fov 75). Pitch in degrees = (stick - 0.1) / 0.9 x `maxLookPitch` (80). Gamgie then set the 16:9 opening
+    by hand (`offset.y` -1.33 m, `pitch1D` 0.35 for 5 s); the Dome keeps the values above.
+    **View smoothed at frame 1432** (23.9 s, 2026-12-22, 16:9 and Dome): the look came back from -1 while the path turned at
+    70 degrees/s over the coil's top (knots 6 and 7), so the view braked hard. `pitch1D` now leaves -1 at frame 1318, passes
+    -0.581 at 1358, reaches 0 at 1495; `roll1D` goes 0 to -1 from 1383 to 1463. The path is untouched (retuning the tangents
+    of knots 6 and 7 gained nothing).
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
@@ -769,14 +792,45 @@ sky, no bloom, fog off.
   - Earth as particles: the Oxipital emitter `StreamingAssets/emitters/Earth.glb` (from Oxipital-Engine, 18 MB: the
     same radius 1 UV sphere, 3223 vertices, 5888 triangles, the 8k Earth texture embedded), a custom mesh `Earth`
     for an Orb Group (texture opacity 1 for the Earth's colours). Oxipital spreads grains by triangle, and a UV
-    sphere's triangles shrink towards the poles: the poles get denser. Not used in the scene yet.
+    sphere's triangles shrink towards the poles: the poles get denser.
+  - `Particles` (film setup, 2026-12-11, like Act 3's): `Particles/Earth Spin/Orb Earth` (Core's `Orb Group` prefab,
+    emitter Custom `Earth`, Unlit Additive, texture opacity 1, one dancer, pattern size 0, `dancerSize` 1 = the
+    emitter's radius: keep it equal to the Earth object's scale, 1 at present) and `Particles/Force Group 1` (Core's
+    `Force Group` prefab, all forces at 0, pattern size 0; act force: slot 1 of the act's Orb Groups, the Ballet's
+    Force Group 1 no longer reaches them). Tune them in Play and use Keep Play Values. `EarthParticles` (on
+    `Particles`): `spawn` (`[Animate]`, `Show/Act5Controller.EarthParticles_spawn`, 0 in the scene) is written every
+    frame in Play mode onto the Orb Group's `dancerIntensity`, and `alpha` (`EarthParticles_alpha`, 1 like the scene)
+    onto its `alpha`, while `driveOrb` is on (execution order -50: set it on
+    the controller, not on the group); with `followGlobe` it gives `Earth Spin` the world rotation of the Earth's
+    `Globe` every frame in Play mode, so the particles' map turns with the day (the group's own Transform stays as
+    saved). Under the act's fixed exposure (EV 15) the prefab's `hdrMultiplier` (0.12) is nearly invisible: checked in
+    Play with it raised, the particles fill the globe's sphere. It also drives Force Group 1 (2026-12-11, while
+    `driveForce` is on; found by name if `forceGroup` is empty): `radial`, `axial`, `orthoradial`, `turbulence`, `perlin`
+    (`[Animate]`, `Show/Act5Controller.EarthParticles_*`, 0 like the prefab) are written every frame in Play mode onto
+    its `radialIntensity`, `axialIntensity`, `orthoIntensity`, `curlIntensity`, `perlinIntensity`: set them on the
+    controller, not on the group.
+  - **Look change at spawn** (`OrbRenderBlend`, `Assets/Shared/Particles`, on `Particles`, 2026-12-21): Oxipital's
+    render type is one value per group read at draw time (switching it changed every grain at once), so the change
+    is made with two groups: `Orb Earth` (A, Unlit Opaque) and `Orb Earth B` (a duplicate, Unlit Additive). `blend`
+    (`[Animate]`, `Show/Act5Controller.OrbRenderBlend_blend`) shares A's intensity (EarthParticles' `spawn`) between
+    them, A x (1 - blend), B x blend (execution order -40, after EarthParticles); each grain keeps the look it was
+    born with, so the change spreads over one particle life (21.3 s). B takes A's alpha (`shareAlpha`) and, in the
+    Editor in Play, A's settings when A changes (all but its Appearance section and intensity; also the "Copy A's
+    settings to B" button): give B its own look in its Appearance section only. The group the blend no longer feeds
+    (A at 1, B at 0) is turned off once its particles are dead (`disableEmptyGroup`), back on when the blend moves
+    towards it (checked in Play: 0 to 1, A off ~25 s later, back to 0, A on again). At spawn 1 each group is at
+    the OrbVFX's 2 M capacity, so mid-transition both are full (B filled in 15 s while A still had 0.26 M): twice the
+    grains for a moment. "Create B from A" builds such a pair for any other Orb Group. Finite life only.
   - `Space Lighting` (`SpaceLighting`): while the act is shown, the Sun of Soledad_Main is Seleynora's light (from +Z,
     the Moon's side: `sunElevation` 0, `sunAzimuth` 180, 78812 lux, 6570 K), all `[Animate]` (`Show/Act5Controller`),
     restored when disabled and around saves; it keeps `Sun Disc` (Unity sphere, scale 11.5, `Materials/Sun Disc.mat`
     HDRP Unlit, Seleynora's lens flare: `LensFlareComponentSRP`, default SRP flare, intensity 36.36) on the light's
-    axis, `sunDiscDistance` 500 m from the Earth (`showSunDisc`).
-  - Act 5 Volume (Seleynora's look): HDRI sky `Textures/ESO_-_Milky_Way.jpg` (cubemap) at **exposure 14.2** (the
-    Milky Way shows; set by Gamgie, kept), **fixed exposure EV 15**, fog off (Seleynora's height fog was tied to the
+    axis, `sunDiscDistance` 500 m from the Earth (`showSunDisc`). It also drives the HDRI sky's exposure
+    (`skyExposure`, `[Animate]`, `Show/Act5Controller.SpaceLighting_skyExposure`, 2026-12-21) in Play mode, on the act
+    Volume's own copy of its profile (`Volume.profile`: the asset keeps its value; edits of the asset's sky exposure in
+    Play no longer show): set it on the controller. In edit mode the profile's value shows. Checked in Play.
+  - Act 5 Volume (Seleynora's look): HDRI sky `Textures/ESO_-_Milky_Way.jpg` (cubemap) at **exposure 13.11** in the profile (the
+    Milky Way shows; set by Gamgie; driven in Play by `SpaceLighting.skyExposure`), **fixed exposure EV 15**, fog off (Seleynora's height fog was tied to the
     Moon's height, meaningless once recentred), bloom 0.3 (threshold 0.27, scatter 0.7, High quality, Seleynora's
     lens dirt `Textures/LensDirt02.png` at 1.4), screen space lens flare 12.71 (it feeds on the bloom: with bloom 0, as
     Seleynora's saved profile had it, neither the bloom nor the flare showed), motion blur 0.
@@ -805,6 +859,12 @@ for example `Show/Act5Controller.EarthGlobe_month`.
   `Act4Controller`; checked in Play: a controller change reaches the Spaceship, a value set on the Spaceship itself
   stays).
 
+- **Anti-aliasing per act** (`Assets/Shared/Camera/ActAntialiasing.cs`, 2026-12-21): on an act root, while the act
+  is shown (Play mode only), `antialiasing` off (`[Animate]`) sets every HDRP camera of Soledad_Main (Main Camera and
+  the Dome Creator's cameras; Main Camera and the dome cubemap rig are on TAA) to no anti-aliasing; on, or when the act
+  is disabled, they get their own mode back. Used by Act 5 (Gamgie: no AA in Act 5), keyed off at 0 s on the Show
+  track of `Act5_Timeline` (`Show/Act5Controller.ActAntialiasing_antialiasing`). Checked in Play: all four cameras None.
+
 - **Earth** (`Assets/Shared/Earth/Earth.prefab`): drop it in an act and scale it (radius 1 m at scale 1). Its object
   stays unrotated; `EarthGlobe` builds the globe on the child `Globe` (a UV sphere, `segments` 256 around, generated,
   never saved) and turns it every frame:
@@ -826,6 +886,14 @@ for example `Show/Act5Controller.EarthGlobe_month`.
   background removed (`Map Black Level` 0.1), hidden by the clouds (0.8), emission exposure weight 0 (same brightness
   whatever the act's exposure); an atmosphere rim on the day side (colour, intensity, thinness). Material
   `Materials/Earth.mat`.
+- **Dissolve** (2026-12-11, like Bogota's reveal in Act 2): `EarthGlobe.dissolve` (`[Animate]`, 0 = whole, 1 = gone;
+  `Show/Act5Controller.EarthGlobe_dissolve`) eats the globe from a point outwards, its front torn by a noise stuck to
+  the map (`dissolveBand` 25 degrees of arc, `dissolveNoiseSize` 12, `dissolveTearing`), a glowing rim
+  (`dissolveGlowColor`, exposure independent) and the surface burnt behind it (`dissolveBurn`). The hole opens facing
+  the camera named "Main Camera" (`dissolveFrom` Camera) or towards `dissolveDirection` (world). Set per renderer
+  through the property block (`_EarthDissolve*`), also in edit mode; alpha tested in every pass (queue AlphaTest), so
+  the part gone casts no shadow. The globe is one-sided: through the hole you see space, not its inside. The Earth
+  particles (Orb Earth) do not follow it.
 - Textures (`Textures/`, mipmapped, anisotropic 8, u repeat):
   - `EarthDay_BMNG_December_16k.jpg`: NASA Blue Marble Next Generation, December 2004, topography and bathymetry,
     no clouds (`world.topo.bathy.200412.3x21600x10800.jpg`, 2 km/px) resized to 16384 x 8192 (Unity's largest
