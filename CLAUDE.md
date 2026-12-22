@@ -630,14 +630,18 @@ sky, no bloom, fog off.
     blades get dusty. `Landscape Grass.mat` has the patch off (radius 0).
   - `Tree` (on `Act4_SeeThrough/Tree`): an Oxipital **Orb Group** (instance of Core's
     `Orb Group.prefab`, not `Orb Group Lit.prefab`: that one has no VFX asset and crashes Unity natively in
-    `updateInfiniteLife` on the first Play frame) with custom mesh `Tree_AF_Grafted` (above), infinite life (1 999 000 particles of
-    the OrbVFX's 2 M capacity), one dancer, pattern size 0, no forces, LitMesh octahedron grains size 0.3, texture
+    `updateInfiniteLife` on the first Play frame) with custom mesh `Tree_AF_Grafted` (above), finite life 45 s (since 2026-12-03, before: infinite life; the
+    OrbVFX's 2 M capacity full), one dancer, pattern size 0, no forces, LitMesh octahedron grains size 0.3, texture
     opacity 1 (the scan's bark colours). `Tree_AF_Grafted.glb` is in `Assets/StreamingAssets/emitters` but **not in
     git** (`.gitignore`): on a new machine rebuild it with `make_crown.py` then `make_stems.py` (they read the scan from
     `E:/Projets/Oxipital/Asset/emitters/Tree_AF.glb`). Oxipital loads every .glb of that folder at Play, so keep only
     the emitters in use there. Loading takes a few seconds (2.8 GB in memory); `TreeEmitter` (same object) holds the group's intensity at 0
     until the meshes are loaded (infinite particles spawned earlier would stay on the default shape), then follows
-    `density` (`[Animate]`, `Show/Act4Controller`).
+    `density` (`[Animate]`, `Show/Act4Controller`). **Preloaded** (`TreeEmitter.preload`, on, 2026-12-22): with a finite
+    life the grains spawn at a steady rate, so the tree took 45 s to fill from the start of the Timeline. Once the
+    meshes are loaded one whole life is simulated at once (`VisualEffect.Simulate`, steps of `preloadStep` 0.25 s), and
+    `FilmTimeline.Hold` / `Release` keep the Timeline at 0 until then. Checked in Play: 1.985 M grains before the
+    Timeline starts, 2 M after. Any act script can hold the start the same way (20 s at most).
   - `Crown` (sibling of `Tree`, origin, `Tree/Crown.glb` imported by glTFast, the same conversion as the scan loaded
     by Oxipital, so both line up): a crown modelled in Blender to look like Realistic Tree Pack 3 for HDRP (Gamgie's
     reference: dense rounded broadleaf crowns of glossy leaves), grown on the 7 cut stems of the scan (cut at about

@@ -48,9 +48,19 @@ namespace Soledad
         static int s_clockFrame = -1;
         static double s_clock, s_offset;
 
+        // Act content still getting ready (e.g. Act 4's tree being preloaded): the Timeline waits at its start
+        static readonly System.Collections.Generic.HashSet<UnityEngine.Object> s_holds = new System.Collections.Generic.HashSet<UnityEngine.Object>();
+
+        /// <summary>Keep the act Timeline at its start (preview and Recorder render) until <see cref="Release"/>.
+        /// Call it in OnEnable; the wait never exceeds MaxWait.</summary>
+        public static void Hold(UnityEngine.Object content) => s_holds.Add(content);
+        /// <summary>The content that called <see cref="Hold"/> is ready (or gone).</summary>
+        public static void Release(UnityEngine.Object content) => s_holds.Remove(content);
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetClock()
         {
+            s_holds.Clear();
             s_current = null;
             s_expected = false;
             s_clockFrame = -1;
@@ -130,14 +140,14 @@ namespace Soledad
             Play();
         }
 
-        // True once Oxipital's emitter meshes are loaded (asynchronous at Play; their arrival is a long frame, and the
+        // True once no act content holds the start (Hold) and Oxipital's emitter meshes are loaded (asynchronous at Play; their arrival is a long frame, and the
         // Orb Groups spawned before it sit on the default shape), then in a preview steadyFrames frames in a row took
         // at most steadyFrameTime of real time
         bool Ready()
         {
             double now = Time.realtimeSinceStartupAsDouble;
             if (now - _waitStart > MaxWait) return true;
-            bool loaded = Oxipital.MeshLoader.isLoaded;
+            bool loaded = Oxipital.MeshLoader.isLoaded && s_holds.Count == 0;
             if (_record) return loaded;
             _steady = loaded && now - _lastRealTime <= steadyFrameTime ? _steady + 1 : 0;
             _lastRealTime = now;
