@@ -767,7 +767,12 @@ sky, no bloom, fog off.
     for 5 s, back on the former curve at 7.5 s (31.7 m), everything after it 4.8 s later, act 86.7 s. The path's knots are
     untouched: `offset.y` is keyed on the Spline camera (-3.53 m at 0 s, -3.58 at 5 s, 0 at 14.27 s, where the path has come
     down), which puts the camera at y = 0, the hilltop's height, so the hill's edge is on the horizon; the view 14.35 degrees
-    up then puts that edge at a third of the image (fov 75). Pitch in degrees = (stick - 0.1) / 0.9 x `maxLookPitch` (80).
+    up then puts that edge at a third of the image (fov 75). Pitch in degrees = (stick - 0.1) / 0.9 x `maxLookPitch` (80). Gamgie then set the 16:9 opening
+    by hand (`offset.y` -1.33 m, `pitch1D` 0.35 for 5 s); the Dome keeps the values above.
+    **View smoothed at frame 1432** (23.9 s, 2026-12-22, 16:9 and Dome): the look came back from -1 while the path turned at
+    70 degrees/s over the coil's top (knots 6 and 7), so the view braked hard. `pitch1D` now leaves -1 at frame 1318, passes
+    -0.581 at 1358, reaches 0 at 1495; `roll1D` goes 0 to -1 from 1383 to 1463. The path is untouched (retuning the tangents
+    of knots 6 and 7 gained nothing).
 
 - **Act 5, Memento Mori** (`Assets/Acts/Act5_MementoMori/`): the Earth seen from space, the Moon away from it: the
   scene of Oxipital-Engine's `Oxipital Seleynora` (performance version, branch `seleynora`), recentred on the Earth
