@@ -1404,7 +1404,7 @@ MonoBehaviour:
   m_Name: Act3 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 13
+  take: 14
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
