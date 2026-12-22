@@ -1433,7 +1433,7 @@ MonoBehaviour:
       m_OutputResolution:
         m_CustomWidth: 3840
         m_CustomHeight: 2160
-        imageHeight: 720
+        imageHeight: 1080
         maxSupportedHeight: 4320
         m_AspectRatio:
           m_CustomAspectX: 1

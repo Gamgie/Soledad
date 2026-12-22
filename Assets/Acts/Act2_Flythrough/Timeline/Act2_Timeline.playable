@@ -3662,7 +3662,7 @@ MonoBehaviour:
   m_Name: Act2 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 8
+  take: 10
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
@@ -3691,7 +3691,7 @@ MonoBehaviour:
       m_OutputResolution:
         m_CustomWidth: 3840
         m_CustomHeight: 2160
-        imageHeight: 720
+        imageHeight: 1080
         maxSupportedHeight: 4320
         m_AspectRatio:
           m_CustomAspectX: 1
