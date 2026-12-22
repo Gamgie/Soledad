@@ -731,7 +731,7 @@ MonoBehaviour:
       m_Root: 5
       m_Leaf: Recordings/Act4_SeeThrough/16x9
       m_ForceAssetFolder: 0
-      m_AbsolutePath: D:/Gamgie/Projects/Soledad/Videos/Unity Render/16x9/Act 4
+      m_AbsolutePath: D:/Gamgie/Projects/Soledad/Videos/Unity Render/16x9/Act4
     m_FileName: Act4_16x9_<Frame>
   outputFormat: 2
   captureAlpha: 0
