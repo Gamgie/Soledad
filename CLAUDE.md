@@ -121,6 +121,7 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
   the bulbs): the master ballet dropdown searched the whole scene and built a SerializedObject per manager on every
   repaint. Oxipital 1.7.9 caches it: 10 ms for the Inspector, 24 ms the whole editor frame, same selection. Still
   cheaper: nothing selected, or the group's components folded, while playing.
+- **Oxipital 1.8.1** (2026-12-22): Orb Groups have a `quality` (Good / Best / Ultra = 2 / 4 / 6 M particles, one VFX asset each, ~84 MB of GPU memory per extra million; all of Soledad's groups are on Good, as before) and `renderTransition`. Checked in Play after the switch: all five acts in 16:9 and in Dome, no errors, Act 4's tree preload intact (2 M grains before the Timeline starts). The 1.8.0 `CameraProjection` on Main Camera stays in Standard (does nothing); the dome is still the Dome Creator rig.
 - `Player Settings > Run In Background` is on (as in Oxipital-Engine): the show keeps running while Chataigne or
   TouchDesigner has the focus.
 - Live show frame rate: `ShowController.targetFrameRate` (50, 0 = no cap, not exposed to OSCQuery) caps the frame
@@ -824,7 +825,7 @@ sky, no bloom, fog off.
     (A at 1, B at 0) is turned off once its particles are dead (`disableEmptyGroup`), back on when the blend moves
     towards it (checked in Play: 0 to 1, A off ~25 s later, back to 0, A on again). At spawn 1 each group is at
     the OrbVFX's 2 M capacity, so mid-transition both are full (B filled in 15 s while A still had 0.26 M): twice the
-    grains for a moment. "Create B from A" builds such a pair for any other Orb Group. Finite life only.
+    grains for a moment. "Create B from A" builds such a pair for any other Orb Group. Finite life only. Since Oxipital 1.8.1 an Orb Group has its own `renderTransition` (seconds) and `renderTransitionMode` (Spawn = the same thing with one group: grains born during the transition take the new type); OrbRenderBlend is kept until Gamgie decides, and those two fields are not copied from A to B.
   - `Space Lighting` (`SpaceLighting`): while the act is shown, the Sun of Soledad_Main is Seleynora's light (from +Z,
     the Moon's side: `sunElevation` 0, `sunAzimuth` 180, 78812 lux, 6570 K), all `[Animate]` (`Show/Act5Controller`),
     restored when disabled and around saves; it keeps `Sun Disc` (Unity sphere, scale 11.5, `Materials/Sun Disc.mat`

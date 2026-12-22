@@ -22,6 +22,7 @@ namespace Soledad
             "textureOpacity", "particleSize", "particleHyperSize", "particleSizeOut", "renderType", "particleMesh",
             "meshOpacity", "meshColorIntensity", "lightIntensity", "metallic", "smoothness", "textureFolderPath",
             "textureName", "useSpoutTexture", "spoutTexture", "transparentMaterial", "opaqueMaterial",
+            "renderTransition", "renderTransitionMode",
         };
 
         /// <summary>Copies A's visible plain settings (numbers, switches, vectors, curves, names) to B, but the look.</summary>
