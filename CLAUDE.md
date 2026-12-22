@@ -517,7 +517,7 @@ sky, no bloom, fog off.
     volumetric lights ~6.5 ms, the ring's point light shadows ~3 ms, the dome itself ~11 ms.
   `1m Ref` (scale cube at the centre) is turned off: it sat in the middle of the ring.
   - **Film camera: a Spline camera ride** (2026-11-29), converted from Gamgie's gamepad take 2 (kept, muted) so it can
-    be edited: `Act3_Abyss/Camera Path` (SplineContainer + `ActCameraPath`, 20 knots, auto tangents: move knots, not
+    be edited: `Act3_Abyss/Camera Path` (SplineContainer + `ActCameraPath`, 16 knots, auto tangents: move knots, not
     tangents) for the path, `progress` keys (12) on `Spline Camera target` for the timing, `SplineCameraLook` world
     angles (pitch / yaw / roll, 7 / 16 / 16 keys, free tangents: the motion lives in the tangents) for the rotation, all
     in `Timeline/Act3_Timeline_CameraPath.anim` (track "Spline Camera target" in both camera groups). Gamgie asked for
@@ -528,7 +528,10 @@ sky, no bloom, fog off.
     take; position and speed keep the take's timing. The rotation is absolute, not relative to the path: the take
     looks down while diving 163 m into the pit (77 degrees on average from its direction of travel), where a look along
     a vertical path is undefined; editing the path moves the camera, not its aim. Looking up after the turn (pitch near
-    -80), yaw and roll swing 120 degrees against each other (only their sum shows): edit them together. Act 3's
+    -80), yaw and roll swing 120 degrees against each other (only their sum shows): edit them together.
+    **Opening** (2026-12-22, Gamgie: a fast vertical dive, then slow): the first knot is straight above the second (the
+    old first two slanted 30 degrees and are now one: 16 knots), `progress` drops 18 m in about 3 s (key at 3.2 s, 12 m/s
+    at the start), then crawls; from 18.2 s on the camera is where it was (progress keys rescaled to the new length). Act 3's
     FilmTimeline rides the spline (`rideSpline`), the Camera Controller is keyed to Spline with `followZOffset` 0 (the
     Spline camera's Cinemachine Follow puts the view that far behind its target; the Spaceship camera's hard lock does
     not) and `rotationDamping` 0 is keyed on the target (Cinemachine rotation damping 0.5 otherwise).
@@ -952,7 +955,9 @@ smoothed on the frame time in a preview (the audio clock moves by ~20 ms buffers
 second overload also gives the director's own time, to schedule against the values the controllers receive.
 `rideSpline` first waits for the act's path and restarts the Spline camera ride; the first image is then a cut
 onto the Timeline's start (keys at 0 evaluated at once, the ride reset again and made to ride in that frame from
-just below its start, the Spline camera updated once with a negative deltaTime, Cinemachine's brain reset): before,
+just below its start, the Spline camera updated once with a negative deltaTime, Cinemachine's brain reset) (after `Prioritize()` on the shown camera, 2026-12-22: Cinemachine re-sorts a new priority only
+  in that camera's own Update, so Act 3 still blended 8 s from the Orbital camera, rolled over and rising from the
+  origin, then jumped onto its path at 6.4 s): before,
 the brain showed the Orbital camera it had picked before Oxipital raised the Spline camera's priority and blended from
 the origin to the path over `cameraTransitionDuration` (8 s); then the ride by progress read the jump from the
 distance left at load (1.7 km) back to 0 as a move backwards and looked behind, turned round once the progress rose

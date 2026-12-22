@@ -221,6 +221,10 @@ namespace Soledad
             // components only skip their damping on a negative deltaTime, and the first image was 6 degrees off.
             if (spline.virtualCamera != null)
                 spline.virtualCamera.InternalUpdateCameraState(brain != null ? brain.DefaultWorldUp : Vector3.up, -1f);
+            // Cinemachine re-sorts a camera's new priority only in that camera's own Update, which may already have run
+            // this frame: the brain then still picked the old camera here and blended for 8 s from the next frame on
+            // (Act 3 opened rolled over, rising from the origin). Prioritize re-sorts it now.
+            if (spline.virtualCamera != null) spline.virtualCamera.Prioritize();
             if (brain != null) brain.ResetState();                                                       // no blend
         }
 
@@ -268,6 +272,7 @@ namespace Soledad
             var brain = controller.cinemachineBrain;
             if (camera.virtualCamera != null)
                 camera.virtualCamera.InternalUpdateCameraState(brain != null ? brain.DefaultWorldUp : Vector3.up, -1f);
+            if (camera.virtualCamera != null) camera.virtualCamera.Prioritize();      // sorted now, see LateUpdate
             if (brain != null) brain.ResetState();                                                       // no blend
         }
     }
