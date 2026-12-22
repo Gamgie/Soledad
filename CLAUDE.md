@@ -783,8 +783,8 @@ sky, no bloom, fog off.
     of knots 6 and 7 gained nothing). (Frames of that date: the timing has changed since, below.)
     **Hold on the tree, ride to 1:30** (2026-12-22, Gamgie, 16:9 and Dome): the camera holds on the whole tree (sunrise 0 to 9.8 s)
     at 29.6 m, then the ride goes on as before, spread to end at 90 s (101 m). 16:9 (Gamgie's own keys): 29.7 m at 4.37 s,
-    30.09 m at 8.6 s, 31.7 m at 11.5 s, so the ride is felt from about 9 s; underground cut at 63.6 s. Dome: still until 9 s,
-    30.09 m at 14.65 s, 31.7 m at 17.36 s (not moved to the 16:9 timing yet: the cues on Show follow the 16:9 one). Never
+    30.09 m at 8.6 s, 31.7 m at 11.5 s, so the ride is felt from about 9 s; underground cut at 63.6 s. The Dome has the same
+    timing (it stays at 29.6 m until 4.37 s, and keeps its own framing up to 19.5 s). Never
     let the distance run backwards: a key after a rise needs a small forward slope.
     The Timeline and the Recorder clips run to 100 s, the camera still, for the transition.
 
