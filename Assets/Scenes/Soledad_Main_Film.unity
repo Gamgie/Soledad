@@ -689,8 +689,8 @@ MonoBehaviour:
   playTimelines: 1
   record: 0
   cameraController: {fileID: 567022511}
-  domeProjections: 0100000006000000010000000100000006000000
-  domeBloom: 0101010001
+  domeProjections: 0100000001000000010000000100000006000000
+  domeBloom: 0100010001
 --- !u!4 &448134483
 Transform:
   m_ObjectHideFlags: 0
@@ -725,6 +725,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.DomeOutput
   target: {fileID: 8400000, guid: 7de564ddb064f704d817f0fe129a410d, type: 2}
   showInGameView: 1
+  bloomIntensity:
+  - 1.5
+  - 0.5
+  - 1.5
+  - 1.5
+  - 1.5
+  bloomThreshold: 12
+  bloomScatter: 0.85
+  bloomShader: {fileID: 4800000, guid: f4f09d1f11e52864f8fef6bbd8b4ae4c, type: 3}
 --- !u!1 &517179239
 GameObject:
   m_ObjectHideFlags: 0

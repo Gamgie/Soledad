@@ -48,12 +48,17 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
     fulldome; the former `Dome Creator` rig (pfc dome-tools) is removed and `CameraController.isFullDome` stays off.
     `Film.format` = Dome switches its mode in Play to the shown act's `Film.domeProjections` (Flat puts it back to
     Standard, the 16:9 main camera); written only when the wanted mode changes, so a mode set by hand or from Chataigne
-    stays until the act or format changes. **Dome180** (Acts 1, 3, 4; Gamgie's choice of 2026-11-27 for Acts 1 to 4) = a
-    true fisheye made of five renders; **DomeWarp** (Acts 2 and 5) = one render warped, which loses about 31 degrees above
-    the horizon. Every screen effect is worked out per render, so with Dome180 its border can show: automatic exposure
-    (Act 2, hence DomeWarp there: Dome180 needs a fixed exposure), and the bloom of a strong light (Act 4's sun drew the
-    pale outline of its render, "white rectangle"): `Film.domeBloom` off for Act 4 turns the bloom off on those renders,
-    in Dome only. Size 4096, faces 2048, `domeTilt` 60 and `warpHeight` 0.6 match the old rig, set on the component.
+    stays until the act or format changes. **Dome180** (Acts 1 to 4) = a
+    true fisheye made of five renders; **DomeWarp** (Act 5) = one render warped: only the central 118 degrees, enlarged
+    1.4 to 1.6 times, the outer 31 degrees all round are lost. Screen effects are worked out per render, so with Dome180
+    their borders can show; `DomeOutput` deals with two of them (2026-12-24): **exposure** (Act 2's is automatic): the
+    front render's exposure texture is copied over the other renders' at the end of each frame, so all five use one;
+    **bloom** of a strong light (Act 4's sun drew the pale outline of its render, "white rectangle"; Act 2's sun too):
+    `Film.domeBloom` off for an act (2 and 4) turns the renders' own bloom off and `DomeOutput` draws one bloom on the
+    finished dome image (`Hidden/Soledad/DomeBloom`, `Assets/Shared/Shaders`; `bloomIntensity` per act, threshold,
+    scatter; not identical to the 16:9 bloom: the image is already tonemapped, only near white glows). Lens flares are
+    not handled: in Act 5 Dome180 cuts them at the borders, DomeWarp keeps them whole but crops the Earth and loses the
+    Moon. Size 4096, faces 2048, `domeTilt` 60 and `warpHeight` 0.6 match the old rig, set on the component.
     `DomeOutput` (on `Film`) copies the image into `Assets/Textures/Dome Output Texture` (what the Dome Recorder tracks
     record) in the same frame and shows it in the Game view through a hidden camera, one frame late (drawn upside down
     into the screen, as HDRP does). `ScreenCapture` crops it wrongly: read the output texture instead.

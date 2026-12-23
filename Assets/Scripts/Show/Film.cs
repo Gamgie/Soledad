@@ -42,29 +42,31 @@ namespace Soledad
         public bool record;
 
         public Oxipital.CameraController cameraController;
-        [Tooltip("Dome format: projection of each act (1 to 5). Dome180 = true fisheye, five renders: needs a fixed exposure (each render meters its own automatic one, their borders show). DomeWarp = one render warped, no seams, an approximation.")]
+        [Tooltip("Dome format: projection of each act (1 to 5). Dome180 = true fisheye, five renders (one exposure for all, see DomeOutput). DomeWarp = one render warped: an approximation, only the central 118 degrees enlarged to fill the dome.")]
         public Oxipital.CameraProjection.ProjectionMode[] domeProjections =
         {
             Oxipital.CameraProjection.ProjectionMode.Dome180,
-            Oxipital.CameraProjection.ProjectionMode.DomeWarp,      // automatic exposure
+            Oxipital.CameraProjection.ProjectionMode.Dome180,
             Oxipital.CameraProjection.ProjectionMode.Dome180,
             Oxipital.CameraProjection.ProjectionMode.Dome180,
             Oxipital.CameraProjection.ProjectionMode.DomeWarp,
         };
 
-        [Tooltip("Dome format, acts on Dome180 / Dome210 (1 to 5): keep the act's bloom. Each of the five renders blooms on its own, so the glow of a strong light (Act 4's sun) stops at the border of its render and draws its shape: off removes it.")]
-        public bool[] domeBloom = { true, true, true, false, true };
+        [Tooltip("Dome format, acts on Dome180 / Dome210 (1 to 5): keep the act's bloom. Each of the five renders blooms on its own, so the glow of a strong light (Act 4's sun) stops at the border of its render and draws its shape. Off = one bloom on the finished dome image instead (DomeOutput), without borders.")]
+        public bool[] domeBloom = { true, false, true, false, true };
 
-        /// <summary>False when the shown act's dome image is made of several renders and must do without bloom.</summary>
+        /// <summary>False when the shown act's dome image is made of several renders and gets one bloom for the whole image instead of the renders' own.</summary>
         public bool KeepBloom
         {
             get
             {
                 if (_show == null) return true;
-                int index = Mathf.Max(_show.act, 1) - 1;
-                return index >= domeBloom.Length || domeBloom[index];
+                return ActIndex >= domeBloom.Length || domeBloom[ActIndex];
             }
         }
+
+        /// <summary>The shown act, from 0 (Act 1 when none is shown).</summary>
+        public int ActIndex => Mathf.Max(_show != null ? _show.act : 1, 1) - 1;
 
         /// <summary>Oxipital's projection on the main camera (null if there is none).</summary>
         public Oxipital.CameraProjection Projection
@@ -106,7 +108,7 @@ namespace Soledad
             if (format == Format.Dome)
             {
                 if (_show == null) _show = FindFirstObjectByType<ShowController>();
-                int index = Mathf.Max(_show != null ? _show.act : 1, 1) - 1;
+                int index = ActIndex;
                 mode = index < domeProjections.Length ? domeProjections[index] : Oxipital.CameraProjection.ProjectionMode.Dome180;
             }
             if (_hasApplied && mode == _applied) return;

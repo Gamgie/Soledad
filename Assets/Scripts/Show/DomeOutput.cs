@@ -13,7 +13,9 @@ namespace Soledad
     /// The copy is made in the frame's own rendering, right after the projection has composed its image, so a recorded
     /// frame is that frame.
     /// It also turns the bloom off on the five renders of Dome180 / Dome210 for the acts that ask for it
-    /// (<see cref="Film.domeBloom"/>). Does nothing while the projection is on Standard (16:9).
+    /// (<see cref="Film.domeBloom"/>), and gives the five renders one exposure, the one metered by the front render
+    /// (what the camera looks at, as in 16:9): with an automatic exposure each metered its own and their borders showed.
+    /// Does nothing while the projection is on Standard (16:9).
     /// </summary>
     [OSCQuery.DoNotExpose]
     [RequireComponent(typeof(Film))]
@@ -25,10 +27,27 @@ namespace Soledad
         [Tooltip("Show the dome image in the Game view.")]
         public bool showInGameView = true;
 
+        [Header("Bloom of the whole dome (acts with Film > Dome Bloom off)")]
+        [Tooltip("Strength of the glow, acts 1 to 5. 0 = none.")]
+        [Range(0f, 5f)] public float[] bloomIntensity = { 1.5f, 0.5f, 1.5f, 1.5f, 1.5f };
+        [Tooltip("What glows: 50 = pure white only, 10 = whites, 1 = bright greys.")]
+        [Range(0f, 50f)] public float bloomThreshold = 12f;
+        [Tooltip("Width of the glow.")]
+        [Range(0f, 0.95f)] public float bloomScatter = 0.85f;
+        public Shader bloomShader;
+
         Film _film;
         Camera _view;
         bool _subscribed;
+        bool _bloom;
         readonly List<HDAdditionalCameraData> _faces = new();
+        Material _bloomMaterial;
+        const int BloomLevels = 8;
+        readonly RenderTexture[] _levels = new RenderTexture[BloomLevels];
+        static readonly int s_threshold = Shader.PropertyToID("_Threshold");
+        static readonly int s_scatter = Shader.PropertyToID("_Scatter");
+        static readonly int s_intensity = Shader.PropertyToID("_Intensity");
+        static readonly int s_bloomTex = Shader.PropertyToID("_BloomTex");
 
         RenderTexture Output
         {
@@ -45,6 +64,7 @@ namespace Soledad
         {
             Subscribe(false);
             if (_view != null) Destroy(_view.gameObject);
+            if (_bloomMaterial != null) Destroy(_bloomMaterial);
         }
 
         void LateUpdate()
@@ -67,6 +87,7 @@ namespace Soledad
             bool several = projection.mode == Oxipital.CameraProjection.ProjectionMode.Dome180 ||
                            projection.mode == Oxipital.CameraProjection.ProjectionMode.Dome210;
             bool off = several && !_film.KeepBloom;
+            _bloom = off;
             projection.GetComponentsInChildren(true, _faces);
             for (int i = 0; i < _faces.Count; i++)
             {
@@ -96,8 +117,81 @@ namespace Soledad
         void Copy(ScriptableRenderContext context, List<Camera> cameras)
         {
             var output = Output;
-            if (output == null || target == null) return;
-            Graphics.Blit(output, target);
+            if (output == null) return;
+            ShareExposure();
+            if (target == null) return;
+            if (_bloom && BloomIntensity > 0f && EnsureBloom()) Bloom(output, target);
+            else Graphics.Blit(output, target);
+        }
+
+        float BloomIntensity => _film.ActIndex < bloomIntensity.Length ? bloomIntensity[_film.ActIndex] : 0f;
+
+        bool EnsureBloom()
+        {
+            if (_bloomMaterial != null) return true;
+            if (bloomShader == null) bloomShader = Shader.Find("Hidden/Soledad/DomeBloom");
+            if (bloomShader == null || !bloomShader.isSupported) return false;
+            _bloomMaterial = new Material(bloomShader) { hideFlags = HideFlags.DontSave };
+            return true;
+        }
+
+        // One bloom on the finished image, in place of the renders' own (see ApplyBloom): its glow has no border.
+        // Written into the target, never into the projection's image, so it cannot add up when this runs twice a frame.
+        void Bloom(RenderTexture source, RenderTexture destination)
+        {
+            _bloomMaterial.SetFloat(s_threshold, bloomThreshold);
+            _bloomMaterial.SetFloat(s_scatter, bloomScatter);
+            _bloomMaterial.SetFloat(s_intensity, BloomIntensity);
+            int size = Mathf.Max(source.width / 2, 256);
+            for (int i = 0; i < BloomLevels; i++, size /= 2)
+            {
+                _levels[i] = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear);
+                _levels[i].filterMode = FilterMode.Bilinear;
+                _levels[i].wrapMode = TextureWrapMode.Clamp;
+                Graphics.Blit(i == 0 ? source : _levels[i - 1], _levels[i], _bloomMaterial, i == 0 ? 0 : 1);
+            }
+            var up = _levels[BloomLevels - 1];
+            for (int i = BloomLevels - 2; i >= 0; i--)
+            {
+                var level = RenderTexture.GetTemporary(_levels[i].width, _levels[i].height, 0, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear);
+                level.filterMode = FilterMode.Bilinear;
+                level.wrapMode = TextureWrapMode.Clamp;
+                _bloomMaterial.SetTexture(s_bloomTex, up);
+                Graphics.Blit(_levels[i], level, _bloomMaterial, 2);
+                RenderTexture.ReleaseTemporary(up);
+                RenderTexture.ReleaseTemporary(_levels[i]);
+                up = level;
+            }
+            _bloomMaterial.SetTexture(s_bloomTex, up);
+            Graphics.Blit(source, destination, _bloomMaterial, 3);
+            RenderTexture.ReleaseTemporary(up);
+        }
+
+        // HDRP meters an automatic exposure at the end of each camera's frame, into a 1x1 texture the camera uses the
+        // next frame (and adapts from). The front render's one is copied over the others' before that: all the renders
+        // use the same exposure, at every frame. A fixed exposure is written again at the start of the frame: no effect.
+        void ShareExposure()
+        {
+            HDAdditionalCameraData front = null;
+            for (int i = 0; i < _faces.Count; i++)
+                if (Rendered(_faces[i]) && (front == null || _faces[i].transform.localRotation == Quaternion.identity)) front = _faces[i];
+            var source = front != null ? ExposureOf(front) : null;
+            if (source == null) return;
+            for (int i = 0; i < _faces.Count; i++)
+            {
+                if (_faces[i] == front || !Rendered(_faces[i])) continue;
+                var exposure = ExposureOf(_faces[i]);
+                if (exposure != null) Graphics.CopyTexture(source, exposure);
+            }
+        }
+
+        bool Rendered(HDAdditionalCameraData face) =>
+            face != null && face.gameObject != _film.Projection.gameObject && face.TryGetComponent(out Camera camera) && camera.enabled;
+
+        static RenderTexture ExposureOf(HDAdditionalCameraData face)
+        {
+            var texture = HDCamera.GetOrCreate(face.GetComponent<Camera>()).GetCurrentFrameRT((int)HDCameraFrameHistoryType.Exposure);
+            return texture != null ? texture.rt : null;
         }
 
         // A camera on the screen that only draws the dome image, centred, black around (HDRP renders nothing for it).
@@ -115,7 +209,7 @@ namespace Soledad
 
         void Draw(ScriptableRenderContext context, HDCamera hdCamera)
         {
-            var output = Output;
+            var output = Output != null && target != null ? target : Output;
             var command = CommandBufferPool.Get("Dome View");
             command.SetRenderTarget(BuiltinRenderTextureType.CameraTarget);
             command.ClearRenderTarget(true, true, Color.black);
