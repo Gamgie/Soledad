@@ -44,10 +44,19 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
   - `OSCQuery`: server `Unity-Oxipital` on port 8999, same filters as Oxipital-Engine plus the `Animator` component
     excluded (the Timeline Animators on `Show` and the camera objects: nothing to drive from Chataigne, and reading
     their properties logged warnings on every tree rebuild).
-  - `Dome Creator` (pfc dome-tools): the fulldome rig. `CameraController.isFullDome` switches between the dome
-    (main camera off, `Dome Creator` renders `Assets/Textures/Dome Content Texture` and the DomeMaster
-    `Dome Output Texture`) and 16:9 (`Dome Creator` disabled). `DomeCameraRigFollow` on its rig follows
-    `Cameras/Main Camera` through `Dome Target`. Wired like Oxipital-Engine's `Oxipital Dome` scene.
+  - **Dome** (2026-12-23): Oxipital's `CameraProjection` on `Cameras/Main Camera` (Camera package 1.8.0) renders the
+    fulldome; the former `Dome Creator` rig (pfc dome-tools) is removed and `CameraController.isFullDome` stays off.
+    `Film.format` = Dome switches its mode in Play to the shown act's `Film.domeProjections` (Flat puts it back to
+    Standard, the 16:9 main camera); written only when the wanted mode changes, so a mode set by hand or from Chataigne
+    stays until the act or format changes. **Dome180** (Acts 1, 3, 4; Gamgie's choice of 2026-11-27 for Acts 1 to 4) = a
+    true fisheye made of five renders; **DomeWarp** (Acts 2 and 5) = one render warped, which loses about 31 degrees above
+    the horizon. Every screen effect is worked out per render, so with Dome180 its border can show: automatic exposure
+    (Act 2, hence DomeWarp there: Dome180 needs a fixed exposure), and the bloom of a strong light (Act 4's sun drew the
+    pale outline of its render, "white rectangle"): `Film.domeBloom` off for Act 4 turns the bloom off on those renders,
+    in Dome only. Size 4096, faces 2048, `domeTilt` 60 and `warpHeight` 0.6 match the old rig, set on the component.
+    `DomeOutput` (on `Film`) copies the image into `Assets/Textures/Dome Output Texture` (what the Dome Recorder tracks
+    record) in the same frame and shows it in the Game view through a hidden camera, one frame late (drawn upside down
+    into the screen, as HDRP does). `ScreenCapture` crops it wrongly: read the output texture instead.
 - Each act is its own scene with **one root object named like the scene, carrying an `Act` component**. Only
   environment content goes there (meshes, terrain, point clouds, lights, local Volumes, act-specific scripts).
 - `ShowController` (`Assets/Scripts/Show`): OSCQuery only sees `Root Scene`, so an act scene is loaded additively,
@@ -121,7 +130,7 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
   the bulbs): the master ballet dropdown searched the whole scene and built a SerializedObject per manager on every
   repaint. Oxipital 1.7.9 caches it: 10 ms for the Inspector, 24 ms the whole editor frame, same selection. Still
   cheaper: nothing selected, or the group's components folded, while playing.
-- **Oxipital 1.8.1** (2026-12-22): Orb Groups have a `quality` (Good / Best / Ultra = 2 / 4 / 6 M particles, one VFX asset each, ~84 MB of GPU memory per extra million; all of Soledad's groups are on Good, as before) and `renderTransition`. Checked in Play after the switch: all five acts in 16:9 and in Dome, no errors, Act 4's tree preload intact (2 M grains before the Timeline starts). The 1.8.0 `CameraProjection` on Main Camera stays in Standard (does nothing); the dome is still the Dome Creator rig.
+- **Oxipital 1.8.1** (2026-12-22): Orb Groups have a `quality` (Good / Best / Ultra = 2 / 4 / 6 M particles, one VFX asset each, ~84 MB of GPU memory per extra million; all of Soledad's groups are on Good, as before) and `renderTransition`. Checked in Play after the switch: all five acts in 16:9 and in Dome, no errors, Act 4's tree preload intact (2 M grains before the Timeline starts). The 1.8.0 `CameraProjection` on Main Camera renders the Dome since 2026-12-23 (see Dome above).
 - `Player Settings > Run In Background` is on (as in Oxipital-Engine): the show keeps running while Chataigne or
   TouchDesigner has the focus.
 - Live show frame rate: `ShowController.targetFrameRate` (50, 0 = no cap, not exposed to OSCQuery) caps the frame
@@ -296,7 +305,7 @@ sky, no bloom, fog off.
   up added or removed children). The Shape and Growth settings still apply at once to the monoliths there, by index
   and seed, without moving them. Spread again with the same settings and seed gives the same places (35 monoliths,
   seed 1, spread 2026-11-26 = the layout generated before). A `Monolith` is a standing triangular prism
-  with rounded edges (mesh generated on the child `Slab`, Default layer: the Dome Creator cameras only render
+  with rounded edges (mesh generated on the child `Slab`, Default layer: the former Dome Creator cameras only rendered
   Default, TransparentFX, Ignore Raycast and Water, so never put act content on another layer), blurred mirror finish (`Monolith.mat`,
   HDRP Lit metallic). Its reflection probe (child `Reflection`) sits at the middle of the slab, at the
   centre of the prism's bounds (z = depth / 6 from the triangle's centroid, still inside it), and its box (infinite
@@ -865,8 +874,8 @@ for example `Show/Act5Controller.EarthGlobe_month`.
   stays).
 
 - **Anti-aliasing per act** (`Assets/Shared/Camera/ActAntialiasing.cs`, 2026-12-21): on an act root, while the act
-  is shown (Play mode only), `antialiasing` off (`[Animate]`) sets every HDRP camera of Soledad_Main (Main Camera and
-  the Dome Creator's cameras; Main Camera and the dome cubemap rig are on TAA) to no anti-aliasing; on, or when the act
+  is shown (Play mode only), `antialiasing` off (`[Animate]`) sets every HDRP camera of Soledad_Main (Main Camera, on TAA, and
+  the hidden cameras the Dome projection creates under it) to no anti-aliasing; on, or when the act
   is disabled, they get their own mode back. Used by Act 5 (Gamgie: no AA in Act 5), keyed off at 0 s on the Show
   track of `Act5_Timeline` (`Show/Act5Controller.ActAntialiasing_antialiasing`). Checked in Play: all four cameras None.
 
@@ -930,11 +939,11 @@ fixed so re-renders match. Inputs that are not recorded (Leap, Spout, optical fl
 - `Camera 16:9` and `Camera Dome`: the camera keyed apart for each format (an Animation track on
   `Cameras/Camera Controller`: camera type, fov, noise...; add tracks on the camera targets as needed, e.g. Act 2's
   `Spline Camera target`), plus a `Recorder` track: 16:9 records the main camera at 3840 x 2160, Dome records
-  `Dome Output Texture` (the DomeMaster, 2048 x 2048 for now), EXR (half float, sRGB, Zip) into
+  `Dome Output Texture` (the DomeMaster, 4096 x 4096), EXR (half float, sRGB, Zip) into
   `Recordings/<ActScene>/16x9|Dome/` (not in git).
 `Film` (`Assets/Scripts/Show/Film.cs`) holds the switches: `format` (Flat / Dome) is the output of the whole project,
-live show included: it sets `CameraController.isFullDome` (read once when the controller is enabled: set it before
-Play), the `Dome Creator` and the main camera, and mutes the other format's camera group in all five Timelines (the
+live show included: it switches the main camera's `CameraProjection` (see Dome; also live, during Play: the
+Timeline keeps its place) and mutes the other format's camera group in all five Timelines (the
 assets change: commit them in the format you work in). `record` unmutes the Recorder tracks (off: Play is a
 preview, nothing written). It is an **armed record** (`FilmRecordDisarm`, `Assets/Scripts/Show/Editor`; Arm Record
 button of the `Film` inspector, red while armed): when a Play session that had it on stops, it turns itself off and
