@@ -40,7 +40,6 @@ namespace Soledad
             }
             var scene = show.gameObject.scene;
             var cameraController = Object.FindFirstObjectByType<Oxipital.CameraController>(FindObjectsInactive.Include);
-            var domeCreator = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "Dome Creator");
             var domeOutput = AssetDatabase.LoadAssetAtPath<RenderTexture>(DomeOutputTexture);
 
             var film = Object.FindFirstObjectByType<Film>(FindObjectsInactive.Include);
@@ -53,8 +52,9 @@ namespace Soledad
             }
             Undo.RecordObject(film, "Build Film Timelines");
             film.cameraController = cameraController;
-            film.domeCreator = domeCreator;
-            if (domeCreator != null && domeCreator.activeSelf) film.format = Film.Format.Dome;
+            var domeCopy = Ensure<DomeOutput>(film.gameObject);
+            Undo.RecordObject(domeCopy, "Build Film Timelines");
+            domeCopy.target = domeOutput;
 
             var showAnimator = Ensure<Animator>(show.gameObject);
             var cameraAnimator = cameraController != null ? Ensure<Animator>(cameraController.gameObject) : null;

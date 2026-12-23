@@ -6,8 +6,9 @@ namespace Soledad
 {
     /// <summary>
     /// The cameras' anti-aliasing for one act: put it anywhere under the act root. While the act is shown (Play mode),
-    /// with <see cref="antialiasing"/> off every HDRP camera of Soledad_Main (Main Camera, the Dome Creator's cameras)
-    /// renders with no anti-aliasing; on, they get their own mode back (TAA for Main Camera and the dome cubemap rig).
+    /// with <see cref="antialiasing"/> off every HDRP camera of Soledad_Main (Main Camera, and in Dome the cameras
+    /// Oxipital's CameraProjection creates under it) renders with no anti-aliasing; on, they get their own mode back
+    /// (TAA for Main Camera; the projection's cameras take Main Camera's).
     /// When the act is disabled (another act shown, Play stopped) the cameras get their own mode back.
     /// <see cref="antialiasing"/> is [Animate] (in Assets/Shared: it goes to the controller of every act whose scene
     /// uses this, e.g. Show/Act5Controller.ActAntialiasing_antialiasing), so the act's Timeline keys it and it is
@@ -22,6 +23,7 @@ namespace Soledad
 
         readonly Dictionary<HDAdditionalCameraData, HDAdditionalCameraData.AntialiasingMode> _original = new();
         readonly List<HDAdditionalCameraData> _cameras = new();
+        readonly List<HDAdditionalCameraData> _children = new();
 
         void OnEnable()
         {
@@ -42,8 +44,7 @@ namespace Soledad
         void OnDisable()
         {
             foreach (var data in _cameras)
-                if (data != null && _original.TryGetValue(data, out var mode) && data.antialiasing != mode)
-                    data.antialiasing = mode;
+                if (data != null && _original.TryGetValue(data, out var mode)) Set(data, mode);
             _cameras.Clear();
             _original.Clear();
         }
@@ -58,8 +59,17 @@ namespace Soledad
                 var data = _cameras[i];
                 if (data == null) continue;
                 var mode = antialiasing ? _original[data] : HDAdditionalCameraData.AntialiasingMode.None;
-                if (data.antialiasing != mode) data.antialiasing = mode;
+                Set(data, mode);
             }
+        }
+
+        // The camera and those under it: the projection's face cameras are created during Play, copy the main camera's
+        // settings only then, and are hidden (DontSave), so FindObjectsByType never returns them.
+        void Set(HDAdditionalCameraData data, HDAdditionalCameraData.AntialiasingMode mode)
+        {
+            data.GetComponentsInChildren(true, _children);
+            for (int i = 0; i < _children.Count; i++)
+                if (_children[i].antialiasing != mode) _children[i].antialiasing = mode;
         }
     }
 }
