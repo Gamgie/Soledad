@@ -15,7 +15,7 @@
       "url": "https://package.openupm.com"
     },
     "com.gamgie.oxipital.camera": {
-      "version": "https://github.com/Gamgie/Oxipital-Packages.git?path=/Camera#v1.8.1",
+      "version": "https://github.com/Gamgie/Oxipital-Packages.git?path=/Camera#v1.8.2",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -28,10 +28,10 @@
         "jp.keijiro.klak.spout": "2.0.6",
         "jp.keijiro.klak.syphon": "1.0.4"
       },
-      "hash": "3dd4d386b696c5bab1170341d12e9158e2ea8d13"
+      "hash": "1e480a81160c1bf26dc0755c4938ffd50ff2372d"
     },
     "com.gamgie.oxipital.core": {
-      "version": "https://github.com/Gamgie/Oxipital-Packages.git?path=/Core#v1.8.1",
+      "version": "https://github.com/Gamgie/Oxipital-Packages.git?path=/Core#v1.8.2",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -43,7 +43,7 @@
         "com.benkuper.oscquery": "1.2.4",
         "jp.keijiro.klak.spout": "2.0.6"
       },
-      "hash": "3dd4d386b696c5bab1170341d12e9158e2ea8d13"
+      "hash": "1e480a81160c1bf26dc0755c4938ffd50ff2372d"
     },
     "com.pfc.dome-tools": {
       "version": "0.8.1",
@@ -62,7 +62,7 @@
       "dependencies": {}
     },
     "com.unity.ai.assistant": {
-      "version": "2.21.0-pre.2",
+      "version": "2.23.0-pre.2",
       "depth": 0,
       "source": "registry",
       "dependencies": {

@@ -133,11 +133,6 @@ namespace Soledad
             if (cameraController != null)
             {
                 // The former Dome Tools rig is gone: the main camera stays on, the projection switches it off itself
-                if (cameraController.isFullDome)
-                {
-                    cameraController.isFullDome = false;
-                    MarkDirty(cameraController);
-                }
                 var camera = cameraController.camera;
                 if (camera != null && !camera.enabled && (Projection == null || !Projection.IsActive))
                 {
