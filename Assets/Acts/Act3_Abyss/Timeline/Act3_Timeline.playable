@@ -923,17 +923,8 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 4.8333335
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 136
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 23.45
-        value: 0.524
+        time: 0
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -984,7 +975,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 25.7
-        value: 0.0050999997
+        value: 0.08
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1027,7 +1018,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 0
-      attribute: 2539124815
+      attribute: 2918637648
       script: {fileID: 11500000, guid: ee5ed40be0373324fa52d2bff1d8156d, type: 3}
       typeID: 114
       customType: 0
@@ -1036,7 +1027,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 0
-      attribute: 2918637648
+      attribute: 2539124815
       script: {fileID: 11500000, guid: ee5ed40be0373324fa52d2bff1d8156d, type: 3}
       typeID: 114
       customType: 0
@@ -1175,17 +1166,8 @@ AnimationClip:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 4.8333335
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 136
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 23.45
-        value: 0.524
+        time: 0
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1236,7 +1218,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 25.7
-        value: 0.0050999997
+        value: 0.08
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1404,7 +1386,7 @@ MonoBehaviour:
   m_Name: Act3 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 14
+  take: 15
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
@@ -2068,7 +2050,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
+    m_PostExtrapolationTime: Infinity
     m_PreExtrapolationTime: 0
     m_DisplayName: Camera Path
   m_Markers:

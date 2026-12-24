@@ -66,7 +66,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 7801161282425103890}
-    m_Duration: 150
+    m_Duration: 160
     m_TimeScale: 1
     m_ParentTrack: {fileID: -6162936708509684074}
     m_EaseInDuration: 0
@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Name: Act5 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 4
+  take: 5
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
@@ -257,7 +257,7 @@ MonoBehaviour:
       m_OutputResolution:
         m_CustomWidth: 1280
         m_CustomHeight: 720
-        imageHeight: 2147483647
+        imageHeight: 1080
         maxSupportedHeight: 4320
         m_AspectRatio:
           m_CustomAspectX: 1
@@ -1246,7 +1246,7 @@ MonoBehaviour:
   - {fileID: 8203335433952173949}
   - {fileID: 5481021792347503615}
   - {fileID: -1051359017084335571}
-  m_FixedDuration: 150
+  m_FixedDuration: 160
   m_EditorSettings:
     m_Framerate: 60
     m_ScenePreview: 1
@@ -1677,7 +1677,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 8956556967734943612}
-    m_Duration: 150
+    m_Duration: 160
     m_TimeScale: 1
     m_ParentTrack: {fileID: 3562548897611005392}
     m_EaseInDuration: 0
@@ -1852,7 +1852,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 15.25
-        value: 0.6
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1861,7 +1861,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 135.11667
-        value: 0.6
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1931,6 +1931,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0
         value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 58.9
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -2177,17 +2186,17 @@ AnimationClip:
       - serializedVersion: 3
         time: 95.433334
         value: 0.6
-        inSlope: 0
-        outSlope: 0
+        inSlope: -0.014876032
+        outSlope: -0.014876032
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 127.8
-        value: 0.6
-        inSlope: 0
-        outSlope: 0
+        value: 0.4
+        inSlope: -0.008234218
+        outSlope: -0.008234218
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -2638,7 +2647,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 15.25
-        value: 0.6
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -2647,7 +2656,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 135.11667
-        value: 0.6
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -2717,6 +2726,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0
         value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 58.9
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -2963,17 +2981,17 @@ AnimationClip:
       - serializedVersion: 3
         time: 95.433334
         value: 0.6
-        inSlope: 0
-        outSlope: 0
+        inSlope: -0.014876032
+        outSlope: -0.014876032
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 127.8
-        value: 0.6
-        inSlope: 0
-        outSlope: 0
+        value: 0.4
+        inSlope: -0.008234218
+        outSlope: -0.008234218
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334

@@ -566,7 +566,7 @@ MonoBehaviour:
           z: -0.07697797
           w: -0.69118214
     - Position:
-        x: -0.081
+        x: -0.121
         y: 4.333
         z: -0.313
       TangentIn:
@@ -579,10 +579,10 @@ MonoBehaviour:
         z: 0.5323472
       Rotation:
         value:
-          x: -0.07608583
-          y: 0.1486889
-          z: 0.28493413
-          w: 0.94388294
+          x: -0.076045804
+          y: 0.14882185
+          z: 0.28494543
+          w: 0.9438618
     - Position:
         x: 0.236
         y: 3.301
@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.HillLighting
   overrideSun: 1
-  sunElevation: 31.060444
+  sunElevation: 32
   sunAzimuth: 111.6
   sunIntensity: 100625
   sunColor: {r: 1, g: 0.96, b: 0.9, a: 1}
@@ -1913,6 +1913,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      propertyPath: quality
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: meshName
       value: Tree_AF_Grafted
       objectReference: {fileID: 0}
@@ -1946,7 +1950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: particleSize
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: hdrMultiplier
@@ -2107,6 +2111,8 @@ MonoBehaviour:
   density: 1
   alsoDrive: []
   grainShadows: 1
+  preload: 1
+  preloadStep: 0.25
 --- !u!114 &1741683983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2428,7 +2434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.RootsParticles
   orbGroup: {fileID: 2072587814}
   driveOrb: 1
-  alpha: 0.3250177
+  alpha: 0.339
 --- !u!1 &2073424400
 GameObject:
   m_ObjectHideFlags: 0

@@ -475,7 +475,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.EarthParticles
   orbGroup: {fileID: 1569168169}
   driveOrb: 1
-  spawn: 0.6
+  spawn: 0
   alpha: 0
   forceGroup: {fileID: 0}
   driveForce: 1
@@ -538,6 +538,10 @@ PrefabInstance:
       value: 0.16981131
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      propertyPath: quality
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: meshName
       value: Earth
       objectReference: {fileID: 0}
@@ -559,7 +563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: particleSize
-      value: 0.30006704
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: hdrMultiplier
@@ -575,7 +579,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: dancerIntensity
-      value: 0.0010411143
+      value: 0.0003362298
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: colorOverLife.atime0
@@ -1091,6 +1095,10 @@ PrefabInstance:
       value: 0.16981131
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      propertyPath: quality
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: meshName
       value: Earth
       objectReference: {fileID: 0}
@@ -1112,7 +1120,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: particleSize
-      value: 0.465
+      value: 0.318
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: hdrMultiplier
@@ -1330,11 +1338,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: axialIntensity
-      value: 0.17227222
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: orthoIntensity
-      value: 0.8
+      value: 0.120137036
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: perlinFrequency
@@ -1342,7 +1350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: perlinIntensity
-      value: 0.49690375
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: radialIntensity

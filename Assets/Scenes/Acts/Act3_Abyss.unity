@@ -613,99 +613,99 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos1.x
-      value: -15.147992
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos1.y
-      value: -47.612072
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos1.z
-      value: -0.432224
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos2.x
-      value: -29.50948
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos2.y
-      value: 1.3761361
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos2.z
-      value: -13.777659
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos3.x
-      value: -27.62735
+      value: -27.546116
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos3.y
-      value: 22.946373
+      value: 38.133163
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos3.z
-      value: 3.6162875
+      value: 4.298785
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos4.x
-      value: -29.985983
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos4.y
-      value: -8.949518
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos4.z
-      value: -14.965914
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos5.x
-      value: 21.47182
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos5.y
-      value: -6.932519
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos5.z
-      value: 18.498602
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos6.x
-      value: 19.587069
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos6.y
-      value: 2.401352
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos6.z
-      value: 16.748737
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos7.x
-      value: 22.374329
+      value: 25.067589
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos7.y
-      value: 22.374498
+      value: 37.478806
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos7.z
-      value: -14.88758
+      value: -14.951365
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos8.x
-      value: 21.518799
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos8.y
-      value: -24.35825
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos8.z
-      value: 19.085546
+      value: 83.33333
       objectReference: {fileID: 0}
     - target: {fileID: 5949178644392962515, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: pos9.x
@@ -875,7 +875,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: curlIntensity
-      value: 0.379
+      value: 0.355
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: curlTranslation
@@ -891,7 +891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: perlinIntensity
-      value: 0.007258501
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 4030837406312384054, guid: 7e073da5725219e47b796a21b28149ec, type: 3}
       propertyPath: forceFactorOutside
@@ -1224,7 +1224,7 @@ MonoBehaviour:
   overrideSun: 1
   sunElevation: 38.4
   sunAzimuth: 30
-  sunIntensity: 403
+  sunIntensity: 0
   sunColor: {r: 0.55, g: 0.82, b: 1, a: 1}
   shaftStrength: 0.12959999
 --- !u!1001 &236857098
@@ -1364,7 +1364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.BulbSpawner
   bulbPrefab: {fileID: 5307748020223948749, guid: 702ddda3af3cb3a4fbbcce1a0b5d2041, type: 3}
-  spawnRate: 0.48149663
+  spawnRate: 0
   spawnRadius: 2.79
   maxBulbs: 8
   seed: 0
@@ -2828,6 +2828,10 @@ PrefabInstance:
       value: 35.8
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      propertyPath: quality
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: metallic
       value: 0
       objectReference: {fileID: 0}
@@ -2837,7 +2841,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: dancerSize
-      value: 3.83
+      value: 7.23
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: renderType
@@ -2849,15 +2853,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: boundsSize.x
-      value: 90
+      value: 110
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: boundsSize.y
-      value: 120
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: boundsSize.z
-      value: 90
+      value: 110
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: infiniteLife
@@ -2865,7 +2869,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: particleSize
-      value: 0.29
+      value: 0.14678098
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: dancerHyperSize
@@ -2873,7 +2877,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: dancerIntensity
-      value: 0.589
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
+      propertyPath: renderTransition
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 920900145592058759, guid: 45a80c729585ca442a13e16b22c8a1d2, type: 3}
       propertyPath: particleHyperSize
@@ -4232,12 +4240,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.AbyssParticles
   orbGroup: {fileID: 2133531545}
   driveOrb: 1
-  spawn: 0.524
+  spawn: 1
   forceGroup: {fileID: 1679454800}
   driveForce: 1
   turbulence: 0.355
   turbulenceFrequency: 0.22873777
-  perlin: 0.0050999997
+  perlin: 0
   perlinFrequency: 0.42
 --- !u!1001 &1222623767
 PrefabInstance:

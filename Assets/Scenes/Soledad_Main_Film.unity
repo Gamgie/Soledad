@@ -1172,8 +1172,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1484947027075339128, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1484947027075339128, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      propertyPath: projection
+      value: 
+      objectReference: {fileID: 1287724339}
     - target: {fileID: 1550919124978421708, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: thrust
       value: 200
@@ -1420,7 +1424,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: field of view
-      value: 24.24999
+      value: 49.9
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: far clip plane
@@ -1432,7 +1436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: orthographic size
-      value: 2.06
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5919385600610907065, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1464,7 +1468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6218335588434684820, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6218335588434684820, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: _sourceTexture
@@ -1472,7 +1476,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6858036796188762873, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6858036796188762873, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_Texture
@@ -1480,15 +1484,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -18
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5
+      value: -42.6
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1512,6 +1516,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7420833268190230354, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: antialiasing
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420833268190230354, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      propertyPath: taaSharpenMode
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8493101936819523701, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
@@ -1741,6 +1749,17 @@ Transform:
   - {fileID: 15734786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1287724339 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+  m_PrefabInstance: {fileID: 826275307}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 407b14f4d1dd4009a9cd0f7a699ddd43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gamgie.Oxipital.Camera::Oxipital.CameraProjection
 --- !u!1 &1302259459
 GameObject:
   m_ObjectHideFlags: 0
@@ -2057,7 +2076,7 @@ MonoBehaviour:
   cameraController: {fileID: 567022511}
   rideSpline: 1
   startDistance: 0
-  steadyFrames: 10
+  steadyFrames: 300
   steadyFrameTime: 0.1
 --- !u!1 &1955442908
 GameObject:
