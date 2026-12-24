@@ -30,17 +30,18 @@ namespace Soledad
         [Tooltip("Distance along the act's path (m) where the shot starts, for a ride by speed. A Timeline that rides by progress places the camera itself.")]
         public float startDistance;
 
-        [Tooltip("Preview only: steady frames to wait for before playing, once Oxipital's meshes are loaded, the camera held at the Timeline's start. On the audio clock the loading hitches counted: the preview started 2.5 s in, then skipped 1.6 s when the meshes came.")]
+        [Tooltip("Preview only (a Recorder render ignores it; to have particles there at the start, use the act's own preload): steady frames to wait for before playing, once Oxipital's meshes are loaded, the camera held at the Timeline's start. On the audio clock the loading hitches counted: the preview started 2.5 s in, then skipped 1.6 s when the meshes came.")]
         [Min(0)] public int steadyFrames = 10;
         [Tooltip("Preview only: longest real frame time (s) counted as steady.")]
         [Min(0.01f)] public float steadyFrameTime = 0.1f;
 
         const double MaxWait = 20.0;        // a machine that never runs steady starts anyway
+        const double MaxLoad = 180.0;       // meshes and act content (Hold): longer, a render's frames are slow
 
         Film _film;
         bool _started, _waiting, _record, _cutPending;
         int _steady;
-        double _lastRealTime, _waitStart;
+        double _lastRealTime, _waitStart, _loadStart;
 
         // ---- Film clock, for act scripts that must repeat exactly (see TryGetClock) ----
         static FilmTimeline s_current;      // the Timeline started last (one plays at a time)
@@ -52,10 +53,27 @@ namespace Soledad
         static readonly System.Collections.Generic.HashSet<UnityEngine.Object> s_holds = new System.Collections.Generic.HashSet<UnityEngine.Object>();
 
         /// <summary>Keep the act Timeline at its start (preview and Recorder render) until <see cref="Release"/>.
-        /// Call it in OnEnable; the wait never exceeds MaxWait.</summary>
+        /// Call it in OnEnable; the wait never exceeds MaxLoad.</summary>
         public static void Hold(UnityEngine.Object content) => s_holds.Add(content);
         /// <summary>The content that called <see cref="Hold"/> is ready (or gone).</summary>
         public static void Release(UnityEngine.Object content) => s_holds.Remove(content);
+
+        public enum StartState
+        {
+            None,       // no Timeline will play (live show)
+            Pending,    // the act's Timeline has not started yet
+            Held,       // at its start, its keys at 0 applied, waiting for the content that called Hold
+            Playing     // started
+        }
+
+        /// <summary>Where the Timeline of an act is: content that prepares itself with the values keyed at 0 waits
+        /// for Held (or None).</summary>
+        public static StartState GetStartState(int act)
+        {
+            if (!s_expected) return StartState.None;
+            if (s_current == null || s_current.act != act) return StartState.Pending;
+            return s_current._waiting ? StartState.Held : StartState.Playing;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetClock()
@@ -146,10 +164,19 @@ namespace Soledad
         bool Ready()
         {
             double now = Time.realtimeSinceStartupAsDouble;
-            if (now - _waitStart > MaxWait) return true;
-            bool loaded = Oxipital.MeshLoader.isLoaded && s_holds.Count == 0;
-            if (_record) return loaded;
-            _steady = loaded && now - _lastRealTime <= steadyFrameTime ? _steady + 1 : 0;
+            if (!Oxipital.MeshLoader.isLoaded || s_holds.Count > 0)
+            {
+                if (now - _loadStart > MaxLoad)
+                {
+                    Debug.LogWarning("FilmTimeline: act " + act + " starts before its content is ready (waited " + MaxLoad + " s).");
+                    return true;
+                }
+                _waitStart = _lastRealTime = now;      // the steady frames are counted once everything is loaded
+                _steady = 0;
+                return false;
+            }
+            if (_record || now - _waitStart > MaxWait) return true;
+            _steady = now - _lastRealTime <= steadyFrameTime ? _steady + 1 : 0;
             _lastRealTime = now;
             return _steady >= steadyFrames;
         }
@@ -183,7 +210,7 @@ namespace Soledad
             // only waits for the meshes.
             _waiting = true;
             _steady = 0;
-            _lastRealTime = _waitStart = Time.realtimeSinceStartupAsDouble;
+            _lastRealTime = _waitStart = _loadStart = Time.realtimeSinceStartupAsDouble;
         }
 
         // The frame the Timeline starts, once the cameras have updated and before Cinemachine places the main camera:
