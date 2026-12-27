@@ -58,7 +58,10 @@ The moodboard, intentions and text of each act are in Notion (Art > Soledad > Cr
     finished dome image (`Hidden/Soledad/DomeBloom`, `Assets/Shared/Shaders`; `bloomIntensity` per act, threshold,
     scatter; not identical to the 16:9 bloom: the image is already tonemapped, only near white glows). Lens flares are
     not handled: in Act 5 Dome180 cuts them at the borders, DomeWarp keeps them whole but crops the Earth and loses the
-    Moon. Size 4096, faces 2048, `domeTilt` 60 and `warpHeight` 0.6 match the old rig, set on the component.
+    Moon. Size 4096, faces 2048, `warpHeight` 0.6 matches the old rig, set on the component.
+    **`domeTilt` per act** (2026-12-27, Gamgie): 40 in Acts 1 to 4, 60 in Act 5, keyed by a `Dome Tilt` track in each
+    Timeline's `Camera Dome` group (bound to an Animator on `Main Camera`); change it there, the Timeline overrides the
+    component. With no Timeline playing (live show) the component's own value (40) applies to every act.
     `DomeOutput` (on `Film`) copies the image into `Assets/Textures/Dome Output Texture` (what the Dome Recorder tracks
     record) in the same frame and shows it in the Game view through a hidden camera, one frame late (drawn upside down
     into the screen, as HDRP does). `ScreenCapture` crops it wrongly: read the output texture instead.

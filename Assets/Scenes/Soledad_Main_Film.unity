@@ -269,6 +269,8 @@ PlayableDirector:
     value: {fileID: 826275312}
   - key: {fileID: -8255697076220746965, guid: 473bee85ff427464cbd4cdc34dfd0d56, type: 2}
     value: {fileID: 826275312}
+  - key: {fileID: -8825750623353154039, guid: 473bee85ff427464cbd4cdc34dfd0d56, type: 2}
+    value: {fileID: 1287724345}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &113057637
@@ -584,6 +586,8 @@ PlayableDirector:
     value: {fileID: 2015745020}
   - key: {fileID: 6129625634249834781, guid: 16d3b53d73da6194c8f64147d5a09f6c, type: 2}
     value: {fileID: 2015745020}
+  - key: {fileID: 3361641858678033504, guid: 16d3b53d73da6194c8f64147d5a09f6c, type: 2}
+    value: {fileID: 1287724345}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &347778993
@@ -1072,6 +1076,8 @@ PlayableDirector:
     value: {fileID: 826275312}
   - key: {fileID: 367769782102923539, guid: 1c1e19113615be24ebafd690a3a90c0d, type: 2}
     value: {fileID: 1162242059}
+  - key: {fileID: -5580446336813905188, guid: 1c1e19113615be24ebafd690a3a90c0d, type: 2}
+    value: {fileID: 1287724345}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &728210326
@@ -1613,6 +1619,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1302259460}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3074968854005077967, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1287724345}
     - targetCorrespondingSourceObject: {fileID: 69108977423954212, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 826275312}
@@ -1669,6 +1678,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1043106195 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3074968854005077967, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+  m_PrefabInstance: {fileID: 826275307}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1162242056 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 350574687525189202, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
@@ -1754,12 +1768,34 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
   m_PrefabInstance: {fileID: 826275307}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1043106195}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 407b14f4d1dd4009a9cd0f7a699ddd43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gamgie.Oxipital.Camera::Oxipital.CameraProjection
+--- !u!95 &1287724345
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043106195}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1302259459
 GameObject:
   m_ObjectHideFlags: 0
@@ -1849,6 +1885,8 @@ PlayableDirector:
     value: {fileID: 2015745020}
   - key: {fileID: 8963128676232896286, guid: df82a614c35071d44981fd68551b80b8, type: 2}
     value: {fileID: 2015745020}
+  - key: {fileID: -4555766812344312895, guid: df82a614c35071d44981fd68551b80b8, type: 2}
+    value: {fileID: 1287724345}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1486353031
@@ -2056,6 +2094,8 @@ PlayableDirector:
     value: {fileID: 1162242059}
   - key: {fileID: 6589845108619437066, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
     value: {fileID: 1162242059}
+  - key: {fileID: 3971915657754217207, guid: fb100a8b899afa84cb07a8336b9a83e8, type: 2}
+    value: {fileID: 1287724345}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1845347618
