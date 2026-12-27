@@ -431,7 +431,7 @@ sky, no bloom, fog off.
   hidden 61.5 s, Sun turned and whitened for Bogota 61.5 to 70 s, sky over Bogota 62 s, turn up 63 s (6.95 km, the
   turn's start; top at 7.68 km, 65.4 s), faster again over Bogota (80 s at 14.2 km), then the dive into the lake
   (16:9: Gamgie's keys from 103 s, offset.y 300 to 150 then 0, progress 0.990 at 109.1 s, 1 at 122.95 s; the Dome
-  clip still ends at 120 s with the old ending). `bank` is keyed in both camera groups: 17 up to 66 s, down to 4 by
+  has the same ending since 2026-12-27). `bank` is keyed in both camera groups: 17 up to 66 s, down to 4 by
   75 s (the bank was set for the desert's 60 m/s; at ~1200 m/s over Bogota the same curves turn 30 degrees/s and
   rolled the camera to its 60 degree limit). Tangent lengths (2026-11-27, after Gamgie reshaped the end by hand):
   at ~1200 m/s a knot whose tangents are far from a third of its curves' lengths jolts the camera (a curvature
@@ -460,7 +460,7 @@ sky, no bloom, fog off.
   plane: about 72 degrees down at the water (121.6 s in 16:9), 70 m under at the end, at most 15 degrees/s. Progress keys
   rescaled to the new length (same distances and times up to 113.7 s), steady ~129 m/s after it, 16:9 clip lengthened
   from 120 to 122.2 s (its last key). In Play the target's `rotationDamping` (4.77) makes the view lag, about 61 degrees at
-  the water. The Dome keeps `offset.y` 300 to the end: it still stops just above the water.
+  the water. The Dome has the same dive since 2026-12-27.
   Kept for later (agreed with Clement): mountain erosion and more varied ridges; per-pixel dune relief to remove the
   stepped slip-face edges; vegetation and rocks scattered on the terrain; better light for the final render (SSGI,
   contact shadows, higher shadow/fog quality, path tracing: the terrain shader would need ray tracing passes and
@@ -796,7 +796,7 @@ sky, no bloom, fog off.
     untouched: `offset.y` is keyed on the Spline camera (-3.53 m at 0 s, -3.58 at 5 s, 0 at 14.27 s, where the path has come
     down), which puts the camera at y = 0, the hilltop's height, so the hill's edge is on the horizon; the view 14.35 degrees
     up then puts that edge at a third of the image (fov 75). Pitch in degrees = (stick - 0.1) / 0.9 x `maxLookPitch` (80). Gamgie then set the 16:9 opening
-    by hand (`offset.y` -1.33 m, `pitch1D` 0.35 for 5 s); the Dome keeps the values above.
+    by hand (`offset.y` -1.33 m, `pitch1D` 0.35 for 5 s); the Dome has the same since 2026-12-27.
     **View smoothed at frame 1432** (23.9 s, 2026-12-22, 16:9 and Dome): the look came back from -1 while the path turned at
     70 degrees/s over the coil's top (knots 6 and 7), so the view braked hard. `pitch1D` now leaves -1 at frame 1318, passes
     -0.581 at 1358, reaches 0 at 1495; `roll1D` goes 0 to -1 from 1383 to 1463. The path is untouched (retuning the tangents
@@ -804,7 +804,7 @@ sky, no bloom, fog off.
     **Hold on the tree, ride to 1:35** (2026-12-22, Gamgie, 16:9 and Dome): the camera holds on the whole tree (sunrise 0 to 9.8 s)
     at 29.6 m, then the ride goes on as before, spread to end at 95 s (101 m). 16:9 (Gamgie's own keys): 29.7 m at 4.37 s,
     30.09 m at 8.6 s, 31.7 m at 11.5 s, so the ride is felt from about 9 s; underground cut at 66.9 s. The Dome has the same
-    timing (it stays at 29.6 m until 4.37 s, and keeps its own framing up to 20 s). Never
+    keys since 2026-12-27. Never
     let the distance run backwards: a key after a rise needs a small forward slope.
     The Timeline and the Recorder clips run to 100 s, the camera still, for the transition.
 
@@ -961,6 +961,11 @@ fixed so re-renders match. Inputs that are not recorded (Leap, Spout, optical fl
   `Spline Camera target`), plus a `Recorder` track: 16:9 records the main camera at 3840 x 2160, Dome records
   `Dome Output Texture` (the DomeMaster, 4096 x 4096), EXR (half float, sRGB, Zip) into
   `Recordings/<ActScene>/16x9|Dome/` (not in git).
+**Dome cameras = 16:9 (2026-12-27)**: in all five acts the camera tracks of `Camera Dome` were replaced by exact copies of
+the `Camera 16:9` ones (keys, tangents, clip timing, extrapolation), the starting point of the Dome version. Each copy is
+its own clip, stored in the `.playable` (Act 3's too: its Dome no longer shares `Act3_Timeline_CameraPath.anim`), so
+from there the two formats are edited apart. An AnimationClip copied by script (`Instantiate`, `CopySerialized`) is saved with
+empty `genericBindings`: set its curves again (`AnimationUtility.SetEditorCurves`) before saving.
 `Film` (`Assets/Scripts/Show/Film.cs`) holds the switches: `format` (Flat / Dome) is the output of the whole project,
 live show included: it switches the main camera's `CameraProjection` (see Dome; also live, during Play: the
 Timeline keeps its place) and mutes the other format's camera group in all five Timelines (the
