@@ -549,6 +549,10 @@ sky, no bloom, fog off.
     FilmTimeline rides the spline (`rideSpline`), the Camera Controller is keyed to Spline with `followZOffset` 0 (the
     Spline camera's Cinemachine Follow puts the view that far behind its target; the Spaceship camera's hard lock does
     not) and `rotationDamping` 0 is keyed on the target (Cinemachine rotation damping 0.5 otherwise).
+    **The Dome starts lower** (2026-12-27, Gamgie: surrounded by rocks from the start): its first four `progress` keys (0 to
+    33.3 s) are the 16:9 ones + 0.15 (26.5 m further down the path: same dive, y 64 to 46, then the slow part at y 46 to
+    40 instead of 72 to 67), the keys at 38.4 and 51.1 s removed; back on the 16:9 timing from 60.2 s, before the turn.
+    Same path and look as 16:9.
   - `Particles` (film setup, 2026-11-28): the act's own `Orb Group` (Core's `Orb Group` prefab, intensity 0.5, life
     10 s, otherwise prefab defaults) and `Force Group 1` / `Force Group 2` (Core's `Force Group` prefab, all forces at
     0), at the act origin. They start the same at every Play without Chataigne (act forces, above); tune them in Play
