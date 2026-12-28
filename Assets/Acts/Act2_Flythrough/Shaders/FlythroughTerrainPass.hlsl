@@ -36,15 +36,23 @@
 
 // Rolls a point around an axis parallel to `along`, `radius` above the origin: distance `d` across the axis becomes
 // an angle, height above the origin plane shrinks the radius. Returns the angle used, to rotate the normal.
+// = across: (radius - up) sin(angle), up: radius - (radius - up) cos(angle), written without the radius: at the start of
+// the curl it is millions of km, and heights added to it then subtracted were rounded away (the whole landscape went
+// flat for one frame, then moved in steps for a few: frames 2592 to 2595 of the film).
+float FT_Sinc(float x)
+{
+    return abs(x) < 1e-3 ? 1.0 - x * x / 6.0 : sin(x) / x;
+}
+
 float FT_Roll(inout float across, inout float up, float invRadius)
 {
-    float radius = 1.0 / invRadius;
     float angle = clamp(across * invRadius, -PI, PI);   // past half a turn the two sides meet: close the tube
-    float r = radius - up;
+    float arc = abs(across * invRadius) > PI ? angle / invRadius : across;   // distance rolled = radius x angle
     float s, c;
     sincos(angle, s, c);
-    across = r * s;
-    up = radius - r * c;
+    float halfAngle = 0.5 * angle;
+    across = arc * FT_Sinc(angle) - up * s;
+    up = arc * sin(halfAngle) * FT_Sinc(halfAngle) + up * c;                 // radius (1 - cos) = 2 radius sin^2(half)
     return angle;
 }
 

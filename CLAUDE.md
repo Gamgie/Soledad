@@ -237,7 +237,10 @@ sky, no bloom, fog off.
   curled, `curlClearsFog` / `curlClearsClouds`, fully cleared at `curlClearRamp`; a deep copy of its components: a plain
   Instantiate of a VolumeProfile shares them and would edit the real profile. The copy is used for the whole Play
   session, never swapped in when the curl starts: the swap rendered one frame of thick haze, a "frame drop" at 43.2 s
-  in the 2026-11-27 render (frame 2592). Only the fog's mean free path and the clouds' density follow edits of the real
+  in the 2026-11-27 render (frame 2592). That glitch came back in
+  the 2026-12 renders: its main cause was the curl's maths (`FT_Roll`, `FlythroughTerrainPass.hlsl`), fixed 2026-12-28: heights were
+  added to the tube's radius then subtracted, and at the first frames of the curl that radius is so large that float
+  precision rounded the relief away (whole landscape flat at frame 2592, then 1 m steps). Now written without the radius. Only the fog's mean free path and the clouds' density follow edits of the real
   profile in Play mode);
   Sand placement: vertex colour alpha = dune level (0 trough, 1 crest)
   and material settings Ripple Coverage, Height Preference, Slope Limit, Patchiness, Border Sharpness;
