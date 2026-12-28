@@ -467,6 +467,14 @@ sky, no bloom, fog off.
   rescaled to the new length (same distances and times up to 113.7 s), steady ~129 m/s after it, 16:9 clip lengthened
   from 120 to 122.2 s (its last key). In Play the target's `rotationDamping` (4.77) makes the view lag, about 61 degrees at
   the water. The Dome has the same dive since 2026-12-27.
+  **Turn closer to the map on 2026-12-28** (Gamgie, for the dome: Bogota had to fill more of the view; path 40.92 km, 67
+  knots): the approach climbs from knot 4 (y 330 instead of 211) to knot 5 (y 520, level, 340 m in front of the map's
+  ground, start of the turn), so the tube's floor leaves the frame; the quarter turn is one curve to knot 6 (200 m instead
+  of 500 m, 140 m from the ground instead of ~390), then one curve to knot 7 (the former knot 17), 10 knots fewer. The old
+  knots 74 to 76 are now 64 to 66. Progress keys, 16:9 and Dome alike: the turn runs from about 62.7 to 64.7 s, just around
+  the landscape cut (63.55 s); up to 45 s and from 80 s on the camera is where it was. Bogota covers about 60 % of the
+  dome at best (46 % before): with `domeTilt` 40 (centre of the image 50 degrees above the camera's axis) the top always
+  sees past the map. Raising the tilt to 75 there shows about 75 % (tested in Play, not keyed).
   Kept for later (agreed with Clement): mountain erosion and more varied ridges; per-pixel dune relief to remove the
   stepped slip-face edges; vegetation and rocks scattered on the terrain; better light for the final render (SSGI,
   contact shadows, higher shadow/fog quality, path tracing: the terrain shader would need ray tracing passes and
