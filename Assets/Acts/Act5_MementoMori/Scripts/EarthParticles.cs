@@ -49,6 +49,7 @@ namespace Soledad
         [Tooltip("In Play mode, give the spin object the world rotation of the Earth's globe (EarthGlobe), every frame.")]
         public bool followGlobe = true;
 
+        OrbRenderBlend _blend;      // shares the spawn between two looks, if there is one on this object
         EarthGlobe _globe;
         Transform _globeTransform;
 
@@ -58,6 +59,8 @@ namespace Soledad
             if (driveOrb && orbGroup != null)
             {
                 orbGroup.dancerIntensity = spawn;
+                if (_blend == null) TryGetComponent(out _blend);
+                if (_blend != null && _blend.groupA == orbGroup) _blend.SetSpawn(spawn);
                 orbGroup.alpha = alpha;
             }
             if (driveForce)

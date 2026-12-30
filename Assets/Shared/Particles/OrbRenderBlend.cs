@@ -54,6 +54,15 @@ namespace Soledad
         float _emptyA, _emptyB;  // seconds each group has had no particle while not spawning
         UnityEngine.VFX.VisualEffect _vfxA, _vfxB;
 
+        /// <summary>The pair's spawn, for a script that drives it every frame. Setting A's dancer intensity alone is
+        /// not enough at blend 1: this script then always writes 0 there, so a spawn reaching exactly 0 looked
+        /// unchanged and B kept spawning the last value above 0 for ever (a few grains left at the end of Act 5).</summary>
+        public void SetSpawn(float spawn)
+        {
+            _spawn = _writtenA = spawn;
+            if (groupA != null) groupA.dancerIntensity = spawn;
+        }
+
         void OnEnable() => Enabled.Add(this);
         void OnDisable()
         {
