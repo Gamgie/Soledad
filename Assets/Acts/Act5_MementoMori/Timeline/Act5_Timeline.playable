@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Name: Act5 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 5
+  take: 6
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
@@ -417,15 +417,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 72.333336
         value: 1.7
-        inSlope: 0.008296342
-        outSlope: 0.008296342
+        inSlope: 0.008296343
+        outSlope: 0.008296343
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 85.15704
-        value: 6.2
+        value: 5.36
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -434,16 +434,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 99.71667
-        value: 5.26
-        inSlope: -0.07625284
-        outSlope: -0.07625284
+        value: 3.87
+        inSlope: -0.092679694
+        outSlope: -0.092679694
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 134.46666
-        value: 1.71
+        value: 0.79
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -570,15 +570,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 72.333336
         value: 1.7
-        inSlope: 0.008296342
-        outSlope: 0.008296342
+        inSlope: 0.008296343
+        outSlope: 0.008296343
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 85.15704
-        value: 6.2
+        value: 5.36
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -587,16 +587,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 99.71667
-        value: 5.26
-        inSlope: -0.07625284
-        outSlope: -0.07625284
+        value: 3.87
+        inSlope: -0.092679694
+        outSlope: -0.092679694
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 134.46666
-        value: 1.71
+        value: 0.79
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1344,7 +1344,7 @@ MonoBehaviour:
   m_Version: 3
   m_AnimClip: {fileID: 0}
   m_Locked: 0
-  m_Muted: 0
+  m_Muted: 1
   m_CustomPlayableFullTypename: 
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}
@@ -1671,14 +1671,14 @@ MonoBehaviour:
   m_Name: Act5 Dome
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 1
+  take: 2
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
       m_Root: 5
       m_Leaf: Recordings/Act5_MementoMori/Dome
       m_ForceAssetFolder: 0
-      m_AbsolutePath: 
+      m_AbsolutePath: D:/Gamgie/Projects/Soledad/Videos/Unity Render/Fulldome/Act5
     m_FileName: Act5_Dome_<Frame>
   outputFormat: 2
   captureAlpha: 0
@@ -2029,7 +2029,7 @@ MonoBehaviour:
   m_Version: 3
   m_AnimClip: {fileID: 0}
   m_Locked: 0
-  m_Muted: 1
+  m_Muted: 0
   m_CustomPlayableFullTypename: 
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}

@@ -166,7 +166,7 @@ MonoBehaviour:
   record: 0
   takeName: Camera
   director: {fileID: 0}
-  timelineGroup: Camera 16:9
+  timelineGroup: Camera Dome
   takeFolder: 
   tolerance: 0.001
   angleTolerance: 0.02
@@ -689,7 +689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d7d90291cdcaea4da2d59c59c000a11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Soledad.Film
-  format: 0
+  format: 1
   playTimelines: 1
   record: 0
   cameraController: {fileID: 567022511}
@@ -1110,15 +1110,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 90
+      value: -3.459999
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -42.6
+      value: -41.56
       objectReference: {fileID: 0}
     - target: {fileID: 785363406946573785, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1250,11 +1250,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: mode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: domeTilt
-      value: 60
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      propertyPath: autoAspect
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: warpHeight
@@ -1262,19 +1266,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: outputWidth
-      value: 4096
-      objectReference: {fileID: 0}
-    - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
-      propertyPath: outputHeight
-      value: 4096
-      objectReference: {fileID: 0}
-    - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
-      propertyPath: faceResolution
       value: 2048
       objectReference: {fileID: 0}
     - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      propertyPath: outputHeight
+      value: 2048
+      objectReference: {fileID: 0}
+    - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
+      propertyPath: faceResolution
+      value: 1300
+      objectReference: {fileID: 0}
+    - target: {fileID: 2846150382914410577, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: warpResolution
-      value: 4096
+      value: 2048
       objectReference: {fileID: 0}
     - target: {fileID: 3191237927038926054, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: rotateXAngle
@@ -1290,19 +1294,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 90
+      value: -3.46
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -42.6
+      value: -41.56
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3198310362265928863, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1430,7 +1434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: field of view
-      value: 49.9
+      value: 24.24999
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: far clip plane
@@ -1442,7 +1446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4592129141062553480, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: orthographic size
-      value: 10
+      value: 2.06
       objectReference: {fileID: 0}
     - target: {fileID: 5919385600610907065, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1490,15 +1494,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 90
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -42.6
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 7063691907787950941, guid: f60e1609337101c43a6c6c5c5de3f60f, type: 3}
       propertyPath: m_LocalRotation.w

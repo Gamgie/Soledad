@@ -1360,7 +1360,7 @@ MonoBehaviour:
   m_Version: 3
   m_AnimClip: {fileID: 0}
   m_Locked: 0
-  m_Muted: 1
+  m_Muted: 0
   m_CustomPlayableFullTypename: 
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}
@@ -2347,7 +2347,7 @@ MonoBehaviour:
   m_Version: 3
   m_AnimClip: {fileID: 0}
   m_Locked: 0
-  m_Muted: 0
+  m_Muted: 1
   m_CustomPlayableFullTypename: 
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}
@@ -2966,7 +2966,7 @@ MonoBehaviour:
   m_Name: Act2 Dome
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 4
+  take: 5
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
@@ -3128,7 +3128,7 @@ MonoBehaviour:
   m_Name: Act2 16x9
   m_EditorClassIdentifier: Unity.Recorder.Editor::UnityEditor.Recorder.ImageRecorderSettings
   enabled: 1
-  take: 12
+  take: 13
   captureEveryNthFrame: 1
   fileNameGenerator:
     m_Path:
