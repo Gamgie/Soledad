@@ -751,7 +751,7 @@ sky, no bloom, fog off.
     cards (up to 110 m, density down to 10 %), low tufts, a few tall clumps, clover and daisies, sparse chamomile,
     cornflower and poppy in patches. Previous ground `Materials/Hill Ground.mat`: Meadow's meadow grass ground (HDRP
     Lit, triplanar), tinted darker.
-  - **Meadow Environment** (NatureManufacture, Asset Store) in `Assets/NatureManufacture Assets`, trimmed to what
+  - **Meadow Environment** (NatureManufacture, Asset Store) in `Assets/Textures/NatureManufacture Assets`, trimmed to what
     Act 4 uses (466 MB instead of 3.9 GB): the grass, flower and detail prefabs above with their models, materials
     and textures, the meadow grass ground, insects and particles (bees, butterfly, pollen dust, falling leaves, for
     later), the wind, the HDRP foliage shader (`Foliage Shaders/NM_Foliage.shader`) and its diffusion profiles
